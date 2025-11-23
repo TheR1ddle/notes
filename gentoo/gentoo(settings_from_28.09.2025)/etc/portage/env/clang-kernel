@@ -1,0 +1,32 @@
+#CC="clang" 
+#CXX="clang++" 
+#LD="ld.lld"
+
+#AR="llvm-ar"
+#CPP="clang-cpp"
+#NM="llvm-nm"
+STRIP="llvm-strip"
+RANLIB="llvm-ranlib"
+#OBJCOPY="llvm-objcopy"
+#OBJDUMP="llvm-objdump"
+
+
+CFLAGS="" #${MY_COMMON_CFLAGS_LLVM}"            # C
+CXXFLAGS="" #${MY_COMMON_CFLAGS_LLVM}"          # C++
+FCFLAGS="" #${MY_COMMON_CFLAGS_LLVM}"           # Fortran
+FFLAGS="" #${MY_COMMON_CFLAGS_LLVM}"            # Fortran 77
+
+
+#x86_64-pc-linux-gnu-gcc="clang-19"
+
+
+# Для net-wireless/rtl8812au-20240316:0/0::rasdark
+HOSTPKG_CONFIG="x86_64-pc-linux-gnu-pkg-config"
+CC="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-clang-19"
+CXX="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-clang++-19"
+LD="/var/tmp/portage/net-wireless/rtl8812au_aircrack-ng-20240510/temp/linux-mod-r1_ld.lld"
+AR="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-ar"
+NM="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-nm"
+OBJCOPY="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-objcopy"
+OBJDUMP="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-objdump"
+READELF="/usr/lib/llvm/19/bin/x86_64-pc-linux-gnu-readelf"

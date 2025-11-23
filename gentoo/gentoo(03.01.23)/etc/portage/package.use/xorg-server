@@ -1,0 +1,37 @@
+x11-base/xorg-server -suid
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/minitest-5.17.0 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/power_assert-2.0.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/rake-13.0.6-r1 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/rbs-2.8.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/rexml-3.2.5-r1 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/rss-0.2.9-r1 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/test-unit-3.5.7 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/typeprof-0.21.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/bundler-2.4.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/did_you_mean-1.6.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/json-2.6.3 ruby_targets_ruby30
+# required by dev-lang/ruby-3.0.5::gentoo[rdoc]
+# required by dev-lang/ruby (argument)
+#>=dev-ruby/rdoc-6.5.0 ruby_targets_ruby30

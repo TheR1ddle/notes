@@ -1,0 +1,27 @@
+# ROOT
+UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 / btrfs defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root 0 1
+
+# TMP
+UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /tmp btrfs defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/tmp 0 2
+
+# VAR
+UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /var btrfs defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/var 0 2
+
+# SWAP
+UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /swap btrfs defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,nodatacow,nodatasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/swap 0 0
+/swap/swapfile none swap sw 0 0
+
+# HOME
+UUID=cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /home btrfs defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/home 0 2
+
+# DISTFILES portage
+UUID=cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /var/cache/distfiles btrfs defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/distfiles 0 2
+
+# BINPKGS portage
+UUID=cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /var/cache/binpkgs btrfs defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/binpkgs 0 2
+
+# BigData
+UUID=d085cc1b-a37d-477b-b6ea-0b70cd40664d /mnt/BigData ext4  defaults,auto,journal_checksum,i_version,owner,nomand,diratime,relatime,lazytime,nodev,nosuid,noexec,errors=remount-ro 0 2
+
+# NanoBrother router NAS
+//192.168.15.1/DreamDisk_WD/ /mnt/NanoBrother smb3 noauto,nofail,owner,nomand,user,nodev,noexec,nosuid,diratime,relatime,lazytime,username=guest,password=,uid=1000,iocharset=utf8,_netdev 0 0

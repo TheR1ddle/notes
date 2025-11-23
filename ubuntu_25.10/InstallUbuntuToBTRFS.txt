@@ -1,0 +1,189 @@
+Установил Ubuntu с помощью штатного инсталлятора на раздел, где предполагается ROOTFS, с корректным /boot/efi на отдельном разделе.
+
+Создал бэкап с помощью скрипта stage4.sh:
+sudo sh stage4.sh
+
+Отмонтировал все файловые системы в /target:
+sudo umount --recursive --verbose /target
+umount: /target/cdrom unmounted
+umount: /target/boot/efi unmounted
+umount: /target unmounted
+
+Создал новую файловую систему с нужными мне настройками и сабволюмами:
+sudo sh prepare_rootfs.sh
+Подготовка ROOTFS
+mkdir: created directory '/mnt/btrfs'
+btrfs-progs v6.16
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/sda1 (92.76GiB) ...
+Label:              ROOTFS
+UUID:               ddec6815-6e18-46da-b6a0-6fb3406ce0d8
+Node size:          16384
+Sector size:        4096	(CPU page size: 4096)
+Filesystem size:    92.76GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Features:           extref, skinny-metadata, no-holes, free-space-tree
+Checksum:           blake2b
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH     
+    1    92.76GiB  /dev/sda1
+
+mount: /dev/sda1 mounted on /mnt/btrfs.
+Create subvolume '/mnt/btrfs/@'
+Create subvolume '/mnt/btrfs/@var'
+Create subvolume '/mnt/btrfs/@log'
+Create subvolume '/mnt/btrfs/@tmp'
+ID	gen	cgen	parent	top level	uuid	path	
+--	---	----	------	---------	----	----	
+256	9	9	5	5		265ccddd-6dab-9d4e-8150-4e3d3affcbb6	@
+257	9	9	5	5		41ef1aa1-2fb3-854f-910d-d51d7a4a9ebf	@var
+258	9	9	5	5		621d1f0c-234e-3440-af05-34f2b559e82e	@log
+259	9	9	5	5		0a2764db-953f-0f4c-815e-b24d4fb78d0b	@tmp
+--------c------------- /mnt/btrfs/@
+--------c------------- /mnt/btrfs/@var
+--------c------------- /mnt/btrfs/@log
+--------c------------- /mnt/btrfs/@tmp
+9          /mnt/btrfs/@                 Compression_Requested
+9          /mnt/btrfs/@var              Compression_Requested
+9          /mnt/btrfs/@log              Compression_Requested
+9          /mnt/btrfs/@tmp              Compression_Requested
+umount: /mnt/btrfs unmounted
+ROOTFS отформатирован и подготовлен!
+
+
+Смонтировал файловую систему для восстановления в неё Ubuntu из архива:
+sudo sh mount.sh
+Монтирую новую файловую систему
+mount: /dev/sda1 mounted on /mnt/btrfs.
+mkdir: created directory '/mnt/btrfs/boot'
+mkdir: created directory '/mnt/btrfs/boot/efi'
+mount: /dev/sdc1 mounted on /mnt/btrfs/boot/efi.
+mkdir: created directory '/mnt/btrfs/var'
+mkdir: created directory '/mnt/btrfs/tmp'
+mount: /dev/sda1 mounted on /mnt/btrfs/var.
+mkdir: created directory '/mnt/btrfs/var/log'
+mount: /dev/sda1 mounted on /mnt/btrfs/var/log.
+mkdir: created directory '/mnt/btrfs/var/cache'
+mkdir: created directory '/mnt/btrfs/var/cache/apt'
+mkdir: created directory '/mnt/btrfs/var/cache/apt/archives'
+mount: /dev/sdc2 mounted on /mnt/btrfs/var/cache/apt/archives.
+mount: /dev/sda1 mounted on /mnt/btrfs/tmp.
+mkdir: created directory '/mnt/btrfs/home'
+mount: /dev/sdc2 mounted on /mnt/btrfs/home.
+Всё успешно смонтировано
+
+cat /proc/mounts |grep /mnt/btrfs
+/dev/sda1 /mnt/btrfs btrfs rw,mand,lazytime,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@ 0 0
+/dev/sdc1 /mnt/btrfs/boot/efi vfat rw,nodev,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro,discard 0 0
+/dev/sda1 /mnt/btrfs/var btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=257,subvol=/@var 0 0
+/dev/sda1 /mnt/btrfs/var/log btrfs rw,mand,lazytime,nosuid,nodev,noexec,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=258,subvol=/@log 0 0
+/dev/sdc2 /mnt/btrfs/var/cache/apt/archives btrfs rw,mand,lazytime,nosuid,nodev,noexec,relatime,compress=zstd:3,nossd,space_cache=v2,autodefrag,subvolid=265,subvol=/@apt-archives 0 0
+/dev/sda1 /mnt/btrfs/tmp btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=259,subvol=/@tmp 0 0
+/dev/sdc2 /mnt/btrfs/home btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,nossd,space_cache=v2,autodefrag,subvolid=258,subvol=/@home 0 0
+
+
+Извлёк резервную копию системы в новую файловую систему:
+sudo tar -xvpf /media/ubuntu/BIG_DATA/ubuntu_25.10/stage4-ubuntu_25.10-20251002.tar.zstd -C /mnt/btrfs --numeric-owner
+
+Смонтировал служебные динамические каталоги для того чтобы можно было сделать chroot:
+
+sudo mount --verbose --bind /dev /mnt/btrfs/dev
+mount: /dev bound on /mnt/btrfs/dev.
+
+sudo mount --verbose --bind /sys /mnt/btrfs/sys
+mount: /sys bound on /mnt/btrfs/sys.
+
+sudo mount --verbose --bind /proc /mnt/btrfs/proc
+mount: /proc bound on /mnt/btrfs/proc.
+
+
+Обновил /mnt/btrfs/etc/fstab.
+
+Added /mnt/btrfs/etc/default/grub.d/kazak.cfg:
+resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea vga=0x0377 zswap.enabled=1 zswap.compressor=zstd
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea vga=0x0377 zswap.enabled=1 zswap.compressor=zstd quiet splash"
+
+
+Перешёл в новую систему:
+sudo chroot /mnt/btrfs
+
+cat /proc/mounts
+/dev/sda1 / btrfs rw,mand,lazytime,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@ 0 0
+/dev/sdc1 /boot/efi vfat rw,nodev,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro,discard 0 0
+/dev/sda1 /var btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=257,subvol=/@var 0 0
+/dev/sda1 /var/log btrfs rw,mand,lazytime,nosuid,nodev,noexec,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=258,subvol=/@log 0 0
+/dev/sdc2 /var/cache/apt/archives btrfs rw,mand,lazytime,nosuid,nodev,noexec,relatime,compress=zstd:3,nossd,space_cache=v2,autodefrag,subvolid=265,subvol=/@apt-archives 0 0
+/dev/sda1 /tmp btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=259,subvol=/@tmp 0 0
+/dev/sdc2 /home btrfs rw,mand,lazytime,nosuid,nodev,relatime,compress=zstd:3,nossd,space_cache=v2,autodefrag,subvolid=258,subvol=/@home 0 0
+udev /dev devtmpfs rw,nosuid,relatime,size=8027320k,nr_inodes=2006830,mode=755,inode64 0 0
+sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+
+btrfs subvolume list .
+ID 256 gen 21 top level 5 path @
+ID 257 gen 16 top level 5 path @var
+ID 258 gen 14 top level 5 path @log
+ID 259 gen 16 top level 5 path @tmp
+
+
+Установил загрузчик:
+grub-install 
+Installing for x86_64-efi platform.
+grub-install: warning: EFI variables cannot be set on this system.
+grub-install: warning: You will have to complete the GRUB setup manually.
+Installation finished. No error reported.
+
+Update grub.cfg:
+grub-mkconfig -o /boot/grub/grub.cfg
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/kazak.cfg'
+Sourcing file `/etc/default/grub.d/kdump-tools.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.17.0-5-generic
+Found initrd image: /boot/initrd.img-6.17.0-5-generic
+Found memtest86+ 64bit EFI image: /boot/memtest86+x64.efi
+Found memtest86+ 32bit EFI image: /boot/memtest86+ia32.efi
+Found memtest86+ 64bit image: /boot/memtest86+x64.bin
+Found memtest86+ 32bit image: /boot/memtest86+ia32.bin
+Warning: os-prober will not be executed to detect other bootable partitions.
+Systems on them will not be added to the GRUB boot configuration.
+Check GRUB_DISABLE_OS_PROBER documentation entry.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+
+
+Обновил initramfs:
+update-initramfs -u -k all
+update-initramfs: Generating /boot/initrd.img-6.17.0-5-generic
+
+Выходим из chroot и размонитруем всё смонтированное, предварительно проверив вне chroot что EFI прописался правильно:
+
+efibootmgr
+BootCurrent: 0001
+Timeout: 1 seconds
+BootOrder: 0002,0001
+Boot0001* UEFI: SanDisk Cruzer Fit 1.27, Partition 1	PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/USB(12,0)/HD(1,MBR,0x931ea053,0x800,0x3ba1c20)0000424f
+Boot0002* Ubuntu	HD(1,GPT,63de8c12-b3fe-4ef7-9350-40ad3a749799,0x800,0x7f800)/File(\EFI\ubuntu\shimx64.efi)
+
+exit
+
+sudo umount --verbose --recursive --lazy /mnt/btrfs
+umount: /mnt/btrfs/proc unmounted
+umount: /mnt/btrfs/sys unmounted
+umount: /mnt/btrfs/home unmounted
+umount: /mnt/btrfs/tmp unmounted
+umount: /mnt/btrfs/var/cache/apt/archives unmounted
+umount: /mnt/btrfs/var/log unmounted
+umount: /mnt/btrfs/var unmounted
+umount: /mnt/btrfs/dev unmounted
+umount: /mnt/btrfs/boot/efi unmounted
+umount: /mnt/btrfs (/dev/sda1) unmounted
+
+

@@ -1,0 +1,23 @@
+net-fs/samba client ads python
+# ads добавил при обновлении - требует при включённом флаге ldap
+# ads требует флаг python
+# следом требуется слишком много всяких изменений, в том числе добавить поддержку wayland, поэтому удалил глобальный ldap
+
+# required by net-libs/libsoup-2.74.3-r1::gentoo[samba]
+# required by dev-libs/libtimezonemap-0.4.6-r1::gentoo
+# required by gnome-extra/cinnamon-6.4.10-r1::gentoo
+# required by gnome-extra/cinnamon (argument)
+>=net-dns/bind-9.18.37-r1 gssapi
+# required by net-fs/samba-4.22.3::gentoo[python]
+# required by net-libs/libsoup-2.74.3-r1::gentoo[samba]
+# required by dev-libs/libtimezonemap-0.4.6-r1::gentoo
+# required by gnome-extra/cinnamon-6.4.10-r1::gentoo
+# required by gnome-extra/cinnamon (argument)
+>=sys-libs/tdb-1.4.13 python
+# required by net-fs/samba-4.22.3::gentoo[python]
+# required by net-libs/libsoup-2.74.3-r1::gentoo[samba]
+# required by dev-libs/libtimezonemap-0.4.6-r1::gentoo
+# required by gnome-extra/cinnamon-6.4.10-r1::gentoo
+# required by gnome-extra/cinnamon (argument)
+>=sys-libs/tevent-0.16.2 python
+

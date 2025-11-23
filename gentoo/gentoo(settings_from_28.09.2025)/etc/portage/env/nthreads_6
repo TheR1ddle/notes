@@ -1,0 +1,4 @@
+# При компиляции webkit-gtk съедается вся память вместе со swap
+NTHREADS="6"                    # min(ОЗУ/2Гб, кол-во ядер) было 12 и 8 8=min(16Гб/2Гб=8, 12)
+MAKEOPTS="--jobs ${NTHREADS} --load-average 13"
+

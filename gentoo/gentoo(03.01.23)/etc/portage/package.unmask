@@ -1,0 +1,6 @@
+>=media-gfx/gnome-photos-40.0
+>=media-sound/gnome-music-40.0
+>=net-misc/gnome-online-miners-3.34.0-r2
+>=net-libs/libzapojit-0.0.2
+
+=dev-util/mingw64-toolchain-10.0.0_p2

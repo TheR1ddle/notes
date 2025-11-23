@@ -1,0 +1,19 @@
+CFLAGS="${CFLAGS} -fno-lto"              # C
+CXXFLAGS="${CXXFLAGS} -fno-lto"          # C++
+FCFLAGS="${FCFLAGS} -fno-lto"            # Fortran
+FFLAGS="${FFLAGS} -fno-lto"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -fno-lto"
+T_CFLAGS="${BOOT_CFLAGS} -fno-lto"
+
+#LDFLAGS="${LDFLAGS} -fno-lto"
+
+#CFLAGS="${MY_BASE_CFLAGS_GCC} ${MY_HARD} ${MY_NOPLT} ${MY_IPAPTA} ${MY_VECTORIZE} ${MY_WARN}" # ${MY_GRAPHITE}"
+#CXXFLAGS="${CFLAGS}"
+#FCFLAGS="${CFLAGS}"
+#FFLAGS="${CFLAGS}"
+#BOOT_CFLAGS="${CFLAGS}"
+#T_CFLAGS="${CFLAGS}"
+
+#LDFLAGS="${MY_LD_HARD}"
+

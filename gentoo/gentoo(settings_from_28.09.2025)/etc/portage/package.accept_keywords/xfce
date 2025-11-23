@@ -1,0 +1,11 @@
+=xfce-extra/xfce4-xkb-plugin-0.9.0 ~amd64
+=xfce-extra/xfce4-whiskermenu-plugin-2.10.0 ~amd64
+=xfce-extra/xfce4-sensors-plugin-1.5.0 ~amd64
+=xfce-extra/xfce4-taskmanager-1.6.0 ~amd64
+=media-video/parole-4.20.0 ~amd64
+=xfce-extra/xfce4-volumed-pulse-0.3.0 ~amd64
+=xfce-base/libxfce4windowing-4.20.3 ~amd64
+=media-libs/taglib-2.1 ~amd64
+=x11-misc/gigolo-0.6.0 ~amd64
+=media-gfx/argyllcms-3.3.0 ~amd64
+

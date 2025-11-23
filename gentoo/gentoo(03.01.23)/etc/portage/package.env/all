@@ -1,0 +1,294 @@
+# OK
+dev-lang/rust no-lto.conf #no-Ofast.conf no-lto.conf #PIC.conf # easy.conf # no-Ofast.conf no-lto.conf
+sys-devel/gcc no-lto.conf #no-Ofast.conf no-lto.conf 
+
+dev-util/tree-sitter-cli no-lto.conf
+dev-db/firebird no-lto.conf #PIC.conf
+sys-libs/glibc no-lto.conf #no-Ofast.conf no-lto.conf # OK
+dev-libs/icu easy.conf # OK
+app-editors/neovim-gtk no-lto.conf # OK
+dev-libs/libusb O2.conf # OK
+dev-libs/libdispatch easy.conf #O2.conf #PIC.conf no-relro.conf
+app-emulation/virtualbox no-lto.conf #PIC.conf # OK
+dev-python/cryptography no-lto.conf #PIC.conf
+dev-lang/spidermonkey easy.conf # OK
+#dev-libs/glib  no-lto.conf
+
+
+# ЭКСПЕРИМЕНТЫ ДЛЯ РЕШЕНИЯ ПРОБЛЕМНЫХ
+#x11-libs/cairo no-lto.conf # Опыты
+#dev-util/ninja O2.conf #easy.conf #no-Ofast.conf PIC.conf # Для networkmanager и webkit-gtk
+#sys-devel/libtool no-lto.conf
+#media-libs/harfbuzz easy.conf # Для pango и gdk-pixbuf
+
+# ПРОБЛЕМНЫЕ:
+#=x11-libs/gtk+-2.24.33-r2 easy-ldflags.conf
+net-misc/networkmanager O2.conf #easy.conf #PIC.conf #easy-ldflags.conf #makeopts-1.conf #O2.conf PIC.conf #no-Ofast.conf PIC.conf # !!!!!!
+#x11-libs/gdk-pixbuf O2.conf #easy-ldflags.conf 
+#x11-libs/pango O2.conf #O2.conf easy-ldflags.conf
+gnome-base/librsvg no-lto.conf #O2.conf no-lto.conf 
+#dev-util/mingw64-toolchain easy.conf #O2.conf PIC.conf #easy-ldflags.conf #no-lto.conf #no-Ofast.conf PIC.conf
+#app-emulation/wine-proton easy.conf #PIC.conf #easy-ldflags.conf # ???
+
+# Отключил флаг kerberos чтобы не зависеть от этого пакета, он не собирается но Samba зависит от него
+#app-crypt/mit-krb5 O2.conf 
+
+
+
+
+
+
+
+# СТАРОЕ ДО ИЗМЕНЕНИЯ CFLAGS НА БОЛЕЕ БЕЗОПАСНЫЕ
+#dev-libs/libical PIC.conf
+#app-text/qpdf PIC.conf
+#media-libs/x265 PIC.conf
+#x11-libs/libvdpau PIC.conf
+#dev-util/glslang PIC.conf
+#media-libs/mesa PIC.conf
+#app-text/poppler PIC.conf
+
+#dev-python/py-zopfli PIC.conf
+#dev-python/openstep-plist PIC.conf
+#media-libs/taglib PIC.conf
+#media-libs/woff2 PIC.conf
+#dev-cpp/abseil-cpp PIC.conf
+#media-libs/zxing-cpp PIC.conf
+#dev-cpp/antlr-cpp PIC.conf
+#games-engines/box2d PIC.conf
+#dev-libs/libsigc++ PIC.conf
+#dev-cpp/cairomm PIC.conf
+#dev-cpp/glibmm PIC.conf
+#dev-cpp/pangomm PIC.conf
+#media-gfx/exiv2 PIC.conf
+#media-libs/gexiv2 PIC.conf
+#media-libs/musicbrainz PIC.conf
+#dev-java/openjdk PIC.conf
+
+#dev-lang/ruby PIC.conf #no-relro.conf #no-lto.conf #O2.conf PIC.conf no-relro.conf #no-lto.conf PIC.conf
+
+#net-libs/libproxy PIC.conf
+#dev-cpp/atkmm PIC.conf
+#x11-libs/vte PIC.conf
+#gui-libs/vte PIC.conf
+#media-libs/glu PIC.conf
+
+
+
+#dev-libs/gjs PIC.conf
+#media-plugins/gst-plugins-taglib PIC.conf
+#dev-cpp/gtkmm PIC.conf
+#gnome-extra/evolution-data-server PIC.conf # OK
+#media-plugins/gst-plugins-mplex PIC.conf
+#media-libs/skia PIC.conf #O2.conf PIC.conf no-relro.conf  #no-Ofast.conf no-fat-lto.conf #no-lto.conf PIC.conf
+#dev-python/skia-pathops PIC.conf
+#dev-python/compreffor PIC.conf
+#app-office/libreoffice PIC.conf # OK
+
+#app-admin/conky PIC.conf # OK
+
+#dev-libs/imath PIC.conf
+#dev-cpp/gflags PIC.conf
+#dev-cpp/highway PIC.conf
+
+#media-libs/openh264 PIC.conf
+#media-libs/openal PIC.conf
+#media-libs/libjxl PIC.conf
+#media-libs/openexr PIC.conf
+#kde-frameworks/kcoreaddons PIC.conf
+#media-libs/tg_owt PIC.conf
+
+#sys-devel/gdb PIC.conf
+
+# Пересборка мира с новыми CFLAGS
+#sys-libs/libsepol PIC.conf # OK
+#dev-lang/duktape no-Ofast.conf # OK
+#dev-libs/gobject-introspection PIC.conf # OK
+#sys-libs/ncurses PIC.conf # OK
+#sys-libs/slang PIC.conf # OK
+#dev-libs/openssl PIC.conf # OK
+#sys-libs/libselinux PIC.conf # OK
+#media-libs/fontconfig PIC.conf # OK
+#media-libs/libjpeg-turbo PIC.conf # OK
+#app-crypt/libsecret PIC.conf # OK
+#dev-libs/json-glib PIC.conf # OK
+#media-libs/libglvnd PIC.conf # OK
+#sys-apps/coreutils PIC.conf # OK
+#dev-libs/nettle PIC.conf # OK
+#sys-apps/lm-sensors PIC.conf # OK
+#dev-libs/nspr PIC.conf # OK
+#net-firewall/iptables PIC.conf # OK
+
+#sys-libs/efivar PIC.conf # OK
+#dev-lang/tk PIC.conf # OK
+#dev-python/pycairo PIC.conf # OK
+#sys-libs/libsemanage PIC.conf # OK
+#dev-python/m2crypto PIC.conf # OK
+#dev-python/PyQt5-sip PIC.conf # OK
+#dev-python/cython PIC.conf # OK
+#dev-python/cffi PIC.conf # OK
+#dev-python/sip PIC.conf # OK
+#dev-python/lxml PIC.conf # OK
+#media-libs/gstreamer PIC.conf # OK
+#dev-python/pygobject PIC.conf # OK
+#dev-libs/newt PIC.conf # OK
+#app-accessibility/at-spi2-core PIC.conf # OK
+#media-libs/gst-plugins-bad PIC.conf #OK
+#x11-libs/libdrm PIC.conf # OK
+#media-libs/graphene PIC.conf # OK
+#x11-libs/libxkbcommon PIC.conf # OK
+#dev-libs/libgusb PIC.conf # OK
+#media-libs/dav1d PIC.conf # OK
+#x11-libs/pixman PIC.conf # OK
+#net-libs/libqrtr-glib PIC.conf # OK
+#dev-libs/libevdev PIC.conf # OK
+#dev-libs/jsoncpp PIC.conf # OK
+
+#dev-libs/json-c PIC.conf # OK
+#media-libs/vulkan-loader PIC.conf # OK
+#media-video/ffmpeg-chromium PIC.conf # OK
+#media-libs/freeglut PIC.conf # OK
+#media-libs/libaom PIC.conf # OK
+#media-libs/libepoxy PIC.conf # OK
+#gnome-base/dconf PIC.conf # OK
+#media-video/pipewire PIC.conf # OK
+#app-crypt/gcr PIC.conf # OK
+#app-admin/setools PIC.conf # OK
+#net-dialup/ppp PIC.conf # OK
+#gui-libs/gtk PIC.conf # OK
+#media-libs/openjpeg PIC.conf # OK
+#x11-misc/colord PIC.conf # OK
+#sys-libs/talloc PIC.conf # OK
+#sys-libs/tdb PIC.conf # OK
+#dev-python/pycups PIC.conf # OK
+#x11-libs/libpciaccess PIC.conf
+#media-plugins/gst-plugins-opus PIC.conf
+#sys-apps/accountsservice PIC.conf
+#x11-libs/colord-gtk PIC.conf # OK
+#media-video/wireplumber PIC.conf # OK
+#dev-python/pydantic PIC.conf # OK
+#media-libs/babl PIC.conf # OK
+#media-libs/libmediaart PIC.conf # OK
+#gui-libs/amtk PIC.conf # OK
+#dev-libs/gom PIC.conf # OK
+#gui-libs/gdk-pixbuf-loader-webp PIC.conf # OK
+#media-plugins/gst-plugins-assrender PIC.conf # OK
+#media-sound/cdparanoia PIC.conf # OK
+#media-plugins/gst-plugins-libvisual PIC.conf # OK
+#dev-libs/libjcat PIC.conf # OK
+#net-libs/libcloudproviders PIC.conf # OK
+#media-plugins/gst-plugins-faad PIC.conf # OK
+#media-plugins/gst-plugins-dts PIC.conf # OK
+#media-plugins/gst-plugins-resindvd PIC.conf # OK
+#gnome-base/gnome-desktop PIC.conf # OK
+
+#x11-libs/libwnck PIC.conf
+#media-plugins/gst-plugins-flac PIC.conf # OK
+#media-plugins/gst-plugins-v4l2 PIC.conf # OK
+#media-plugins/gst-plugins-vpx PIC.conf # OK
+#media-plugins/gst-plugins-gtk PIC.conf # OK
+#media-plugins/gst-plugins-cdparanoia PIC.conf # OK
+#media-plugins/gst-plugins-lame PIC.conf # OK
+#media-plugins/gst-plugins-mpg123 PIC.conf # OK
+#media-plugins/gst-plugins-wavpack PIC.conf # OK
+#media-plugins/gst-plugins-gdkpixbuf PIC.conf # OK
+#media-plugins/gst-plugins-jpeg PIC.conf # OK
+#net-libs/libpsl PIC.conf # OK
+#dev-libs/appstream-glib PIC.conf # OK
+#media-libs/gst-plugins-ugly PIC.conf # OK
+#dev-libs/libxmlb PIC.conf # OK
+#gnome-extra/gucharmap PIC.conf # OK
+#app-arch/brotli PIC.conf # OK
+#dev-util/cmocka PIC.conf # OK
+#media-libs/libsdl PIC.conf # OK
+#app-text/cmark PIC.conf # OK
+#app-text/editorconfig-core-c PIC.conf # OK
+#dev-libs/totem-pl-parser PIC.conf # OK
+#net-libs/libssh2 PIC.conf # OK
+#dev-db/mariadb-connector-c PIC.conf # OK
+#net-libs/libvncserver PIC.conf # OK
+#dev-lua/luv PIC.conf # OK
+#media-gfx/fontforge PIC.conf # OK
+#media-plugins/gst-plugins-a52dec PIC.conf # OK
+#media-plugins/gst-plugins-dvdread PIC.conf # OK
+#media-plugins/gst-plugins-x264 PIC.conf # OK
+#dev-libs/opencl-icd-loader PIC.conf # OK
+#net-libs/glib-networking PIC.conf # OK
+#media-plugins/gst-plugins-dv PIC.conf # OK
+#media-plugins/gst-plugins-mpeg2dec PIC.conf # OK
+#gui-libs/libadwaita PIC.conf # OK
+#dev-util/d-spy PIC.conf # OK
+#dev-util/sysprof PIC.conf # OK
+#gnome-extra/gnome-characters PIC.conf # OK
+#app-crypt/gcr PIC.conf # OK
+#net-libs/libnma PIC.conf # OK
+#dev-libs/libportal PIC.conf # OK
+#net-wireless/gnome-bluetooth PIC.conf # OK 
+#dev-libs/libdazzle PIC.conf # OK
+#gui-libs/gtksourceview PIC.conf # OK
+#media-video/cheese PIC.conf # OK
+#media-libs/netpbm PIC.conf # OK
+#dev-libs/template-glib PIC.conf # OK
+#gnome-base/libgnomekbd PIC.conf # OK
+#x11-base/xorg-server PIC.conf # OK
+#sys-apps/portage PIC.conf # OK
+#sys-apps/fwupd PIC.conf # OK
+#net-libs/libsoup PIC.conf # OK
+#media-video/ffmpeg PIC.conf # OK
+#sci-geosciences/geocode-glib PIC.conf # OK
+#net-libs/rest PIC.conf
+#media-libs/grilo PIC.conf # OK
+#media-plugins/gst-plugins-libav PIC.conf # OK
+#media-libs/libchamplain PIC.conf # OK
+#dev-libs/libgweather PIC.conf # OK
+#sys-libs/libosinfo PIC.conf # OK
+#x11-wm/mutter PIC.conf # OK
+#net-libs/gnome-online-accounts PIC.conf # OK
+#gnome-base/gvfs PIC.conf # OK
+#dev-libs/libgdata PIC.conf # OK
+#gnome-extra/gnome-calendar PIC.conf # OK
+#dev-libs/folks PIC.conf # OK
+#gnome-extra/gnome-contacts PIC.conf # OK
+#gnome-base/gnome-shell PIC.conf # OK
+#gnome-base/gdm PIC.conf # OK
+#dev-util/glade PIC.conf # OK
+#gui-libs/libhandy PIC.conf # OK
+#dev-libs/libpeas PIC.conf # OK
+#www-client/epiphany PIC.conf # OK
+#gnome-extra/gnome-calculator PIC.conf # OK
+#media-gfx/eog PIC.conf # OK
+#gui-libs/tepl PIC.conf # OK
+#app-text/evince PIC.conf # OK
+#media-gfx/shotwell PIC.conf # OK
+#app-editors/gedit PIC.conf # OK
+#dev-ruby/rbs PIC.conf # OK
+#dev-ruby/json PIC.conf # OK
+#dev-ruby/racc PIC.conf # OK
+#app-misc/tracker PIC.conf # OK
+#media-plugins/grilo-plugins PIC.conf # OK
+#media-video/totem PIC.conf # OK
+#app-text/ghostscript-gpl PIC.conf # OK
+#app-misc/tracker-miners PIC.conf # OK
+#media-gfx/gnome-photos PIC.conf # OK
+#mail-client/evolution PIC.conf # OK
+#gnome-extra/sushi PIC.conf # OK
+
+#sys-apps/systemd easy.conf #no-Ofast.conf PIC.conf # OK no-lto Добавил дополнительно
+#sys-auth/polkit no-Ofast.conf PIC.conf # OK
+#x11-libs/gtksourceview PIC.conf # OK
+#gnome-base/nautilus PIC.conf # OK
+#sys-apps/groff no-Ofast.conf PIC.conf # OK
+
+
+#dev-libs/libinput PIC.conf # OK
+#dev-lang/python PIC.conf # OK no-Ofast из-за предполагаемых глюков
+#dev-lang/luajit no-Ofast.conf PIC.conf #easy.conf PIC.conf  #PIC.conf # OK
+#dev-util/meson no-Ofast.conf PIC.conf
+
+#media-libs/chromaprint PIC.conf
+#net-libs/webkit-gtk O2.conf no-lto.conf PIC.conf easy-ldflags.conf  #no-lto.conf #no-Ofast.conf PIC.conf # ????
+#app-editors/neovim O2.conf PIC.conf #easy.conf #no-lto.conf #no-Ofast.conf PIC.conf
+
+
+
+

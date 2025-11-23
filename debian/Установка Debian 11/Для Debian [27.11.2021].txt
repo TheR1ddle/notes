@@ -1,0 +1,157 @@
+Firejail - песочница для приложений, например браузера. Есть в репозитории.
+
+Dr.Web
+apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 8C42FC58D8752769
+echo "deb http://repo.drweb.com/drweb/debian 11.1 non-free" >> /etc/apt/sources.list.d/drweb.list
+apt-get update
+apt-get install drweb-workstations
+
+Яндекс Браузер
+Выполните в консоли команду:
+sudo add-apt-repository "deb https://repo.yandex.ru/yandex-browser/deb beta main"
+Скачайте ключ электронной подписи, выполнив в консоли команду:
+curl https://repo.yandex.ru/yandex-browser/YANDEX-BROWSER-KEY.GPG --output YANDEX-BROWSER-KEY.GPG
+Пропишите ключ в дистрибутив, выполнив в консоли команду:
+sudo apt-key add YANDEX-BROWSER-KEY.GPG
+
+Яндекс Диск
+echo "deb http://repo.yandex.ru/yandex-disk/deb/ stable main" | sudo tee -a /etc/apt/sources.list.d/yandex-disk.list > /dev/null && wget http://repo.yandex.ru/yandex-disk/YANDEX-DISK-KEY.GPG -O- | sudo apt-key add - && sudo apt-get update && sudo apt-get install -y yandex-disk
+
+Steam
+$ sudo tee /etc/apt/sources.list.d/steam.list <<'EOF'
+deb [arch=amd64,i386] http://repo.steampowered.com/steam/ stable steam
+deb-src [arch=amd64,i386] http://repo.steampowered.com/steam/ stable steam
+EOF
+$ sudo dpkg --add-architecture i386
+$ sudo apt-get update
+$ sudo apt-get install \
+  libgl1-mesa-dri:amd64 \
+  libgl1-mesa-dri:i386 \
+  libgl1-mesa-glx:amd64 \
+  libgl1-mesa-glx:i386 \
+  steam-launcher
+
+WhatsApp через браузер (в Яндекс Браузере можно вынести как ярлык приложения)
+
+Skype
+curl -sSL https://repo.skype.com/data/SKYPE-GPG-KEY -o skype_gpg_key
+gpg --no-default-keyring --keyring ./skype_signing_key_temp.gpg --import ./skype_gpg_key
+gpg --no-default-keyring --keyring ./skype_signing_key_temp.gpg --export > ./skype_signing_key.gpg
+sudo mv skype_signing_key.gpg /etc/apt/trusted.gpg.d/
+echo "deb [arch=amd64] https://repo.skype.com/deb stable main" | sudo tee /etc/apt/sources.list.d/skype-stable.list
+sudo apt update
+sudo apt install skypeforlinux
+
+
+TeamViewer устанавливать пакет с сайта, пакет пропишет репозиторий самостоятельно
+wget -O - https://download.teamviewer.com/download/linux/signature/TeamViewer2017.asc | apt-key add -
+
+
+Sweeper - стандартный чистильщик KDE (Аналог CCleaner)
+
+ZOOM - ставить скачанный с оф. сайта пакет
+
+btrfstune - для настройки файловой системы (btrfs-tools)
+flushoncommit, если нужна строгая транзакционная семантика всех записей на диск.
+Предположительные опции для SSD: treelog,usebackuproot,ssd,ssd_spread,space_cache=v2,rescue,max_inline=1024,flushoncommit,fatal_errors=bug,discard,datasum,datacow,barrier,compress=lzo,acl,big_metadata,extended_iref,free_space_tree,mixed_backref,BLAKE2b
+"rescue" - на случай монтирования повреждённой ФС
+
+sudo mount -t btrfs -o defaults,relatime,rw,suid,treelog,ssd,ssd_spread,space_cache=v2,flushoncommit,fatal_errors=bug,discard,datasum,datacow,barrier,compress=lzo,acl --verbose /dev/sda1 ./debian
+mount: /dev/sda1 mounted on /mnt/debian.
+
+ID 259 gen 17 top level 5 path @
+ID 260 gen 18 top level 5 path @boot
+ID 261 gen 19 top level 5 path @swap
+
+sudo debootstrap --arch=amd64 --verbose --include=console-cyrillic,locales,linux-image-amd64,grub-pc,linux-headers-amd64,nvidia-driver,firmware-misc-nonfree,task-kde-desktop  --print-debs bullseye /mnt/debian http://mirror.yandex.ru/debian
+
+
+Используя следующую команду можно уменьшить потребление памяти на создание снимков:
+snapper set-config SPACE_LIMIT=0.2 NUMBER_LIMIT=2-6 NUMBER_LIMIT_IMPORTANT=4
+Которая означает:
+до 20% дискового пространства корневой файловой системы (8 ГБ из 40-а ГБ разрадела)
+единовременно иметь от 2 до 6 обычных снимков
+единовременно иметь 4 важных снимка
+
+
+SWAP
+Если Вы работаете ls /mnt, Вы будете видеть @, @home и другие подобъемы, которые могут быть там.
+
+Создайте новое @swap подобъем.
+
+sudo btrfs sub create /mnt/@swap
+Размонтирование /dev/sda1 от /mnt
+
+sudo umount /mnt
+Создать /swap каталог, где мы планируем смонтироваться @swap подобъем.
+
+sudo mkdir /swap
+Смонтируйтесь @swap подобъем к /swap.
+
+sudo mount -o subvol=@swap /swap
+Создайте файл подкачки.
+
+sudo touch /swap/swapfile
+Установите 600 полномочий на файл.
+
+sudo chmod 600 /swap/swapfile
+Отключите COW для этого файла.
+
+sudo chattr +C /swap/swapfile
+Размер набора файла подкачки к 4G как пример.
+
+sudo fallocate /swap/swapfile -l4g
+Отформатируйте своп-файл
+
+sudo mkswap /swap/swapfile
+Включите файл подкачки.
+
+sudo swapon /swap/swapfile
+Теперь новая подкачка должна работать.
+
+Также необходимо обновить /etc/fstab смонтировать все это на начальной загрузке. Добавьте там две строки:
+
+UUID=XXXXXXXXXXXXXXX /swap btrfs subvol=@swap 0 0
+/swap/swapfile none swap sw 0 0
+
+
+Автоматическое перенаправление на быстрые зеркала
+deb http://http.debian.net/debian
+
+Yandex зеркало
+deb http://mirror.yandex.ru/debian bullseye main
+deb-src http://mirror.yandex.ru/debian bullseye main
+
+deb http://mirror.yandex.ru/debian bullseye-updates main
+deb-src http://mirror.yandex.ru/debian bullseye-updates main
+
+deb https://mirror.yandex.ru/debian-security bullseye-security main
+deb-src https://mirror.yandex.ru/debian-security bullseye-security main
+
+#------------------------------------------------------------------------------#
+#                      UNOFFICIAL  REPOS                       
+#------------------------------------------------------------------------------#
+
+###### 3rd Party Binary Repos
+###Debian Multimedia
+deb [arch=amd64,i386] http://www.deb-multimedia.org bullseye main non-free
+
+###Skype
+deb [arch=amd64] https://repo.skype.com/deb stable main
+
+###Steam
+deb [arch=i386,amd64] http://repo.steampowered.com/steam/ precise steam
+
+###Teamviewer
+deb http://linux.teamviewer.com/deb stable main
+
+###Visual Studio Code
+deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main
+
+wget http://www.deb-multimedia.org/pool/main/d/deb-multimedia-keyring/deb-multimedia-keyring_2016.8.1_all.deb && dpkg -i deb-multimedia-keyring_2016.8.1_all.deb
+apt-key adv --keyserver ha.pool.sks-keyservers.net --recv-keys 1F3045A5DF7587C3
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F24AEA9FB05498B7
+wget -O - https://download.teamviewer.com/download/linux/signature/TeamViewer2017.asc | apt-key add -
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg && mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+
+

@@ -1,0 +1,95 @@
+Драйвер WiFi
+
+2. Installing AUR Package Manager
+How to Install Yay for Manjaro GNU/Linux
+
+Installing Yay Aur Package Installer
+3. Installing Realtek rtl8812AU Driver
+Then to Install Realtek rtl8812AU Driver for Arch
+So now you dispose of several alternatives, here in order of AUR votes:
+
+yay -Sy rtl88xxau-aircrack-dkms-git
+yay -Sy rtl8812au-dkms-git
+yay -Sy rtl8812au-inject-dkms-git
+yay -Sy rtl8821au-dkms-git
+yay -Sy rtl88x2bu-dkms-git
+Last, try to Search in the AUR Packages for someone Driver of the Group specified in the Intro.
+Especially relevant: the rtl8812AU Aircrack-ng Driver support “Monitor mode” and “Frame injection”.
+
+4. Loading Realtek rtl8812AU Driver
+Now to Load Realtek Driver into Arch’s Kernel
+Try to Load it with the following Command:
+
+sudo modprobe 8812au
+Possibly Reboot to Activate your Device:
+
+sudo reboot now
+
+
+
+
+
+Шпаргалка по Pacman
+Сразу хочу извинится, авторство не мое, первоисточник найти не могу, если автор найдется с удовольствием впишу копирайт :) А так считаю, что полезная штука и должна здесь быть.
+
+Установка
+
+# Установка пакетов
+$ pacman -S имя_пакета
+
+# Установка пакета с обновлением системы
+$ pacman -Syu
+
+# Установка пакета из файла
+$ pacman -U /путь_к_файлу/файл.tar.xz
+
+# или из сети
+$ pacman -U http://www.example.com/repo/example.pkg.tar.xz
+
+
+Сохранение/восстановление
+
+# Просмотреть список установленных пакетов
+$ pacman -Qqe | grep -v "$(pacman -Qmq)"
+
+# Сохранить список установленных пакетов
+$ pacman -Qqe | grep -v "$(pacman -Qmq)" > pkglist
+
+# Установить из списка пакеты
+$ pacman -S $(cat pkglist)
+
+
+Чистка
+# Просмотреть список пакетов сирот
+$ pacman -Qdt
+
+
+Удаление
+
+# Удалить пакет
+$ pacman -R имя_пакета
+
+# Удалить пакет с зависимостями(не используемыми другими пакетами)
+$ pacman -Rs имя_пакета
+
+# Удалить пакет с зависимыми и зависящами пакетами
+$ pacman -Rsc имя_пакета
+
+# Удалить пакеты "сироты"
+$ pacman -Rsn $(pacman -Qdtq)
+
+
+Работа с кэшем
+# Очистка кэша неустановленных пакетов
+$ pacman -Sc
+
+# Очистка кэша пакетов
+$ pacman -Scc
+
+
+Обвновление
+# Обновление системы
+$ pacman -Syu
+
+
+

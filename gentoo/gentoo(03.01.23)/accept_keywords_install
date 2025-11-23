@@ -1,0 +1,239 @@
+=sys-kernel/linux-headers-6.1::gentoo ~amd64
+=sys-libs/glibc-2.36-r7:2.2::gentoo ~amd64
+=dev-lang/luajit-2.1.0_beta3_p20220613:2/2.1.0_beta3_p20220613::gentoo ~amd64
+=sys-devel/llvm-common-15.0.7::gentoo ~amd64
+=media-libs/alsa-ucm-conf-1.2.8::gentoo ~amd64
+=dev-python/ensurepip-setuptools-66.1.1::gentoo ~amd64
+=sys-apps/install-xattr-0.8-r1::gentoo ~amd64
+=app-editors/vim-core-9.0.1157::gentoo ~amd64
+=sys-apps/diffutils-3.9::gentoo ~amd64
+=media-libs/nv-codec-headers-11.1.5.2::gentoo ~amd64
+=sys-kernel/linux-firmware-20230117::gentoo ~amd64
+=sys-devel/gcc-config-2.10::gentoo ~amd64
+=sys-devel/binutils-config-5.5::gentoo ~amd64
+=sys-fs/fuse-3.13.0-r1:3::gentoo ~amd64
+=sys-devel/patch-2.7.6-r5::gentoo ~amd64
+=app-portage/elt-patches-20221210::gentoo ~amd64
+=dev-libs/libunistring-1.1-r1:0/5::gentoo ~amd64
+=sys-libs/binutils-libs-2.40-r1:0/2.40::gentoo ~amd64
+=sys-kernel/installkernel-gentoo-6::gentoo ~amd64
+=net-misc/yandex-disk-0.1.6.1080_p1::gentoo ~amd64
+=app-admin/perl-cleaner-2.30-r1::gentoo ~amd64
+=dev-lang/spidermonkey-102.7.0:102::gentoo ~amd64
+=dev-libs/glib-2.74.5:2::gentoo ~amd64
+=media-libs/gstreamer-1.20.5:1.0::gentoo ~amd64
+=dev-lang/swig-4.1.1-r1::gentoo ~amd64
+=dev-libs/libusb-compat-0.1.8::gentoo ~amd64
+=dev-python/jaraco-context-4.3.0::gentoo ~amd64
+=dev-util/gdbus-codegen-2.74.5::gentoo ~amd64
+=dev-util/glib-utils-2.74.5::gentoo ~amd64
+=gui-libs/gtksourceview-5.6.2:5::gentoo ~amd64
+=media-libs/gst-plugins-bad-1.20.5:1.0::gentoo ~amd64
+=media-plugins/gst-plugins-faad-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-dts-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-orc -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-resindvd-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-opus-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="(64) -32 (-x32)" 0 KiB
+=media-libs/gst-plugins-ugly-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="nls -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-cdparanoia-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-v4l2-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="udev -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-vpx-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-a52dec-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-orc -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-dvdread-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-flac-1.20.4-r1-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-wavpack-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-x264-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-jpeg-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="(64) -32 (-x32)" 0 KiB
+=media-plugins/gst-plugins-assrender-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-sound/mpg123-1.31.1-2::gentoo [1.31.2::gentoo] USE="alsa ipv6 pulseaudio sdl (-coreaudio) -int-quality -jack -nas -oss -portaudio" ABI_X86="32 (64) (-x32)" CPU_FLAGS_X86="sse (-3dnow) (-3dnowext) (-mmx)" 0 KiB
+=media-plugins/gst-plugins-mpg123-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-gdkpixbuf-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="(64) -32 (-x32)" 0 KiB
+=media-plugins/gst-plugins-lame-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-meta-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="X a52 aac alsa cdda dts dv dvd ffmpeg flac lame libass libvisual mp3 mpeg ogg pulseaudio taglib theora v4l vcd vorbis vpx wavpack x264 -dvb -http -jack -modplug -opus -oss -vaapi" ABI_X86="32 (64) (-x32)" 0 KiB
+=sys-libs/ncurses-6.3_p20221203-r2:0/6::gentoo [6.4:0/6::gentoo] USE="cxx gpm profile (split-usr) stack-realign (tinfo) -ada -debug -doc -minimal -static-libs -test -trace -verify-sig" ABI_X86="32 (64) (-x32)" 5 734 KiB
+=sys-libs/readline-8.1_p2-r1:0/8::gentoo [8.2_p1:0/8::gentoo] USE="(split-usr) (unicode) -static-libs -utils -verify-sig" ABI_X86="32 (64) (-x32)" 2 927 KiB
+=app-shells/bash-5.1_p16-r2::gentoo [5.2_p15-r1::gentoo] USE="net nls (readline) -afs -bashlogger -examples -mem-scramble -plugins -verify-sig (-pgo%)" 10 250 KiB
+=sys-apps/grep-3.7::gentoo [3.8-r1::gentoo] USE="nls pcre -static -verify-sig (-egrep-fgrep%*)" 1 603 KiB
+=sys-devel/make-4.3::gentoo [4.4::gentoo] USE="nls -guile -static -verify-sig" 2 263 KiB
+=sys-libs/slang-2.3.2::gentoo [2.3.3::gentoo] USE="pcre png readline zlib -cjk -static-libs" ABI_X86="(64) -32 (-x32)" 1 550 KiB
+=sys-devel/m4-1.4.19::gentoo [1.4.19-r1::gentoo] USE="nls -examples -verify-sig" 0 KiB
+=dev-libs/gmp-6.2.1-r2:0/10.4::gentoo [6.2.1-r5:0/10.4::gentoo] USE="asm cxx -doc -pic -static-libs (-cpudetection%*)" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-libs/mpfr-4.1.1_p1:0/6::gentoo [4.2.0:0/6::gentoo] USE="-static-libs (-verify-sig%)" ABI_X86="(64) -32 (-x32)" 0 KiB
+=dev-libs/mpc-1.2.1:0/3::gentoo [1.3.1:0/3::gentoo] USE="-static-libs" ABI_X86="(64) -32 (-x32)" 820 KiB
+=sys-devel/libtool-2.4.7:2::gentoo [2.4.7-r1:2::gentoo] USE="-vanilla" 0 KiB
+=media-libs/freetype-2.12.1-r1:2::gentoo [2.12.1-r2:2::gentoo] USE="X adobe-cff bzip2 cleartype-hinting png svg -brotli -debug -doc -fontforge -harfbuzz (-infinality) -static-libs -utils" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-libs/lcms-2.13.1-r3:2::gentoo [2.14-r4:2::gentoo] USE="jpeg threads%* tiff zlib -doc -static-libs -test%" ABI_X86="(64) -32 (-x32)" 7 106 KiB
+=dev-libs/nspr-4.35::gentoo [4.35-r1::gentoo] USE="-debug" ABI_X86="32 (64) (-x32)" 0 KiB
+=x11-libs/libXau-1.0.10::gentoo [1.0.11::gentoo] USE="-doc" ABI_X86="32 (64) (-x32)" 266 KiB
+=x11-libs/libXdmcp-1.1.3-r1::gentoo [1.1.4-r2::gentoo] USE="-doc" ABI_X86="32 (64) (-x32)" 325 KiB
+=app-text/hunspell-1.7.1:0/1.7::gentoo [1.7.2:0/1.7::gentoo] USE="ncurses nls readline -static-libs" L10N="ru -af -bg -ca -cs -cy -da -de -de-1901 -el -en -eo -es -et -fo -fr -ga -gl -he -hr -hu -ia -id -is -it -kk -km -ku -lt -lv -mi -mk -ms -nb -nl -nn -pl -pt -pt-BR -ro -sk -sl -sq -sv -sw -tn -uk -zu" 1 050 KiB
+=sys-apps/kmod-30::gentoo [30-r1::gentoo] USE="lzma (tools) zlib zstd -debug -doc -pkcs7 -python -static-libs" PYTHON_TARGETS="python3_10 -python3_9" 0 KiB
+=dev-lang/tcl-8.6.12-r1:0/8.6::gentoo [8.6.13:0/8.6::gentoo] USE="threads -debug" ABI_X86="(64) -32 (-x32)" 5 923 KiB
+=net-firewall/iptables-1.8.8-r5:0/1.8.3::gentoo [1.8.9:0/1.8.3::gentoo] USE="(split-usr) -conntrack -netlink -nftables -pcap -static-libs" 730 KiB
+=x11-libs/libxshmfence-1.3.1::gentoo [1.3.2::gentoo] ABI_X86="32 (64) (-x32)" 252 KiB
+=x11-libs/libfontenc-1.1.6::gentoo [1.1.7::gentoo] 267 KiB
+=app-eselect/eselect-vi-1.2::gentoo [20221122::gentoo] 3 KiB
+=app-text/opensp-1.5.2-r9::gentoo [1.5.2-r10::gentoo] USE="nls -doc -static-libs -test" 0 KiB
+[ebuild  N     ] media-libs/audiofile-0.3.6-r5:0/1::gentoo  USE="flac" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-util/re2c-2.1.1-r1::gentoo [2.2::gentoo] USE="-debug (-test%)" 1 310 KiB
+=x11-misc/compose-tables-1.8.1::gentoo [1.8.3::gentoo] 1 776 KiB
+=x11-libs/libX11-1.8.1::gentoo [1.8.3-r1::gentoo] USE="-doc -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=x11-libs/libxkbfile-1.1.1::gentoo [1.1.2::gentoo] ABI_X86="(64) -32 (-x32)" 302 KiB
+=x11-apps/xprop-1.2.5::gentoo [1.2.6::gentoo] 148 KiB
+=x11-libs/libXrandr-1.5.2::gentoo [1.5.3::gentoo] USE="-doc" ABI_X86="32 (64) (-x32)" 323 KiB
+=x11-libs/libXcomposite-0.4.5::gentoo [0.4.6::gentoo] USE="-doc" ABI_X86="32 (64) (-x32)" 310 KiB
+=x11-libs/libXdamage-1.1.5::gentoo [1.1.6::gentoo] ABI_X86="32 (64) (-x32)" 297 KiB
+=x11-apps/xkbcomp-1.4.5::gentoo [1.4.6::gentoo] 246 KiB
+=x11-libs/libXres-1.2.1::gentoo [1.2.2::gentoo] USE="-doc" 304 KiB
+=x11-libs/xcb-util-0.4.0-r2::gentoo [0.4.1::gentoo] ABI_X86="(64) -32 (-x32)" 291 KiB
+=sys-apps/iproute2-6.0.0::gentoo [6.1.0::gentoo] USE="(caps) iptables (selinux) (split-usr) -atm -berkdb -bpf -elf -libbsd -minimal -nfs" 880 KiB
+=sys-process/psmisc-23.4-r1::gentoo [23.6::gentoo] USE="X ipv6%* nls (selinux) -test (-apparmor%)" 362 KiB
+=virtual/libcrypt-2:0/2::gentoo [2-r1:0/2::gentoo] USE="-static-libs" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-lang/perl-5.36.0-r1:0/5.36::gentoo [5.36.0-r2:0/5.36::gentoo] USE="gdbm -berkdb -debug -doc -ithreads -minimal -quadmath" 0 KiB
+=dev-libs/nss-3.79.2::gentoo [3.87::gentoo] USE="utils -cacert -test" ABI_X86="32 (64) (-x32)" 82 838 KiB
+=sys-libs/libxcrypt-4.4.28-r2:0/1::gentoo [4.4.33:0/1::gentoo] USE="(compat) (split-usr) (system) -headers-only -static-libs -test" ABI_X86="32 (64) (-x32)" 605 KiB
+=sys-apps/help2man-1.48.5::gentoo [1.49.3::gentoo] USE="nls" 200 KiB
+=app-text/po4a-0.66::gentoo [0.68::gentoo] USE="-test" 4 141 KiB
+=sys-apps/texinfo-6.8::gentoo [7.0.1-r1::gentoo] USE="nls standalone -static" 4 846 KiB
+[ebuild  N     ] virtual/perl-IO-Zlib-1.110.0-r1::gentoo  0 KiB
+=net-dns/libidn2-2.3.4:0/2::gentoo  USE="nls -static-libs -verify-sig" ABI_X86="32 (64) (-x32)" 0 KiB
+[ebuild   R    ] sys-devel/gcc-11.3.1_p20221209:11::gentoo  USE="(custom-cflags) (cxx) fortran graphite hardened lto (multilib) nls nptl openmp (pie) sanitize (ssp) zstd* -ada (-cet) -d -debug -doc (-fixed-point) -go -jit (-libssp) -objc -objc++ -objc-gc (-pch) -pgo -systemtap -test -valgrind -vanilla -vtv" 0 KiB
+=dev-perl/Clone-0.450.0::gentoo [0.460.0::gentoo] USE="-test" 16 KiB
+=sys-apps/fakeroot-1.27::gentoo [1.30.1::gentoo] USE="acl nls -debug -test" 532 KiB
+=net-libs/gnutls-3.7.8:0/30.30::gentoo  USE="cxx idn nls openssl seccomp tls-heartbeat zlib zstd -brotli -dane -doc -examples -guile -pkcs11 -sslv2 -sslv3 -static-libs -test (-test-full) -tools -valgrind -verify-sig" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-perl/HTTP-Message-6.330.0::gentoo [6.440.0::gentoo] USE="-test" 88 KiB
+=dev-libs/openssl-1.1.1s:0/1.1::gentoo [3.0.7-r2:0/3::gentoo] USE="asm tls-compression -rfc3779 -sctp -sslv3% -static-libs -test -tls-heartbeat% -vanilla -verify-sig -weak-ssl-ciphers (-fips%) (-ktls%)" ABI_X86="32 (64) (-x32)" CPU_FLAGS_X86="(sse2)" 9 638 KiB
+=net-misc/curl-7.87.0-r2::gentoo  USE="adns ftp http2 idn imap ipv6 openssl pop3 progress-meter samba smtp ssl tftp zstd -alt-svc -brotli -gnutls -gopher -hsts -kerberos -ldap -mbedtls (-nghttp3) -nss (-quiche) -rtmp (-rustls) -ssh -sslv3 -static-libs -telnet -test -verify-sig -websockets" ABI_X86="32 (64) (-x32)" CURL_SSL="openssl -gnutls -mbedtls -nss (-rustls)" 0 KiB
+=app-arch/libarchive-3.6.1-r1:0/13::gentoo  USE="acl blake2 bzip2 e2fsprogs iconv lzma lzo xattr zstd -expat -lz4 -nettle -static-libs -verify-sig" ABI_X86="32 (64) (-x32)" 0 KiB
+=sys-apps/coreutils-9.1-r2::gentoo  USE="acl (caps) nls openssl (selinux) (split-usr) (xattr) -gmp -hostname -kill -multicall -static -test -vanilla -verify-sig" 0 KiB
+[binary  rR    ] net-misc/wget-1.21.3-r1-1::gentoo  USE="idn ipv6 nls pcre (ssl) zlib -cookie-check -debug -gnutls -metalink -ntlm -static -test -uuid -verify-sig" 0 KiB
+=net-misc/rsync-3.2.4-r3::gentoo [3.2.7-r2::gentoo] USE="acl iconv ipv6%* ssl xattr zstd -examples -lz4 -stunnel -system-zlib -verify-sig -xxhash (-rrsync%)" PYTHON_SINGLE_TARGET="python3_10 -python3_9 (-python3_11%)" 1 089 KiB
+=app-text/mupdf-1.21.0:0/1.21.0::gentoo [1.21.1:0/1.21.1::gentoo] USE="X javascript opengl ssl (-drm%*)" 53 471 KiB
+=dev-libs/libevent-2.1.12:0/2.1-7::gentoo  USE="clock-gettime ssl threads -debug -malloc-replacement -static-libs -test -verbose-debug" ABI_X86="(64) -32 (-x32)" 0 KiB
+=dev-perl/Net-SSLeay-1.920.0::gentoo  USE="-examples -minimal -test" 0 KiB
+=app-portage/portage-utils-0.94.3::gentoo [0.94.4::gentoo] USE="openmp qmanifest qtegrity -static" 1 763 KiB
+=dev-perl/Crypt-OpenSSL-Guess-0.150.0::gentoo  USE="-test" 0 KiB
+=dev-perl/Crypt-OpenSSL-Bignum-0.90.0-r1::gentoo  0 KiB
+=dev-perl/Net-DNS-SEC-1.200.0::gentoo  USE="-test" 0 KiB
+=net-libs/neon-0.32.4:0/27::gentoo  USE="expat nls ssl zlib -doc -gnutls -kerberos -libproxy -pkcs11 -test" ABI_X86="(64) -32 (-x32)" 0 KiB
+=app-crypt/rhash-1.4.2::gentoo [1.4.3::gentoo] USE="nls ssl -debug -static-libs" ABI_X86="(64) -32 (-x32)" 408 KiB
+=dev-libs/xmlsec-1.2.36::gentoo [1.2.37::gentoo] USE="nss openssl -doc -gcrypt -gnutls -static-libs -test" 1 959 KiB
+=www-client/w3m-0.5.3_p20220429::gentoo [0.5.3_p20220429-r1::gentoo] USE="X gpm nls ssl unicode -fbcon -gdk-pixbuf -imlib -lynxkeymap -nntp -xface" L10N="-ja" 0 KiB
+=app-crypt/gnupg-2.2.40::gentoo [2.4.0::gentoo] USE="bzip2 nls readline (selinux) ssl usb -doc -ldap -smartcard -test -tofu* -tools -user-socket -verify-sig -wks-server (-tpm%)" 7 131 KiB
+=dev-perl/IO-Socket-SSL-2.74.0::gentoo [2.78.0::gentoo] USE="idn -examples -test" 247 KiB
+=dev-util/cmake-3.24.3::gentoo [3.25.2::gentoo] USE="ncurses -doc -emacs -qt5 -test -verify-sig" 10 637 KiB
+=dev-perl/Crypt-OpenSSL-Random-0.150.0::gentoo [0.150.0-r1::gentoo] 0 KiB
+[ebuild  N     ] dev-libs/geoip-1.6.12-r1::gentoo  USE="-static-libs" 158 KiB
+=dev-libs/libical-3.0.14-r1:0/3::gentoo [3.0.16:0/3::gentoo] USE="glib introspection vala -doc -examples -static-libs -test" 867 KiB
+=app-text/qpdf-11.2.0-r1:0/11::gentoo  USE="ssl -doc -examples -gnutls -test" 0 KiB
+=dev-lua/luv-1.44.2.0::gentoo  USE="-test" LUA_SINGLE_TARGET="luajit -lua5-1 -lua5-3 -lua5-4" 0 KiB
+=dev-db/mariadb-connector-c-3.2.7:0/3::gentoo  USE="curl ssl -gnutls -kerberos -static-libs -test" ABI_X86="(64) -32 (-x32)" 0 KiB
+=dev-perl/Crypt-OpenSSL-RSA-0.330.0::gentoo  USE="-test" 0 KiB
+=net-libs/libssh2-1.10.0::gentoo  USE="zlib -gcrypt -mbedtls" ABI_X86="(64) -32 (-x32)" 0 KiB
+=app-text/editorconfig-core-c-0.12.4::gentoo [0.12.5::gentoo] USE="cli -doc" 71 KiB
+[ebuild  N     ] dev-perl/Geo-IP-1.510.0-r1::gentoo  152 KiB
+=app-editors/neovim-0.8.1::gentoo [0.8.2::gentoo] USE="lto nvimpager tui -test" LUA_SINGLE_TARGET="luajit -lua5-1" 11 121 KiB
+=mail-filter/spamassassin-3.4.6-r2::gentoo [4.0.0-r1::gentoo] USE="ipv6 ssl -berkdb -cron -ldap -mysql -postgres -qmail -sqlite -test (-verify-sig%)" 6 023 KiB
+=dev-vcs/git-2.39.1::gentoo  USE="blksha1 curl gnome-keyring gpg highlight iconv nls pcre perl safe-directory (selinux) webdav -cgi -cvs -doc -mediawiki -mediawiki-experimental -perforce -subversion -test -tk -xinetd" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 0 KiB
+=www-plugins/chrome-binary-plugins-109.0.5414.74:stable::gentoo [110.0.5481.38_beta:beta::gentoo] 91 411 KiB
+=media-libs/fontconfig-2.14.0-r1:1.0::gentoo [2.14.1-r1:1.0::gentoo] USE="-doc -static-libs% -test (-nls%*)" ABI_X86="32 (64) (-x32)" 1 398 KiB
+=dev-lang/tk-8.6.12:0/8.6::gentoo [8.6.13:0/8.6::gentoo] USE="threads truetype (-aqua) -debug -test -xscreensaver" ABI_X86="(64) -32 (-x32)" 4 410 KiB
+=dev-lang/python-3.10.9:3.10::gentoo  USE="ensurepip gdbm hardened libedit lto ncurses pgo readline sqlite ssl (tk) (xml) -bluetooth -build -examples -test -valgrind -verify-sig" 0 KiB
+=dev-python/setuptools-65.6.3-r1::gentoo [66.1.1::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 0 KiB
+=dev-util/meson-0.64.1::gentoo [1.0.0::gentoo] USE="(-test)" PYTHON_TARGETS="python3_10 -python3_9 -python3_11" 2 041 KiB
+=sys-apps/systemd-252.4:0/2::gentoo [252.4-r1:0/2::gentoo] USE="acl (audit) dns-over-tls elfutils gcrypt idn iptables kmod lz4 lzma openssl pam pcre policykit resolvconf seccomp (selinux) (split-usr) sysv-utils zstd -apparmor -cgroup-hybrid -cryptsetup -curl -fido2 -gnuefi -gnutls (-homed) -http -importd -pkcs11 -pwquality -qrcode -test -tpm -vanilla -xkb" ABI_X86="32 (64) (-x32)" 0 KiB
+=sys-auth/polkit-121::gentoo [122::gentoo] USE="duktape gtk introspection pam (selinux) systemd -examples -kde -test (-daemon%*)" 726 KiB
+=x11-libs/libxkbcommon-1.4.1::gentoo [1.5.0::gentoo] USE="X -doc -static-libs -test -tools -wayland" ABI_X86="(64) -32 (-x32)" 461 KiB
+=dev-python/typing-extensions-4.3.0::gentoo [4.4.0::gentoo] USE="(-test%)" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 47 KiB
+=app-misc/pax-utils-1.3.5::gentoo [1.3.6-r1::gentoo] USE="(caps) man -python (-seccomp) -test" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 117 KiB
+=dev-python/attrs-22.1.0::gentoo [22.2.0::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 197 KiB
+=x11-libs/libXpm-3.5.13::gentoo [3.5.14::gentoo] USE="(-doc%)" ABI_X86="(64) -32 (-x32)" 453 KiB
+=dev-libs/libgusb-0.4.2::gentoo [0.4.3::gentoo] USE="introspection vala -gtk-doc -test" ABI_X86="(64) -32 (-x32)" 48 KiB
+=dev-python/cryptography-38.0.4::gentoo [39.0.0::gentoo] USE="-debug -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 754 KiB
+=dev-python/urllib3-1.26.13::gentoo [1.26.14::gentoo] USE="-brotli -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 294 KiB
+=net-misc/iputils-20211215::gentoo [20221126::gentoo] USE="arping (caps) filecaps idn nls -clockdiff -doc -rarpd% -rdisc% -static% -test -tracepath" 530 KiB
+[ebuild   R    ] media-fonts/cantarell-0.303.1::gentoo [0.303.1::4nykey] USE="X (-autohint%) (-binary%) (-font_types_otf%*) (-variable%)" 0 KiB
+[ebuild  NS    ] sys-devel/llvm-14.0.6-r2:14::gentoo [15.0.7:15::gentoo] USE="binutils-plugin libffi ncurses xml -debug -doc -exegesis -libedit -test -verify-sig -xar -z3 (-zstd%*)" ABI_X86="32 (64) (-x32)" LLVM_TARGETS="(AArch64) (AMDGPU) (ARM) (AVR) (BPF) (Hexagon) (Lanai) (MSP430) (Mips) (NVPTX) (PowerPC) (RISCV) (Sparc) (SystemZ) (VE) (WebAssembly) (X86) (XCore) (-ARC) (-CSKY) (-M68k) (-DirectX%) (-LoongArch%) (-SPIRV%)" 103 372 KiB
+=dev-python/networkx-2.8.8::gentoo [3.0::gentoo] USE="-test" PYTHON_TARGETS="python3_10 -python3_9 -python3_11" 0 KiB
+=dev-lang/python-3.11.1:3.11::gentoo  USE="ensurepip gdbm hardened libedit lto ncurses pgo readline sqlite ssl (tk) -bluetooth -build -examples -test -valgrind -verify-sig" 0 KiB
+=dev-python/pygments-2.13.0::gentoo [2.14.0::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 4 223 KiB
+=dev-python/markupsafe-2.1.1-1::gentoo [2.1.2::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 0 KiB
+=dev-python/m2crypto-0.38.0::gentoo  USE="-test" PYTHON_TARGETS="python3_10 -python3_9 -python3_11" 0 KiB
+=dev-python/cython-0.29.32::gentoo [0.29.33::gentoo] USE="-doc -emacs -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 2 061 KiB
+=media-plugins/gst-plugins-dv-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-mpeg2dec-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-libav-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="nls -test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-libvisual-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-taglib-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=media-plugins/gst-plugins-mplex-1.20.4:1.0::gentoo [1.20.5:1.0::gentoo] USE="-test" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-python/alabaster-0.7.12-r1::gentoo [0.7.13::gentoo] PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 0 KiB
+=dev-python/pytz-2022.6::gentoo [2022.7.1::gentoo] PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 307 KiB
+[ebuild  NS    ] sci-geosciences/geocode-glib-3.26.4-r1:0::gentoo [3.26.4-r201:2::gentoo] USE="introspection -gtk-doc -test" 0 KiB
+=dev-libs/libsigc++-2.10.8:2::gentoo [2.12.0:2::gentoo] USE="-gtk-doc -test" ABI_X86="(64) -32 (-x32)" 4 882 KiB
+=app-misc/ca-certificates-20211016.3.86::gentoo [20211016.3.87::gentoo] USE="-cacert" 69 750 KiB
+=media-video/pipewire-0.3.63-r2:0/0.4::gentoo [0.3.64-r1:0/0.4::gentoo] USE="X bluetooth dbus gsettings gstreamer pipewire-alsa readline sound-server ssl systemd udev v4l -doc -echo-cancel -extra -flatpak -jack-client -jack-sdk -lv2 -modemmanager (-system-service) -test -zeroconf" ABI_X86="32 (64) (-x32)" 0 KiB
+=dev-python/requests-2.28.1-r1::gentoo [2.28.2::gentoo] USE="(test-rust) -socks5 -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 108 KiB
+=app-crypt/mit-krb5-1.20.1::gentoo  USE="keyutils nls pkinit (selinux) threads -doc -lmdb -openldap -test -xinetd" ABI_X86="32 (64) (-x32)" CPU_FLAGS_X86="aes" 0 KiB
+=dev-python/setuptools_scm-7.0.5::gentoo [7.1.0::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 70 KiB
+=dev-libs/libinput-1.21.0-r1:0/10::gentoo [1.22.1:0/10::gentoo] USE="-doc -test" INPUT_DEVICES="-wacom" 966 KiB
+=net-libs/libpsl-0.21.1-r1::gentoo [0.21.2::gentoo] USE="icu idn man%*" ABI_X86="(64) -32 (-x32)" 8 984 KiB
+=net-wireless/crda-4.14::gentoo  USE="-gcrypt" 0 KiB
+=sys-fs/cryptsetup-2.4.3-r2:0/12::gentoo  USE="argon2 nls openssl udev -fips -gcrypt -kernel -nettle -pwquality -reencrypt -ssh -static -static-libs -test -urandom" 0 KiB
+=dev-python/pydantic-1.10.2::gentoo [1.10.4::gentoo] USE="native-extensions -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 868 KiB
+=x11-apps/xset-1.2.4-r1::gentoo [1.2.5::gentoo] 143 KiB
+=dev-python/pyopenssl-22.1.0::gentoo [23.0.0::gentoo] USE="-doc -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 178 KiB
+=media-libs/libaom-3.4.0:0/3::gentoo [3.5.0:0/3::gentoo] USE="examples -doc -test" ABI_X86="(64) -32 (-x32)" CPU_FLAGS_X86="avx avx2 mmx sse sse2 sse3 sse4_1 sse4_2 ssse3" 5 055 KiB
+=x11-apps/xhost-1.0.8::gentoo [1.0.9::gentoo] USE="ipv6%*" 136 KiB
+=sys-apps/sandbox-2.29::gentoo [2.30-r1::gentoo] USE="nnp" ABI_X86="(32) (64) (-x32)" 443 KiB
+=dev-libs/libgit2-1.5.1:0/1.5::gentoo  USE="ssh threads -examples -gssapi -test -trace" 0 KiB
+[ebuild   R    ] dev-lang/rust-1.66.1:stable/1.66::gentoo  USE="clippy rust-analyzer rustfmt -debug -dist -doc (-llvm-libunwind) (-miri) (-nightly*) (-parallel-compiler) (-profiler*) -rust-src (-system-bootstrap) (-system-llvm) -test -verify-sig -wasm" ABI_X86="32 (64) (-x32)" CPU_FLAGS_X86="sse2" LLVM_TARGETS="AMDGPU NVPTX WebAssembly (X86) -AArch64 -ARM -AVR -BPF -Hexagon -Lanai -MSP430 -Mips -PowerPC -RISCV -Sparc -SystemZ -XCore" 0 KiB
+=dev-util/glslang-1.3.231-r2:0/1::gentoo [1.3.236:0/1::gentoo] ABI_X86="(64) -32 (-x32)" 3 572 KiB
+=app-admin/sudo-1.9.12_p2::gentoo  USE="nls pam secure-path (selinux) sendmail ssl -gcrypt -ldap -offensive -sasl -skey -sssd -verify-sig" 0 KiB
+=sys-apps/man-db-2.11.1-1::gentoo [2.11.2::gentoo] USE="manpager nls seccomp (selinux) zlib -static-libs" 0 KiB
+=media-libs/mesa-22.2.5::gentoo [22.3.3::gentoo] USE="X gles2 llvm lm-sensors proprietary-codecs (selinux) vulkan zstd -d3d9 -debug -gles1 -opencl -osmesa -test -unwind -vaapi -valgrind -vdpau -vulkan-overlay -wayland -xa -xvmc% -zink" ABI_X86="32 (64) (-x32)" CPU_FLAGS_X86="sse2" VIDEO_CARDS="d3d12 radeon radeonsi (-freedreno) -intel (-lima) -nouveau (-panfrost) -r300 -r600 (-v3d) (-vc4) -virgl (-vivante) -vmware" 16 138 KiB
+=app-crypt/p11-kit-0.23.22::gentoo [0.24.1-r1::gentoo] USE="asn1 libffi systemd trust -debug" ABI_X86="(64) -32 (-x32)" 811 KiB
+=net-misc/openssh-9.1_p1-r3::gentoo  USE="X (audit) pam (pie) (selinux) ssl -X509 (-debug) -hpn -kerberos -ldns -libedit -livecd -sctp -security-key -static -test -verify-sig -xmss" 0 KiB
+=sys-apps/portage-3.0.43-r1-1::gentoo [3.0.44::gentoo] USE="(ipc) native-extensions rsync-verify (selinux) (xattr) -apidoc -build -doc -gentoo-dev -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 0 KiB
+=net-wireless/wpa_supplicant-2.10-r1::gentoo  USE="crda dbus fils hs2-0 mbo mesh readline (selinux) -ap -broadcom-sta -eap-sim -eapol-test -fasteap -macsec -p2p -privsep (-ps3) -qt5 -smartcard -tdls -tkip -uncommon-eap-types -wep (-wimax) -wps" 0 KiB
+=x11-apps/xinit-1.4.1-r1::gentoo [1.4.2::gentoo] USE="-twm" 173 KiB
+=app-admin/apache-tools-2.4.54-r3::gentoo  USE="ssl" 0 KiB
+=x11-base/xorg-server-21.1.6:0/21.1.6::gentoo  USE="(selinux) systemd udev xorg -debug (-elogind) -minimal -suid -test -unwind -xcsecurity -xephyr -xnest -xvfb" 0 KiB
+=www-servers/apache-2.4.54-r7:2::gentoo  USE="gdbm (selinux) (split-usr) ssl suexec-caps systemd threads -debug -doc -ldap -static -suexec -suexec-syslog" APACHE2_MODULES="actions alias auth_basic auth_digest authn_anon authn_core authn_dbm authn_file authz_core authz_dbm authz_groupfile authz_host authz_owner authz_user autoindex cache cgi cgid dav dav_fs dav_lock deflate dir env expires ext_filter file_cache filter headers http2 include info log_config logio mime mime_magic negotiation rewrite setenvif socache_shmcb speling status unique_id unixd userdir usertrack vhost_alias -access_compat -asis -auth_form -authn_dbd -authn_socache -authz_dbd -brotli -cache_disk -cache_socache -cern_meta -charset_lite -dbd -dumpio -ident -imagemap -lbmethod_bybusyness -lbmethod_byrequests -lbmethod_bytraffic -lbmethod_heartbeat -log_forensic (-lua) -macro -md -proxy -proxy_ajp -proxy_balancer -proxy_connect -proxy_fcgi -proxy_ftp -proxy_hcheck -proxy_html -proxy_http -proxy_http2 -proxy_scgi -proxy_uwsgi -proxy_wstunnel -ratelimit -remoteip -reqtimeout -session -session_cookie -session_crypto -session_dbd -slotmem_shm -socache_memcache -substitute -version -watchdog -xml2enc" APACHE2_MPMS="-event -prefork -worker" LUA_SINGLE_TARGET="lua5-1 -lua5-3 -lua5-4" 0 KiB
+=media-libs/libsdl-1.2.15_p20221201::gentoo [1.2.60::gentoo] USE="X alsa (custom-cflags%*) joystick opengl pulseaudio%* sound video xv%* -aalib% -dga% -fbcon% -libcaca% -nas% -oss% -static-libs% -tslib% -xinerama% (-test%)" ABI_X86="32 (64) (-x32)" 0 KiB
+=games-util/steam-launcher-1.0.0.74::calculate [1.0.0.74-r1::steam-overlay] USE="steamruntime udev -joystick" 0 KiB
+=sys-apps/fwupd-1.8.7::gentoo [1.8.8-r1::gentoo] USE="archive bash-completion bluetooth gnutls gusb introspection lzma man policykit sqlite systemd uefi -amt -cbor -dell (-elogind) -fastboot -flashrom -gtk-doc -logitech -minimal -modemmanager -nvme -spi -synaptics -test -tpm" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 3 258 KiB
+=net-print/cups-2.4.2-r6::gentoo [2.4.2-r7::gentoo] USE="X acl dbus pam (selinux) ssl systemd usb -debug -kerberos -openssl -static-libs -test -xinetd -zeroconf" ABI_X86="32 (64) (-x32)" 0 KiB
+=gui-libs/gtk-4.8.2-r1:4::gentoo [4.8.3:4::gentoo] USE="X colord cups gstreamer introspection sysprof (-aqua) -broadway -examples (-ffmpeg) -test (-vulkan) -wayland" CPU_FLAGS_X86="f16c" 19 738 KiB
+=net-print/cups-filters-1.28.16-r3::gentoo  USE="dbus exif foomatic jpeg pdf png postscript tiff -ldap -pclm -perl -test -zeroconf" 0 KiB
+=gui-libs/libadwaita-1.2.0:1::gentoo [1.2.1:1::gentoo] USE="introspection vala -test" 2 887 KiB
+=gnome-extra/evolution-data-server-3.46.2:0/64-11-21-4-2-27-2-27-4-0::gentoo [3.46.3:0/64-11-21-4-2-27-2-27-4-0::gentoo] USE="gnome-online-accounts gtk introspection oauth vala weather -berkdb -gtk-doc -kerberos -ldap -test" 4 769 KiB
+=media-libs/libchamplain-0.12.20:0.12::gentoo [0.12.21:0.12::gentoo] USE="gtk introspection -gtk-doc -vala" 0 KiB
+=media-plugins/gst-plugins-gtk-1.20.4-1:1.0::gentoo [1.20.5:1.0::gentoo] USE="X egl opengl -gles2 -test -wayland" ABI_X86="(64) -32 (-x32)" 0 KiB
+=media-gfx/fontforge-20220308-r1::gentoo [20230101::4nykey] USE="X gif gtk jpeg png python readline svg tiff -doc -test -truetype-debugger -woff2 (-extras%) (-libspiro%)" PYTHON_SINGLE_TARGET="python3_10 -python3_9" 0 KiB
+=www-client/vivaldi-5.6.2867.50::gentoo [5.6.2867.58::gentoo] USE="gtk proprietary-codecs widevine -qt5" L10N="ru -af -am -ar -az -be -bg -bn -ca -cs -da -de -de-CH -el -en-GB -en-US -eo -es -es-419 -es-PE -et -eu -fa -fi -fil -fr -fy -gd -gl -gu -he -hi -hr -hu -hy -id -io -is -it -ja -jbo -ka -kab -kn -ko -ku -lt -lv -mk -ml -mr -ms -nb -nl -nn -pa -pl -pt-BR -pt-PT -ro -sc -sk -sl -sq -sr -sr-Latn -sv -sw -ta -te -th -tr -uk -ur -vi -zh-CN -zh-TW" 0 KiB
+=net-wireless/gnome-bluetooth-42.4:3/13::gentoo [42.5:3/13::gentoo] USE="introspection -gtk-doc -sendto -test" 297 KiB
+=gui-libs/tepl-6.2.0:6/1::gentoo [6.4.0:6/2::gentoo] USE="introspection -gtk-doc -test" 145 KiB
+[ebuild   R    ] app-office/libreoffice-7.4.4.2::gentoo  USE="bluetooth branding cups (custom-cflags) dbus eds googledrive gstreamer gtk java mariadb pdfimport vulkan -accessibility (-base*) -clang (-coinmp) -debug (-firebird*) -kde -ldap -odk -postgres -test" LIBREOFFICE_EXTENSIONS="nlpsolver scripting-javascript wiki-publisher -scripting-beanshell" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 0 KiB
+=dev-util/gnome-builder-43.4::gentoo  USE="clang d-spy git spell sysprof webkit -doc -flatpak -gtk-doc -test" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 0 KiB
+=x11-terms/guake-3.8.5-r1::gentoo [3.9.0::gentoo] USE="-test -utempter%" PYTHON_SINGLE_TARGET="python3_10 -python3_9 (-python3_11%)" 0 KiB
+=net-dialup/ppp-2.4.9-r8:0/2.4.9::gentoo  USE="eap-tls gtk ipv6 pam systemd -activefilter -atm -dhcp -radius" 0 KiB
+=net-misc/networkmanager-1.40.6::gentoo [1.40.10::gentoo] USE="(audit) bluetooth concheck gtk-doc introspection iptables lto modemmanager nss policykit ppp (selinux) systemd tools wext wifi -connection-sharing -debug -dhclient -dhcpcd (-elogind) -gnutls -iwd -libedit -nftables -ofono -ovs -psl -resolvconf -syslog -teamd -test -vala" ABI_X86="(64) -32 (-x32)" 6 443 KiB
+=net-libs/libnma-1.10.4-r2::gentoo [1.10.6::gentoo] USE="introspection pkcs11 -gtk-doc -vala" 0 KiB
+=app-misc/tracker-miners-3.4.2-r1:3::gentoo [3.4.3:3::gentoo] USE="exif ffmpeg gif gsf gstreamer iso jpeg networkmanager pdf playlist raw (seccomp) tiff upower xml -cue -iptc (-rss) -test -xmp -xps" 0 KiB
+[ebuild     UD#] media-gfx/gnome-photos-42.0-r1::gentoo [43.0::gentoo] USE="flickr%* -test -upnp-av" 2 789 KiB
+=app-editors/vim-9.0.1000::gentoo [9.0.1157::gentoo] USE="X acl crypt cscope gpm lua nls python (selinux) sound terminal vim-pager -debug -minimal -perl -racket -ruby -tcl" LUA_SINGLE_TARGET="lua5-1 -lua5-3 -lua5-4 -luajit" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 0 KiB
+=app-vim/gentoo-syntax-2::gentoo [4::gentoo] USE="-ignore-glep31" 20 KiB
+=net-fs/cifs-utils-6.15-r1::gentoo [7.0::gentoo] USE="acl ads (caps) pam python systemd -creds" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 407 KiB
+=gnome-base/gvfs-1.50.2-r1::gentoo [1.50.3::gentoo] USE="archive cdda fuse gnome-keyring gnome-online-accounts gphoto2 http mtp policykit samba systemd udev udisks -afp -bluray (-elogind) -google -ios -nfs -test -zeroconf" 1 186 KiB
+=app-editors/gedit-43.2::gentoo [44.1::gentoo] USE="python -gtk-doc" PYTHON_SINGLE_TARGET="python3_10 -python3_9 -python3_11" 2 661 KiB
+=dev-python/sphinxcontrib-applehelp-1.0.2-r1::gentoo [1.0.3::gentoo] USE="-test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 0 KiB
+=dev-python/sphinx-5.3.0::gentoo [6.1.3::gentoo] USE="-doc -latex -test" PYTHON_TARGETS="python3_10 (-pypy3) -python3_9 -python3_11" 6 713 KiB
+=sys-fs/btrfs-progs-6.0.2::gentoo [6.1.2::gentoo] USE="convert man udev zstd -python -reiserfs -static -static-libs" PYTHON_SINGLE_TARGET="python3_10 -python3_9" 2 267 KiB
+=gnome-base/gnome-desktop-43-r400-1:4/2::gentoo [43.1-r400:4/2::gentoo] USE="(seccomp) systemd udev -debug -gtk-doc" 0 KiB
+=gnome-base/gnome-desktop-43-r301-1:3/20::gentoo [43.1-r300:3/20::gentoo] USE="introspection (seccomp) systemd udev -debug" 0 KiB
+[blocks b      ] <gnome-base/gnome-desktop-43.1:4 ("<gnome-base/gnome-desktop-43.1:4" is soft blocking gnome-base/gnome-desktop-43.1-r300)
+=gnome-base/gnome-control-center-43.1:2::gentoo [43.2:2::gentoo] USE="bluetooth cups gnome-online-accounts ibus networkmanager systemd -debug (-elogind) -kerberos -test -wayland" INPUT_DEVICES="-wacom" 5 569 KiB
+=gnome-base/nautilus-43.1::gentoo [43.2::gentoo] USE="gnome gstreamer introspection previewer (selinux) sendto -gtk-doc -test" 0 KiB
+=gnome-extra/gnome-characters-43.1::gentoo  0 KiB
+=media-video/cheese-41.1:0/8::gentoo [43.0:0/8::gentoo] USE="introspection -gtk-doc -test" 1 068 KiB
+=mail-client/evolution-3.46.2:2.0::gentoo [3.46.3-r1:2.0::gentoo] USE="archive bogofilter geolocation highlight spamassassin spell ssl weather ytnef -gtk-doc -ldap" 12 985 KiB
+=media-gfx/eog-43.1-r1:1::gentoo [43.2:1::gentoo]

@@ -1,0 +1,55 @@
+# set the compiler(s) to be used
+CC="gcc"
+CPP="gcc -E"
+CXX="g++"
+AR="ar" 
+NM="nm" 
+RANLIB="ranlib"
+LD="ld"
+STRIP="strip"
+OBJCOPY="objcopy"
+OBJDUMP="objdump"
+#AS="gcc -c"
+#STRINGS="strings"
+#READELF="readelf"
+#ADDR2LINE="addr2line"
+
+NTHREADS="12"                    # min(ОЗУ/2Гб, кол-во ядер) было 12 и 8 8=min(16Гб/2Гб=8, 12)
+MY_ON_LTO_GCC="-flto -flto=5"    # включить и задать количество процессоров
+MY_LTO_GCC="${MY_ON_LTO_GCC} ${MY_DEVIRTLTO} ${MY_FAT_LTO} ${MY_LTO_PART}"
+MAKEOPTS="--jobs ${NTHREADS} --load-average 13"
+#CARGO_BUILD_JOBS="${NTHREADS}"
+#PORTAGE_COMPRESS_FLAGS="--check=crc64 -9e --threads=${NTHREADS}"
+
+#########################################################################################################################
+MY_COMMON_CFLAGS_GCC="                        ${MY_BASE_CFLAGS_GCC} -O2"
+MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_HARD}"
+MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_NOPLT}"
+#MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_IPAPTA}"
+MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_VECTORIZE}"
+#MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_GRAPHITE}"
+#MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_LTO_GCC}"
+MY_COMMON_CFLAGS_GCC="${MY_COMMON_CFLAGS_GCC} ${MY_WARN}"
+#########################################################################################################################
+
+# reset flags in case compiler specific flags have been defined
+COMMON_FLAGS="${MY_COMMON_CFLAGS_GCC} -fvisibility=default"
+CFLAGS="${COMMON_FLAGS}"
+CXXFLAGS="${COMMON_FLAGS}"
+FCFLAGS="${COMMON_FLAGS}"
+FFLAGS="${COMMON_FLAGS}"
+
+BOOT_CFLAGS="${MY_COMMON_CFLAGS_GCC}"
+T_CFLAGS="${MY_COMMON_CFLAGS_GCC}"
+
+LDFLAGS="${MY_LD_HARD}" # -Wl,-fuse-linker-plugin"
+
+
+# /mnt/gentoo/var/db/pkg/sys-libs/glibc-2.40-r8
+#CC="${CC} ${MY_COMMON_CFLAGS_GCC} ${LDFLAGS}"
+#CPP="${CPP} ${MY_COMMON_CFLAGS_GCC} ${LDFLAGS}"
+#CXX="${CXX} ${MY_COMMON_CFLAGS_GCC} ${LDFLAGS}"
+
+#CXXFLAGS="${CXXFLAGS} ${MY_COMMON_CFLAGS_GCC} ${LDFLAGS}"
+#LDFLAGS_FOR_TARGET="${LDFLAGS}"
+

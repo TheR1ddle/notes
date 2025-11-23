@@ -1,0 +1,5 @@
+# required by net-misc/curl-8.13.0-r1::gentoo[ldap]
+# required by app-admin/conky-1.22.1-r1::gentoo[curl]
+# required by @selected
+# required by @world (argument)
+>=net-nds/openldap-2.6.8-r1 abi_x86_32

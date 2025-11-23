@@ -1,0 +1,69 @@
+﻿NTHREADS="12"
+
+WARN="Wformat=2"	# Проверяет аргументы нулевого формата для нескольких функций, также подразумевает-Wnonnull.
+					# Некоторые аспекты этого уровня проверки формата можно отключить с помощью следующих опций:
+					# -Wno-format-содержит-nul, -Wno-format-extra-args, и-Wno-формат нулевой длины. -Wall.
+					# Давать возможность-Wформатплюс дополнительные проверки формата. В настоящее время эквивалентно
+					# -Wformat -Wformat-nonliteral -Wformat-security -Wformat-y2k
+WARN="${WARN} -Wformat-security"	# Отклонить потенциально небезопасные аргументы строки формата
+WARN="${WARN} -Wtrampolines"		# Предупреждать о трамплинах, созданных для указателей на вложенные функции.
+					# Трамплин — это небольшой фрагмент данных или кода, который создается во время выполнения в стеке,
+					# когда берется адрес вложенной функции, и используется для косвенного вызова вложенной функции.
+					# Для некоторых целей он состоит только из данных и поэтому не требует специальной обработки.
+					# Но для большинства целей он состоит из кода и, следовательно, требует, чтобы стек был выполнен
+					# исполняемым, чтобы программа работала правильно.
+
+HARD="-D_FORTIFY_SOURCE=3"				# обнаружение переполнения буфера во время выполнения 	# ВКЛЮЧЁН ПО УМОЛЧАНИЮ кроме
+																								# одного исключения
+HARD="${HARD} -D_GLIBCXX_ASSERTIONS"	# проверка границ во время выполнения для строк и контейнеров C++
+HARD="${HARD} -fstack-protector-strong"	# защита от разрушения стека # ВКЛЮЧЁН ПО УМОЛЧАНИЮ
+HARD="${HARD} -fstack-clash-protection"	# повышена надежность обнаружения переполнения стека # ВКЛЮЧЁН ПО УМОЛЧАНИЮ
+HARD="${HARD} -fcf-protection"			# защита целостности потока управления # ВКЛЮЧЁН ПО УМОЛЧАНИЮ
+HARD="${HARD} -fexceptions"				# Включить отмену потоков на основе таблиц.
+										# Рекомендуется для защиты многопоточного кода C и C++.
+					# Без него реализация обработчиков отмены потоков (представленных pthread_cleanup_push) использует
+					# полностью незащищенный указатель функции в стеке. 
+HARD="${HARD} -fvisibility=hidden"	# вы сообщаете GCC, что каждое объявление, не отмеченное явно атрибутом видимости, имеет скрытую видимость.
+HARD="${HARD} -fasynchronous-unwind-tables"	# Повышенная надежность обратных трасс
+
+ON_LTO="-flto=thin"			# определить количество процессоров самостоятельно
+DEVIRTLTO="-fdevirtualize-at-ltrans"	# отключить межмодульную виртуализацию?
+FAT_LTO="-ffat-lto-objects"		# размещать и машинный код и объектный код для поддержки линковки с объектом без LTO
+NO_FAT_LTO="-fno-fat-lto-objects
+LTO_PART="-flto-partition=1to1"		# Один раздел LTO на одну единицу компиляции. По умлочанию "balance"
+LTO="${ON_LTO} ${DEVIRTLTO} ${FAT_LTO} ${LTO_PART}"
+
+GRAPHITE="-fgraphite-identity -floop-nest-optimize"
+
+NOPLT="-fno-plt"	# не вставлять таблицу переходов (jmp's)
+
+IPAPTA="-fipa-pta"	# межпроцедурные оптимизации
+
+VECTORIZE="-ftree-vectorize"	# векторизация циклов
+
+COMMON_CFLAGS=" ${WARN} -march=native -O2 -fomit-frame-pointer ${VECTORIZE} ${NOPLT} ${IPAPTA} ${GRAPHITE} ${LTO} ${HARD} -fuse-linker-plugin -pipe"
+
+LD_HARD="-Wl,--sort-common"		# сортировка блоков в секциях по размеру, чтобы компактнее расположить
+LD_HARD="${LD_HARD} -Wl,--strip-all"	# удалить все лишние символы
+LD_HARD="${LD_HARD} -Wl,-O2"
+LD_HARD="${LD_HARD} -Wl,--as-needed"	# линковать только действительно нужное
+LD_HARD="${LD_HARD} -Wl,-z,noexecstack"	# стек помечен как не исполняемый
+LD_HARD="${LD_HARD} -Wl,-z,relro"	# сегменты только для чтения после перемещения # ВКЛЮЧЁН ПО УМОЛЧАНИЮ
+
+
+CFLAGS="${CFLAGS} ${COMMON_CFLAGS}"
+CXXFLAGS="${CXXFLAGS} ${COMMON_CFLAGS}"
+
+RUSTFLAGS="-C target-cpu=native -C link-arg=-Wl,-z,pack-relative-relocs"
+
+LDFAGS="${LDFLAGS} ${LD_HARD}"
+
+
+
+CMAKE_MAKEFILE_GENERATOR=ninja
+
+MAKEOPTS="-j${NTHREADS}"
+CARGO_BUILD_JOBS=${NTHREADS}
+
+
+USE="cet hardened"

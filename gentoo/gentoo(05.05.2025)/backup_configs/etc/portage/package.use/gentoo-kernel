@@ -1,0 +1,4 @@
+sys-kernel/gentoo-kernel -debug -initramfs experimental
+virtual/linux-sources firmware
+sys-kernel/gentoo-sources experimental symlink
+

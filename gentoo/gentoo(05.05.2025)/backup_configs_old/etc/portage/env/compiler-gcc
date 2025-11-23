@@ -1,0 +1,25 @@
+# set the compiler(s) to be used
+CC="gcc"
+#CPP="cpp"
+CPP="gcc -E"
+CXX="g++"
+AR="ar" 
+NM="nm" 
+RANLIB="ranlib"
+LD="ld"
+STRIP="strip"
+OBJCOPY="objcopy"
+OBJDUMP="objdump"
+#AS="gcc -c"
+#STRINGS="strings"
+#READELF="readelf"
+#ADDR2LINE="addr2line"
+
+# reset flags in case compiler specific flags have been defined
+COMMON_FLAGS="${MY_COMMON_CFLAGS_GCC}"
+CFLAGS="${CFLAGS} ${COMMON_FLAGS}"
+CXXFLAGS="${CXXFLAGS} ${COMMON_FLAGS}"
+FCFLAGS="${FCFLAGS} ${COMMON_FLAGS}"
+FFLAGS="${FFLAGS} ${COMMON_FLAGS}"
+
+LDFLAGS="${LDFLAGS} ${MY_LD_HARD} -Wl,-fuse-linker-plugin"

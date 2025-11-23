@@ -1,0 +1,3 @@
+media-video/pipewire sound-server bluetooth extra man pipewire-alsa
+media-sound/pulseaudio -daemon
+

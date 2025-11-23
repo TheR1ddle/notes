@@ -1,0 +1,15 @@
+CFLAGS="${CFLAGS} -fno-lto"              # C
+CXXFLAGS="${CXXFLAGS} -fno-lto"          # C++
+FCFLAGS="${FCFLAGS} -fno-lto"            # Fortran
+FFLAGS="${FFLAGS} -fno-lto"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -fno-lto"
+T_CFLAGS="${BOOT_CFLAGS} -fno-lto"
+
+#LDFLAGS="${MY_LD_HARD}"
+
+MY_RUST_LTO="-C embed-bitcode=off"
+MY_RUST_LTO="${MY_RUST_LTO} -C lto=off"
+MY_RUST_LTO="${MY_RUST_LTO} -C linker-plugin-lto=off"
+RUSTFLAGS="${RUSTFLAGS} ${MY_RUST_LTO}"
+

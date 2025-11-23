@@ -1,0 +1,17 @@
+# ROOTFS
+UUID=f0c4f788-49fd-6346-a71c-410d406b1d78 /            ext4  defaults,auto,journal_checksum,i_version,atime,diratime,discard,suid,exec,rw,dev,errors=remount-ro 0 1
+
+# HOME
+UUID=7984ca41-1715-4cc1-bf03-2eb3d08cbe3e /home        ext4  defaults,auto,journal_checksum,i_version,atime,diratime,nodiscard,exec,rw,nodev,errors=remount-ro 0 1
+
+# BigData
+UUID=d085cc1b-a37d-477b-b6ea-0b70cd40664d /mnt/BigData ext4  defaults,auto,journal_checksum,i_version,atime,diratime,nodev,nosuid,noexec,errors=remount-ro 0 1
+
+# SWAP
+/swapfile                                 none         swap  sw 0 0
+
+# CD-ROM
+#/dev/cdrom /media/cdrom iso9660 noauto,ro,user,exec 0 0
+
+
+//192.168.15.1/DreamDisk_WD/              /mnt/NanoBrother smb3 noauto,nofail,user,nodev,noexec,nosuid,username=guest,password=,uid=1000,iocharset=utf8,nofail,_netdev 0 0

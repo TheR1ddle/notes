@@ -1,0 +1,4 @@
+#=net-misc/curl-8.15.0
+#=sys-libs/glibc-2.41-r6
+=net-libs/nghttp3-1.9.0
+#=dev-libs/libsass-3.6.6

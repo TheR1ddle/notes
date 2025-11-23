@@ -1,0 +1,6 @@
+=games-util/steam-launcher-1.0.0.82-r1 ~amd64
+
+=sys-libs/libudev-compat-186-r1::gentoo ~amd64
+=games-util/game-device-udev-rules-20240523::gentoo ~amd64
+
+

@@ -1,0 +1,329 @@
+# Gentoo Wiki Steam
+app-arch/bzip2 abi_x86_32
+app-arch/zstd abi_x86_32
+dev-db/sqlite abi_x86_32
+dev-libs/atk abi_x86_32
+dev-libs/expat abi_x86_32
+dev-libs/fribidi abi_x86_32
+dev-libs/glib abi_x86_32
+dev-libs/gmp abi_x86_32
+dev-libs/icu abi_x86_32
+dev-libs/libcroco abi_x86_32
+dev-libs/libffi abi_x86_32
+dev-libs/libpcre abi_x86_32
+dev-libs/libpthread-stubs abi_x86_32
+dev-libs/libtasn1 abi_x86_32
+dev-libs/libunistring abi_x86_32
+dev-libs/libxml2 abi_x86_32
+dev-libs/lzo abi_x86_32
+dev-libs/nettle abi_x86_32
+dev-libs/nspr abi_x86_32
+dev-libs/nss abi_x86_32
+dev-libs/openssl abi_x86_32
+dev-libs/wayland abi_x86_32
+dev-util/pkgconfig abi_x86_32
+dev-util/wayland-scanner abi_x86_32
+gnome-base/librsvg abi_x86_32
+media-gfx/graphite2 abi_x86_32
+media-libs/fontconfig abi_x86_32
+media-libs/freetype abi_x86_32
+media-libs/harfbuzz abi_x86_32
+media-libs/libpng abi_x86_32
+media-libs/mesa abi_x86_32
+media-libs/openal abi_x86_32
+media-libs/tiff abi_x86_32
+net-dns/libidn2 abi_x86_32
+net-libs/gnutls abi_x86_32
+net-misc/curl abi_x86_32
+net-nds/openldap abi_x86_32
+net-print/cups abi_x86_32
+sys-apps/attr abi_x86_32
+sys-apps/dbus abi_x86_32
+sys-apps/util-linux abi_x86_32
+sys-devel/gettext abi_x86_32
+sys-devel/llvm abi_x86_32
+sys-fs/udev abi_x86_32
+sys-libs/binutils-libs abi_x86_32
+sys-libs/gpm abi_x86_32
+sys-libs/ncurses abi_x86_32
+sys-libs/readline abi_x86_32
+sys-libs/zlib abi_x86_32
+virtual/libffi abi_x86_32
+virtual/libiconv abi_x86_32
+virtual/libudev abi_x86_32
+virtual/opengl abi_x86_32
+virtual/pkgconfig abi_x86_32
+x11-libs/cairo abi_x86_32
+x11-libs/gdk-pixbuf abi_x86_32
+x11-libs/gtk+:2 abi_x86_32
+x11-libs/libX11 abi_x86_32
+x11-libs/libXScrnSaver abi_x86_32
+x11-libs/libXau abi_x86_32
+x11-libs/libXcomposite abi_x86_32
+x11-libs/libXcursor abi_x86_32
+x11-libs/libXdamage abi_x86_32
+x11-libs/libXdmcp abi_x86_32
+x11-libs/libXext abi_x86_32
+x11-libs/libXfixes abi_x86_32
+x11-libs/libXft abi_x86_32
+x11-libs/libXi abi_x86_32
+x11-libs/libXinerama abi_x86_32
+x11-libs/libXrandr abi_x86_32
+x11-libs/libXrender abi_x86_32
+x11-libs/libXxf86vm abi_x86_32
+x11-libs/libdrm abi_x86_32
+x11-libs/libpciaccess abi_x86_32
+x11-libs/libxcb abi_x86_32
+x11-libs/libxshmfence abi_x86_32
+x11-libs/pango abi_x86_32
+x11-libs/pixman abi_x86_32
+x11-proto/damageproto abi_x86_32
+x11-proto/dri2proto abi_x86_32
+x11-proto/dri3proto abi_x86_32
+x11-proto/fixesproto abi_x86_32
+x11-proto/glproto abi_x86_32
+x11-proto/inputproto abi_x86_32
+x11-proto/kbproto abi_x86_32
+x11-proto/presentproto abi_x86_32
+# move x11-proto/xcb-proto x11-base/xcb-proto
+x11-base/xcb-proto abi_x86_32
+x11-proto/xextproto abi_x86_32
+x11-proto/xf86bigfontproto abi_x86_32
+x11-proto/xf86driproto abi_x86_32
+x11-proto/xf86vidmodeproto abi_x86_32
+x11-proto/xproto abi_x86_32
+
+
+# Конфликты portage
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay[video_cards_nvidia]
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=x11-drivers/nvidia-drivers-525.78.01 abi_x86_32
+# required by media-libs/mesa-22.3.2::gentoo
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=media-libs/libglvnd-1.6.0 abi_x86_32
+# required by net-misc/curl-7.87.0::gentoo[http2]
+# required by dev-libs/appstream-glib-0.8.2::gentoo
+# required by app-crypt/seahorse-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=net-libs/nghttp2-1.51.0 abi_x86_32
+# required by net-misc/curl-7.87.0::gentoo[adns]
+# required by dev-libs/appstream-glib-0.8.2::gentoo
+# required by app-crypt/seahorse-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=net-dns/c-ares-1.18.1 abi_x86_32
+# required by net-libs/nghttp2-1.51.0::gentoo[jemalloc]
+# required by www-servers/apache-2.4.54-r7::gentoo[-apache2_modules_proxy_http2,apache2_modules_http2]
+# required by www-apache/mod_dnssd-0.6-r2::gentoo
+# required by gnome-extra/gnome-user-share-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo[share]
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=dev-libs/jemalloc-5.3.0-r1 abi_x86_32
+# required by sys-apps/systemd-252.4::gentoo[lzma]
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=app-arch/xz-utils-5.4.0 abi_x86_32
+# required by dev-libs/glib-2.74.4::gentoo[sysprof]
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-util/sysprof-capture-3.46.0 abi_x86_32
+# required by media-libs/tiff-4.5.0::gentoo[jbig]
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[tiff]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo[gtk]
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/jbigkit-2.1 abi_x86_32
+# required by media-libs/tiff-4.5.0::gentoo[jpeg]
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[tiff]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo[gtk]
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libjpeg-turbo-2.1.4 abi_x86_32
+# required by media-libs/tiff-4.5.0::gentoo[webp]
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[tiff]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo[gtk]
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libwebp-1.2.4-r1 abi_x86_32
+# required by media-libs/mesa-22.3.2::gentoo[lm-sensors]
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=sys-apps/lm-sensors-3.6.0-r1 abi_x86_32
+# required by dev-libs/glib-2.74.4::gentoo
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-libs/libselinux-3.4 abi_x86_32
+# required by media-libs/mesa-22.3.2::gentoo[video_cards_d3d12]
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=dev-util/directx-headers-1.606.4 abi_x86_32
+# required by dev-libs/glib-2.74.4::gentoo
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-libs/libpcre2-10.42 abi_x86_32
+# required by sys-libs/libselinux-3.4::gentoo
+# required by sys-libs/pam-1.5.2-r3::gentoo
+# required by sys-libs/libcap-2.66::gentoo[pam]
+# required by sys-apps/systemd-252.4::gentoo
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=sys-libs/libsepol-3.4 abi_x86_32
+# required by dev-libs/atk-2.46.0::gentoo
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=app-accessibility/at-spi2-core-2.46.0 abi_x86_32
+# required by app-accessibility/at-spi2-core-2.46.0::gentoo[X]
+# required by dev-libs/atk-2.46.0::gentoo
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=x11-libs/libXtst-1.2.4 abi_x86_32
+# required by sys-devel/gettext-0.21.1::gentoo
+# required by dev-libs/elfutils-0.188::gentoo[nls]
+# required by virtual/libelf-3-r1::gentoo
+# required by media-libs/mesa-22.3.2::gentoo[-opencl,-video_cards_r600,llvm,video_cards_radeonsi,video_cards_radeon]
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=virtual/libintl-0-r2 abi_x86_32
+# required by virtual/libudev-232-r7::gentoo
+# required by gnome-base/gnome-desktop-43-r301::gentoo
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-apps/systemd-252.4 abi_x86_32
+# required by sys-apps/systemd-252.4::gentoo
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=sys-libs/libcap-2.66 abi_x86_32
+# required by sys-apps/systemd-252.4::gentoo[gcrypt]
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=dev-libs/libgcrypt-1.10.1-r3 abi_x86_32
+# required by sys-apps/systemd-252.4::gentoo[lz4]
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=app-arch/lz4-1.9.4 abi_x86_32
+# required by sys-apps/systemd-252.4::gentoo[pam]
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=sys-libs/pam-1.5.2-r3 abi_x86_32
+# required by sys-libs/pam-1.5.2-r3::gentoo
+# required by sys-libs/libcap-2.66::gentoo[pam]
+# required by sys-apps/systemd-252.4::gentoo
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=sys-process/audit-3.0.9-r1 abi_x86_32
+# required by dev-libs/libgcrypt-1.10.1-r3::gentoo
+# required by sys-apps/systemd-252.4::gentoo[gcrypt]
+# required by sys-fs/udisks-2.9.4-r1::gentoo[systemd]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=dev-libs/libgpg-error-1.46-r1 abi_x86_32
+# required by media-libs/mesa-22.3.2::gentoo[-opencl,-video_cards_r600,llvm,video_cards_radeonsi,video_cards_radeon]
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=virtual/libelf-3-r1 abi_x86_32
+# required by virtual/libelf-3-r1::gentoo
+# required by media-libs/mesa-22.3.2::gentoo[-opencl,-video_cards_r600,llvm,video_cards_radeonsi,video_cards_radeon]
+# required by virtual/opengl-7.0-r2::gentoo
+# required by games-util/steam-client-meta-0-r20221017::steam-overlay
+# required by games-util/steam-meta-0-r20220320::steam-overlay
+# required by games-util/steam-meta (argument)
+>=dev-libs/elfutils-0.188 abi_x86_32
+# required by gnome-base/librsvg-2.55.1::gentoo
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[svg]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo[gtk]
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+virtual/rust abi_x86_32
+# required by virtual/rust-1.66.0::gentoo
+# required by gnome-base/librsvg-2.55.1::gentoo
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[svg]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-lang/rust-1.66.0 abi_x86_32
+
+dev-libs/openssl abi_x86_32
+net-misc/curl abi_x86_32
+#dev-lang/ruby abi_x86_32

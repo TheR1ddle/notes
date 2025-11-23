@@ -1,0 +1,736 @@
+=========================================================================================================================
+Форматирование разделов
+
+-------------------------------------------------------------------------------------------------------------------------
+Было:
+
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc2: LABEL="HOME" UUID="271f984a-7199-4af1-b956-61fc82c4c368" BLOCK_SIZE="1024" TYPE="ext4" PARTLABEL="HOME" PARTUUID="ee577cf0-22d9-4926-9456-2a036e9863a1"
+/dev/sdc3: LABEL="APT-ARCHIVES" UUID="7d7af87c-9ce7-48a7-8d47-0bb0c7f9291e" BLOCK_SIZE="1024" TYPE="ext4" PARTLABEL="APT-ARCHIVES" PARTUUID="68c73d20-ff26-4083-a0fa-74002b4ceaed"
+/dev/sdc1: UUID="2144-FE0E" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="63de8c12-b3fe-4ef7-9350-40ad3a749799"
+/dev/sda2: UUID="38c5c12f-fe6d-4a53-a5e5-350520a840ea" TYPE="swap" PARTUUID="da4a9353-fc98-4ce4-881e-401f5f41de12"
+/dev/sda1: LABEL="ROOTFS" UUID="ddec6815-6e18-46da-b6a0-6fb3406ce0d8" UUID_SUB="97b1ad5a-6282-4fa9-a628-9333cf0985a1" BLOCK_SIZE="4096" TYPE="btrfs" PARTLABEL="ROOTFS" PARTUUID="bd5a2883-d2be-41f7-85f9-30c775d9a337"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2024-07-29-02-52-02-00" LABEL="MANJARO_CINNAMON_2405" TYPE="iso9660"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="MISO_EFI" LABEL="MISO_EFI" UUID="0176-9478" BLOCK_SIZE="512" TYPE="vfat"
+
+Стало после изменения разделов:
+
+/dev/loop1: BLOCK_SIZE="262144" TYPE="squashfs"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/loop2: BLOCK_SIZE="262144" TYPE="squashfs"
+/dev/loop0: BLOCK_SIZE="262144" TYPE="squashfs"
+/dev/sdc1: UUID="2144-FE0E" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="63de8c12-b3fe-4ef7-9350-40ad3a749799"
+/dev/sda2: UUID="38c5c12f-fe6d-4a53-a5e5-350520a840ea" TYPE="swap" PARTUUID="da4a9353-fc98-4ce4-881e-401f5f41de12"
+/dev/sda1: LABEL="ROOTFS" UUID="ddec6815-6e18-46da-b6a0-6fb3406ce0d8" UUID_SUB="97b1ad5a-6282-4fa9-a628-9333cf0985a1" BLOCK_SIZE="4096" TYPE="btrfs" PARTLABEL="ROOTFS" PARTUUID="bd5a2883-d2be-41f7-85f9-30c775d9a337"
+/dev/loop3: BLOCK_SIZE="262144" TYPE="squashfs"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2024-07-29-02-52-02-00" LABEL="MANJARO_CINNAMON_2405" TYPE="iso9660"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="MISO_EFI" LABEL="MISO_EFI" UUID="0176-9478" BLOCK_SIZE="512" TYPE="vfat"
+/dev/sdc2: PARTUUID="a4913781-4237-4e63-a308-633282d47b63"
+
+
+ROOTFS:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Uddec6815-6e18-46da-b6a0-6fb3406ce0d8 --force -Oextref,no-holes,skinny-metadata,free-space-tree /dev/sda1
+btrfs-progs v6.9.2
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/sda1 (92.76GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              ROOTFS
+UUID:               ddec6815-6e18-46da-b6a0-6fb3406ce0d8
+Node size:          16384
+Sector size:        4096	(CPU page size: 4096)
+Filesystem size:    92.76GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Features:           extref, skinny-metadata, no-holes, free-space-tree
+Checksum:           blake2b
+Number of devices:  2
+Devices:
+   ID        SIZE  PATH
+    1    92.76GiB  /dev/sda1
+    1    92.76GiB  /dev/sda1
+
+
+HOME:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LHOMEFS -U271f984a-7199-4af1-b956-61fc82c4c368 -Oextref,no-holes,skinny-metadata,free-space-tree  /dev/sdc2
+btrfs-progs v6.9.2
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/sdc2 (232.64GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              HOMEFS
+UUID:               271f984a-7199-4af1-b956-61fc82c4c368
+Node size:          16384
+Sector size:        4096	(CPU page size: 4096)
+Filesystem size:    232.64GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       no
+Zoned device:       no
+Features:           extref, skinny-metadata, no-holes, free-space-tree
+Checksum:           blake2b
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH
+    1   232.64GiB  /dev/sdc2
+
+
+=========================================================================================================================
+
+Создаём подтома в свежих ФС:
+
+-------------------------------------------------------------------------------------------------------------------------
+
+ROOTFS:
+
+sudo mkdir /mnt/gentoo
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2  --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/gentoo
+
+sudo btrfs subvolume create /mnt/gentoo/@tmp
+sudo btrfs subvolume create /mnt/gentoo/@var
+sudo btrfs subvolume create /mnt/gentoo/@log
+sudo btrfs subvolume create /mnt/gentoo/@
+
+Включаем сжатие по умолчанию везде:
+sudo btrfs property set /mnt/gentoo compression zstd
+sudo btrfs property set /mnt/gentoo/@tmp compression zstd
+sudo btrfs property set /mnt/gentoo/@var compression zstd
+sudo btrfs property set /mnt/gentoo/@log compression zstd
+sudo btrfs property set /mnt/gentoo/@ compression zstd
+
+sudo btrfs subvolume list -tapcgu /mnt/gentoo
+ID	gen	cgen	parent	top level	uuid	path
+--	---	----	------	---------	----	----
+256	10	8	5	5		2886b488-74df-ea41-8d10-d771cace3f9d	@tmp
+257	10	9	5	5		a7445a53-f1f9-7c44-a265-bb133c6bd582	@var
+258	10	9	5	5		b1b6253a-995b-9742-9450-5d95a1310d95	@log
+259	10	9	5	5		12960ddc-71b0-af48-b086-2fe01ecef476	@
+
+
+sudo lsattr /mnt/gentoo
+--------c------------- /mnt/gentoo/@tmp
+--------c------------- /mnt/gentoo/@var
+--------c------------- /mnt/gentoo/@log
+--------c------------- /mnt/gentoo/@
+
+
+sudo lsattr -lv /mnt/gentoo
+8          /mnt/gentoo/@tmp             Compression_Requested
+9          /mnt/gentoo/@var             Compression_Requested
+9          /mnt/gentoo/@log             Compression_Requested
+9          /mnt/gentoo/@                Compression_Requested
+
+
+sudo umount /mnt/gentoo
+
+-------------------------------------------------------------------------------------------------------------------------
+
+HOMEFS:
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2  --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/gentoo
+
+sudo btrfs subvolume create /mnt/gentoo/@distfiles
+sudo btrfs subvolume create /mnt/gentoo/@binpkgs
+sudo btrfs subvolume create /mnt/gentoo/@home
+
+sudo btrfs property set /mnt/gentoo compression zstd
+sudo btrfs property set /mnt/gentoo/@distfiles compression zstd
+sudo btrfs property set /mnt/gentoo/@binpkgs compression zstd
+sudo btrfs property set /mnt/gentoo/@home compression zstd
+
+sudo btrfs subvolume list -tapcgu /mnt/gentoo
+ID	gen	cgen	parent	top level	uuid	path
+--	---	----	------	---------	----	----
+256	8	7	5	5		f9569fdd-f2b8-d249-b922-19f8f46090d5	@distfiles
+257	8	7	5	5		d18ceaf6-dc09-e748-9ff5-b7c9cb47f282	@binpkgs
+258	8	8	5	5		138e6a3a-43da-d548-9518-1507f374c2a4	@home
+
+
+sudo lsattr /mnt/gentoo
+--------c------------- /mnt/gentoo/@distfiles
+--------c------------- /mnt/gentoo/@binpkgs
+--------c------------- /mnt/gentoo/@home
+
+
+sudo lsattr -lv /mnt/gentoo
+7          /mnt/gentoo/@distfiles       Compression_Requested
+7          /mnt/gentoo/@binpkgs         Compression_Requested
+8          /mnt/gentoo/@home            Compression_Requested
+
+
+sudo umount /mnt/gentoo
+
+=========================================================================================================================
+
+Монтирую всю систему:
+
+-------------------------------------------------------------------------------------------------------------------------
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=259 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/gentoo
+
+sudo mkdir /mnt/gentoo/tmp
+sudo mkdir /mnt/gentoo/var
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=256 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/gentoo/tmp
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=257 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/gentoo/var
+
+sudo mkdir /mnt/gentoo/var/log
+sudo mkdir /mnt/gentoo/var/cache
+sudo mkdir /mnt/gentoo/var/cache/distfiles
+sudo mkdir /mnt/gentoo/var/cache/binpkgs
+sudo mkdir /mnt/gentoo/home
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=258 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/gentoo/var/log
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=256 --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/gentoo/var/cache/distfiles
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=257 --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/gentoo/var/cache/binpkgs
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=258 --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/gentoo/home
+
+sudo mkswap --label SWAP --uuid 38c5c12f-fe6d-4a53-a5e5-350520a840ea --verbose /dev/sda2
+sudo swapon --verbose --discard=pages -LSWAP -U38c5c12f-fe6d-4a53-a5e5-350520a840ea
+
+sudo mkdir --verbose --parents /mnt/gentoo/boot/efi
+sudo mount  --verbose --options defaults,discard,fat=32,nodev,rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro --uuid 2144-FE0E /mnt/gentoo/boot/efi
+
+=========================================================================================================================
+
+Распаковываю stage3 и устанавливаю систему:
+
+-------------------------------------------------------------------------------------------------------------------------
+
+sudo tar xpvf "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/stage3-amd64-llvm-openrc-20250504T164008Z.tar.xz" --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo
+
+sudo mv --verbose /mnt/gentoo/etc/portage/make.conf /mnt/gentoo/etc/portage/make.conf.default
+sudo cp --verbose "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/new_configs/etc/portage/make.conf" /mnt/gentoo/etc/portage/make.conf
+
+sudo cp --verbose --dereference /etc/resolv.conf /mnt/gentoo/etc/ && sudo mount --verbose --types proc /proc /mnt/gentoo/proc && sudo mount --verbose --rbind /sys /mnt/gentoo/sys && sudo mount --verbose --make-rslave /mnt/gentoo/sys && sudo mount --verbose --rbind /dev /mnt/gentoo/dev && sudo mount --verbose --make-rslave /mnt/gentoo/dev && sudo mount --verbose --bind /run /mnt/gentoo/run && sudo mount --verbose --make-slave /mnt/gentoo/run && sudo test -L /dev/shm && sudo rm /dev/shm && sudo mkdir /dev/shm && sudo mount --verbose --types tmpfs --options nosuid,nodev,noexec shm /dev/shm && sudo chmod 1777 /dev/shm /run/shm
+
+sudo sh "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/HistoryInstallOf20204/kazak.sh"
+
+sudo chroot /mnt/gentoo /bin/bash
+source /etc/profile
+export  PS1="(chr0o+) ${PS1}"
+
+emerge-webrsync
+emerge --sync
+
+ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
+
+nano /etc/locale.gen
+# ru_RU.UTF-8 UTF-8
+locale-gen
+
+nano /etc/hostname
+#BigBrother
+
+mkdir /mnt/NanoBrother
+mkdir /mnt/BigData
+
+sudo cat "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/configs/etc/fstab" >> /mnt/gentoo/etc/fstab
+
+# Редактирую локалхост 127.0.0.1	BigBrother.KHOME BigBrother localhost
+nano /etc/hosts
+
+nano /etc/rc.conf
+
+sudo cp --verbose "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/configs/etc/ssh/ssh_config.d/FSTEK.conf" /mnt/gentoo/etc/ssh/ssh_config.d
+
+nano /etc/ssh/ssh_config
+
+sudo cp "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/configs/etc/udev/rules.d/40-libsane.rules" /mnt/gentoo/etc/udev/rules.d
+sudo cp "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/configs/etc/udev/rules.d/60-scheduler.rules" /mnt/gentoo/etc/udev/rules.d
+sudo cp --verbose "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/configs/etc/bash/bashrc.d/kazak.sh" /mnt/gentoo/etc/bash/bashrc.d/99-kazak.bash
+
+05.05.2025
+
+nano /etc/conf.d/consolefont
+nano /etc/conf.d/hostname
+nano /etc/conf.d/keymaps # ruwin_alt-UTF-8
+
+# Сюда потом добавить после чего монтировать сетевые диски. Скорее всего NetworkManager
+nano /etc/conf.d/netmount
+
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+emerge gentoolkit
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Всё сломал, откатываюсь до распаковки stage3 заново.
+
+Установлен профиль llvm-openrc
+
+Пересборка мира Clang'ом
+
+Успешно пересобрался LLVM toolchain (см. package.env), gcc и glibc. С compiler-gcc только gcc и glibc пока-что.
+
+Пересобираю мир (322 пакета, включая ранее собранные бинарники). Ранее собранное поставится из бинерных пакетов.
+#MY_LD_HARD="${MY_LD_HARD} -Wl,-z,nodlopen"      # Ограничивать dlopen(3) вызовы общих объектов  (llvm-runtimes/openmp не все символы экспортирует, если применять эту опцию для python становится недоступен blake2)
+
+Планирую дополнительно устанавливать:
+
+sys-kernel/gentoo-kernel sys-kernel/linux-firmware x11-drivers/nvidia-drivers
+sys-process/cronie net-misc/chrony sys-fs/e2fsprogs sys-fs/btrfs-progs sys-fs/ntfs3g app-admin/metalog net-wireless/rtl8812au net-misc/networkmanager app-eselect/eselect-repository
+
+app-editors/emacs x11-wm/i3 x11-misc/i3blocks x11-misc/dmenu x11-misc/xcompmgr x11-misc/polybar www-client/firefox app-misc/mc app-admin/conky media-fonts/nerd-fonts x11-misc/lightdm gui-libs/display-manager-init media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty
+
+net-print/cups-meta media-fonts/fonts-meta
+
+app-office/libreoffice
+net-vpn/netbird net-p2p/transmission-remote-gtk
+virtual/commonlisp dev-lisp/sbcl
+app-editors/vscode www-client/microsoft-edge
+
+Ниже - ещё не устанавливал
+
+games-util/steam-launcher app-emulation/virtualbox
+app-emulation/wine-proton virtual/wine
+
+? dev-python/pipenv
+
+
+playonlinux - старый
+
+Не найдено в репозитории:
+? app-misc/xorg-meta x11-wm/firefox-i3-workspaces app-emacs/i3wm net-misc/networkmanager-dmenu i3-dmenu-desktop conky-manager outline qlot
+
+
+Не устанвливался app-alternatives/cpio из-за коллизии файлов. Для установки нужно специально для него отключить на время в make.conf FEATURES="${FEATURES} collision-protect protect-owned".
+
+
+Выяснить какому пакету поандобился net-libs/nodejs. По идее в emacs tree-sitter должен быть встраиваемый на C. Скорее всего он нужен для VSCode.
+
+Посмотреть что тут случилось:
+/var/tmp/portage/dev-libs/nss-3.111/temp/build.log
+/var/tmp/portage/dev-util/itstool-2.0.7-r2/temp/build.log
+/var/tmp/portage/net-wireless/rtl8812au-20240510/temp/build.log
+
+
+#https://wiki.gentoo.org/wiki/GNU_Emacs
+emerge app-emacs/emacs-daemon
+ln -s /etc/init.d/emacs /etc/init.d/emacs.myuser
+/etc/init.d/emacs.myuser start
+emacsclient --socket-name='/tmp/emacs1000/server'
+
+Emacs собрался gcc с каким-то своими флагами. Надо будет его помучать кастомными флагами. Но флаги из make.conf и compiler-gcc как есть сейчас не подошли.
+! Emacs собрался с помощью GCC с моими кастомными флагами, но без LTO (comliper-gcc-nolto).
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Оказалось, что была опечатка в make.conf и всё что собиралось Clamg-ом не использовало мои CFLAGS! Включил их и сломался Python. Начинаю всё сначала.
+
+emerge -p gentoolkit app-eselect/eselect-repository fakeroot
+
+Для eselect-repository требуется git, но он не собрался почему-то. Каких-то символов ему не хватает.
+
+-------------------------------------------------------------------------------------------------------------------------
+
+Опять всё сломалось, а именно что-то в тулчейне LLVM.
+
+Начинаю заново с stage3-amd64-hardened-openrc-20250504T164008Z.tar.xz
+
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+Закончилась память при компиляции GCC. Но зато понял, что символы теряются из-за -fvisibility=hidden, вместо него нужно указывать -fvisibility=default.
+
+-------------------------------------------------------------------------------------------------------------------------
+09.05.2025
+
+Попробую ещё раз профиль stage3-amd64-llvm-openrc-20250504T164008Z.tar.xz
+
+sudo cp "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/backup_configs/etc/bash/bashrc.d/99-kazak.bash" /mnt/gentoo/etc/bash/bashrc.d/99-kazak.bash
+
+ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
+
+nano /etc/locale.gen
+# ru_RU.UTF-8 UTF-8
+locale-gen
+
+emerge --sync
+
+cd /etc/portage
+cp make.conf make.conf.default
+sudo cp --verbose --recursive "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/backup_portage_hardened" /mnt/gentoo/etc/portage
+
+emerge -p gentoolkit fakeroot
+
+Не понравилась компилятору -fipa-pta - закомментировал глобально в make.conf для LLVM и на всякий случай для GCC, т.к. есть негативный опыт, что ломается glibc и другие большие старые кодовые базы из-за этой оптимизации.
+
+Нашёл в /mnt/gentoo/var/db/pkg/sys-libs/glibc-2.40-r8/environment.bz2 как авторы профился задали компиляцию gcc средствами GCC - это перменные окружения CC, CPP, CXX. Получается вроде так, что bootstrap собирается Clang'ом, а затем новый GCC собирает сам себя заданными в этих переменных опциями оптимизации. Добавил в /etc/portage/env/gcc опции оптимизации для компиляции GCC силами GCC в эти переменные. Кроме этого изменил количество потоков для компиляции и линковки/LTO на 8 чисто для тех пакетов, которые будут использовать /etc/portage/env/gcc, т.к. на предыдущей попытке в hardened профиле всё закончилось тем, что закончилась память вместе с подкачкой при компиляции gcc в 11 потоков.
+
+llvm-core/llvm при линковке не нашёл каких-то символов внутри своих же потрахов. Добавил ему llvm-core/llvm fvisibility-default в /etc/portage/package.env
+Та же хрень при линковке llvm-core/clang. Сделаю с ним тоже самое. Посмотрим, что получится.
+И с llvm-core/lld
+
+emerge -1 llvm-core/llvm llvm-core/clang llvm-core/lld
+
+llvm-core/llvm и llvm-core/clang не собрался с теми же ошибками. Возможно нужно пересобрать llvm-runtimes/libcxx с ОТКЛЮЧЁННЫМ USE "static-lib"
+llvm-core/lld УСПЕШНО собрался благодаря fvisibility-default
+
+llvm-runtimes/libcxx -static-libs не хочет собираться, т.к. этот флаг требует остальной тулчейн LLVM. Поэтому пересобираю llvm-runtimes/libcxx с fvisibility-default - только это не помогло для llvm-core/llvm с отключёным fvisibility-default, но есть впечатление, что на другие символы ругается.
+Пробую с включённым fvisibility-default для всех 4-х: llvm-core/llvm llvm-core/clang llvm-core/lld llvm-runtimes/libcxx
+
+Поменял местами в make.conf -fPIC -fPIE теперь стало -fPIE -fPIC - может быть это поможет llvm-core/llvm собраться...
+Не помогло... Уже не просит добавить -fPIC, но ругается на какие-то символы. Вернул ему fvisibility-default. Пробуем ещё раз...
+УРА! СОбралось!
+
+
+GCC Clnag'ом не хотело собираться с USE jit, который нужен для emacs. Собираю Clang'ом без jit. Посмотрим как glibc будет собираться Clang'ом.
+Передумал. Собираю GCC с помощью GCC с jit. Для этого переделал /etc/portage/env/gcc-no-graphite на обычный способ указания компилятора, т.к. необычный выше описанный не сработал.
+Многократно GCC не осбирался потому, что применялись CFLAGS для всей системы. Оказалось, что он фильтрует CFLAGS, у меня было записано CFLAGS="${CFLAGS} ${COMMON_FLAGS}" и он свои отфлитровывал, а CLang'овские про LTO оставлял. Удалил ${CFLAGS} из /etc/portage/env/gcc-no-graphite и сделал CFLAGS="${COMMON_FLAGS}". Затем нашёл, что не переопределял количество потоков для GCC LTO - исправил.
+На всякий случай сразу добавил для GCC и для GLIBC fvisibility-default. Получилось для них в /etc/portage/package.env так:
+sys-devel/gcc gcc-no-graphite fvisibility-default
+sys-libs/glibc gcc fvisibility-default
+
+Ещё просачивались общие флаги для Clang в GCC через BOOT_CFLAGS и T_CFLAGS. Исправил в /etc/portage/env/gcc-no-graphite
+Возможно изначально в этих переменных и была причина, почему GCC не собирался Clang'ом. Возможно достаточно только их переопределить и соберётся GGC-bootstrap Clang'ом.
+
+Да уж. 8 потоков на 16Гб ОЗУ для GCC'шного LTO это впритык с заходом на 16Гб в swap. Оставлю 8 потоков для компиляции и 5 для LTO.
+Не собралось. Пробую с более простыми флагами gcc-easy.
+Не собирается GCC, уже что только не пробовал...
+
+Зато собрался GLIBC.
+
+Пересоберу мир, параллельно настрою и соберу ядро. А после ядра буду мучать gcc пока собирается мир.
+Что-то сломало Clang. Это капец. Сколько можно начинать с начала....
+
+
+Для pipeware нужно будет установить pavucontrol
+
+
+
+Что предусмотреть в ядре:
+- NVIDIA
+- PipeWire PulseAudio
+- BTRFS EXT4 NTFS CIFS SAMBA
+- EFI
+- I2C для lm_sensors
+- CUPS
+- WIFI
+- BLUETOOTH
+- BFQ - планировщик
+- LTO
+- SCSI (SATA)
+- USB UHCI OHCI EHCI XHCI
+- MTTR включить
+- VGA Arbitration (CONFIG_VGA_ARB) включить в Device Drivers -> PCI Support
+- IPMI top-level message handler в Device Drivers -> Character devices
+- Отключить nVidia Framebuffer Support  и nVidia Riva support
+- Отключить Simple framebuffer driver
+- Включить Mark VGA/VBE/EFI FB as generic system framebuffer в Device Drivers -> Firmware Drivers
+- Включить Support for frame buffer devices и в нём VESA VGA graphics support и EFI-based Framebuffer Support и Simple framebuffer support в Graphics support -> Frame buffer Devices
+
+Копирую конфиг текущего ядра Manjaro LiveUSB
+zcat /proc/config.gz > "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/new_configs/kernel.config"
+#zcat "/run/media/manjaro/BIG_DATA/gentoo/gentoo(05.05.2025)/new_configs/kernel.config" > /mnt/gentoo/usr/src/linux/.config
+
+Сборка ядра:
+make LLVM=1 KCFLAGS="-O3 -flto -flto=thin -flto-jobs=12 -fno-fat-lto-objects -fstack-protector-strong -fstack-clash-protection" -j=12
+make modules_install
+make install
+
+
+=========================================================================================================================
+
+Т.к. сломал компилятор на предыдущей итерации, попробую всё-таки снова на hardened профиле, чтобы по-меньше сношаться с llvm.
+
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+emerge gentoolkit fakeroot
+emerge gcc
+
+Оказывается, если убрать -flto-partition=one, то LTO не съедает больше 9Гб.
+
+В целом удивительно, что оказалось некоторые флаги для GCC в make.conf были не рабочие (поменялся формат судя по документации), а некоторые были даже вредными - удлиняющие время компиляции, но никак не влияющие на итоговую производительность собранных программ.
+
+GCC успешно собрался.
+
+emerge -1 libtool
+emerge -1 glibc
+emerge -e @system
+
+Всё успешно собралось кроме (как указано ниже собралось):
+app-text/docbook-xml-dtd no-lto
+dev-libs/libgpg-error easy
+app-arch/unzip easy # Со сложными флагами у него buffer overflow случается
+
+emerge linux-sources
+
+emerge app-eselect/eselect-repository sys-process/cronie net-misc/chrony sys-fs/e2fsprogs sys-fs/btrfs-progs sys-fs/ntfs3g app-admin/metalog net-misc/networkmanager app-editors/emacs x11-wm/i3 x11-misc/i3blocks x11-misc/dmenu x11-misc/xcompmgr x11-misc/polybar www-client/firefox app-misc/mc app-admin/conky x11-misc/lightdm gui-libs/display-manager-init media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty net-print/cups-meta media-fonts/fonts-meta app-office/libreoffice net-p2p/transmission-remote-gtk virtual/commonlisp dev-lisp/sbcl app-editors/vscode www-client/microsoft-edge x11-base/xorg-server
+
+Многое собралось. Сейчас не линкуется rust с gcc либами в паре пакетов.
+
+Победил rust. Нужно было полность отключить в RUSTFLAGS LTO для librsvg и cbingen.
+
+
+emerge -uND @world  net-misc/networkmanager app-editors/emacs x11-misc/polybar www-client/firefox app-admin/conky x11-misc/lightdm media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty net-print/cups-meta app-office/libreoffice net-p2p/transmission-remote-gtk app-editors/vscode www-client/microsoft-edge x11-base/xorg-server dev-lang/rust
+
+emerge -uND @world  net-misc/networkmanager app-editors/emacs x11-misc/polybar www-client/firefox app-admin/conky x11-misc/lightdm media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty net-print/cups-meta app-office/libreoffice net-p2p/transmission-remote-gtk app-editors/vscode www-client/microsoft-edge x11-base/xorg-server dev-lang/rust virtual/wine app-emulation/wine-proton app-emulation/virtualbox-guest-additions app-emulation/virtualbox-additions app-emulation/virtualbox-extpack-oracle games-util/steam-launcher gnome-extra/nm-applet media-sound/pavucontrol
+
+
+net-wireless/rtl8812au_aircrack-ng-20240510::pentoo - успешно установился с лютыми флагами из make.conf
+net-wireless/rtl8812au живёт в оверлее rasdark - ошибки в исходниках, не компилируется
+media-fonts/nerd-fonts живёт в оверлеях dm9pZCAq и ROKO__
+net-vpn/netbird живёт в joecool-overlay
+
+
+
+emerge x11-drivers/nvidia-drivers - устанавливается по зависимостям
+
+
+echo BigBrother > /etc/hostname
+grub-install --efi-directory=/boot/efi
+metalog
+chrony
+consolefont="UniCyrExt_8x16"
+keymap="ruwin_alt-UTF-8"
+DISPLAYMANAGER="lightdm"
+/etc/netmount rc_need="NetworkManager"
+...
+
+useradd -m -G users,wheel,audio,games,portage,usb,video,lp,lpadmin,pipewire,scanner,vboxusers -s /bin/bash kazak
+passwd kazak
+
+make KCFLAGS="-march=native -O3"  -j12 && make modules_install && make install
+
+
+
+redshift - регулировка цветовой гаммы в тёплые тона
+exec --no-startup-id redshift -b 1.0:0.7 -t 6500:3200 -l 45:39
+где:
+
+-b 1.0:0.7 уровень яркости день:ночь
+-t 6500:3200 цветовая температура день:ночь
+-l 45:39 укороченные координаты местонахождения latitude:longitude (ширина:долгота).
+
+
+blueman - графическая утилита для работы с bluetooth устройствами
+Для ее запуска наберем в rofi или dmenu blueman-applet, после чего увидим в трее иконку bluetooth с выпадающим по клику контекстным меню.
+
+
+
+sudo pacman -S numlockx
+У нее всего 3 команды:
+
+on — включить
+off — выключить
+toggle — включить если выключено, или выключить если включено.
+Остается поставить включение Num Lock на автозапуск i3wm:
+
+# ~/.config/i3/config
+exec --no-startup-id numlockx on
+
+Или командой в консоли sudo sh -c 'setleds +num < /dev/console' без всякого софта
+
+
+htop - возможно стоит поставить
+
+
+
+emerge -uND @world  net-misc/networkmanager x11-misc/polybar www-client/firefox app-admin/conky x11-misc/lightdm media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty net-print/cups-meta app-office/libreoffice net-p2p/transmission-remote-gtk app-editors/vscode www-client/microsoft-edge x11-base/xorg-server dev-lang/rust virtual/wine app-emulation/wine-proton app-emulation/virtualbox-guest-additions app-emulation/virtualbox-additions app-emulation/virtualbox-extpack-oracle games-util/steam-launcher gnome-extra/nm-applet media-sound/pavucontrol net-wireless/blueman x11-misc/redshift sys-process/htop lxde-base/lxappearance
+
+
+emerge -uND @world   www-client/firefox  x11-misc/lightdm media-gfx/feh media-gfx/maim x11-misc/xclip x11-terms/alacritty  app-office/libreoffice  app-editors/vscode  x11-base/xorg-server dev-lang/rust    gnome-extra/nm-applet  net-wireless/blueman
+
+net-misc/networkmanager - ставится п зависимостям
+app-emulation/virtualbox-additions app-emulation/virtualbox-extpack-oracle virtual/wine app-emulation/wine-proton
+
+
+Для VirtualBox важно в ядре:
+DRM_VMWGFX is the recommended driver for VMSVGA.
+Но скорее всего это если мы являемся гостевой системой.
+
+Это нужно в ядре или для VirtualBox или для net-dns/dnsmasq
+*   CONFIG_BRIDGE:	 is not set when it should be.                                                                [ !! ]
+ * Please check to make sure these options are set correctly.
+ * Failure to do so may cause unexpected problems.
+
+
+emerge -uND @world www-client/firefox app-emulation/virtualbox-additions app-emulation/virtualbox-extpack-oracle virtual/wine app-emulation/wine-proton net-im/telegram-desktop
+
+
+
+dev-python/python-lsp-server зависит от lsp-black строчкой ниже
+dev-python/python-lsp-black
+dev-libs/tree-sitter-python
+app-eselect/eselect-python
+
+dev-libs/tree-sitter-meta
+dev-libs/tree-sitter-rust
+dev-libs/tree-sitter-markdown
+dev-libs/tree-sitter-markdown-inline
+dev-libs/tree-sitter-json
+dev-libs/tree-sitter-javascript
+dev-libs/tree-sitter-html
+
+app-emacs/emacs-daemon
+app-emacs/emacs-openrc
+app-emacs/editorconfig-emacs
+
+
+emerge dev-python/python-lsp-black app-eselect/eselect-python dev-libs/tree-sitter-meta app-emacs/emacs-daemon
+
+
+
+ * Messages for package app-emacs/emacs-daemon-0.25:
+
+ * Your current Emacs is compiled with GTK+. There is a long-standing bug
+ * in GTK+ that prevents Emacs from recovering from X disconnects:
+ * <https://gitlab.gnome.org/GNOME/gtk/-/issues/221> and
+ * <https://gitlab.gnome.org/GNOME/gtk/-/issues/2315>.
+ * If you run Emacs as a daemon, then it is strongly recommended that you
+ * compile it with the Lucid or the Motif toolkit instead, i.e. with
+ * USE="athena Xaw3d -gtk -motif" or USE="motif -gtk -athena -Xaw3d".
+
+
+Перезагружаюсь в новую свежеустановленную систему! Надеюсь с первого раза просто запустится всё.
+
+
+Don't work. Kernel is broken. Rebuilding...
+
+emerge installkernel
+
+make KCFLAGS="-march=native -O3"  -j12 && make modules_install && make install
+installkernel 6.12.21 /boot/vmlinuz /boot/System.map /boot
+
+grub-mkconfig -o /boot/grub/grub.cfg
+grub-install --efi-directory=/boot/efi
+
+
+Broken kernel!
+
+make -j12 && make modules_install && make install
+
+app-admin/eclean-kernel sys-kernel/gentoo-kernel-6.12.25::gentoo
+
+Пришлось в ядре отключить следующий флаг, т.к. он очень мешал всем модулям (Nvidia, Virtualbox, rtl8812au).
+CONFIG_TRIM_UNUSED_KSYMS:   should not be set. But it is.
+
+
+Сборка ядра (gentoo-sources linux-6.14.6-gentoo):
+make LLVM=1 KCFLAGS="-march=native -O3" -j12 && make modules_install && make install
+make KCFLAGS="${KCFLAGS} -march=native" -j12 && make modules_install && make install
+
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+Установился linux-6.12.28-gentoo с make -j13 && make modules_install && make install
+
+emerge app-admin/sudo
+
+media-fonts/terminus-font
+
+
+
+hwinfo --framebuffer
+02: None 00.0: 11001 VESA Framebuffer
+  [Created at bios.459]
+  Unique ID: rdCR.Lb85x1WJ2e3
+  Hardware Class: framebuffer
+  Model: "NVIDIA BIOS-P/N@N13313"
+  Vendor: "NVIDIA Corporation"
+  Device: "BIOS-P/N@N13313"
+  SubVendor: "NVIDIA"
+  SubDevice:
+  Revision: "Chip Rev"
+  Memory Size: 16 MB
+  Memory Range: 0x01000000-0x01ffffff (rw)
+  Mode 0x0301: 640x480 (+640), 8 bits
+  Mode 0x0303: 800x600 (+1024), 8 bits
+  Mode 0x0305: 1024x768 (+1024), 8 bits
+  Mode 0x0307: 1280x1024 (+1280), 8 bits
+  Mode 0x0311: 640x480 (+1280), 16 bits
+  Mode 0x0312: 640x480 (+2560), 24 bits
+  Mode 0x0314: 800x600 (+2048), 16 bits
+  Mode 0x0315: 800x600 (+4096), 24 bits
+  Mode 0x0317: 1024x768 (+2048), 16 bits
+  Mode 0x0318: 1024x768 (+4096), 24 bits
+  Mode 0x031a: 1280x1024 (+2560), 16 bits
+  Mode 0x031b: 1280x1024 (+5120), 24 bits
+  Mode 0x0345: 1600x1200 (+1664), 8 bits
+  Mode 0x0346: 1600x1200 (+3328), 16 bits
+  Mode 0x034a: 1600x1200 (+6656), 24 bits
+  Mode 0x0371: 1360x768 (+6144), 24 bits
+  Mode 0x0377: 1920x1080 (+7680), 24 bits
+  Config Status: cfg=new, avail=yes, need=no, active=unknown
+
+
+GRUB_CMDLINE_LINUX="root=UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 rootfstype=btrfs ro rootflags=subvolid=259 resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea init=/sbin/openrc-init scsi_mod.use_blk_mq=1 panic=30 vga=0x0377 video=uvesafb:mtrr:3,ywrap,1920x1080-24@60"
+
+sudo sh -c 'zcat --verbose /proc/config.gz > /mnt/gentoo/usr/src/linux/.config'
+
+LLVM=1 make LLVM=1 -j12
+Собралось без ошибок. Только был warning про слишком большой стек в драйвере amdgpu.
+make modules_install && make install
+
+Loaded by gentoo-kernel-hardened. gentoo-source-kazak isn't loading...
+
+sudo sh -c 'make modules_install && make install && grub-mkconfig -o /boot/grub/grub.cfg && grub-install --efi-directory=/boot/efi'
+
+С этими параметрами стартует ядро 6.6, но жалуется, что не может смонтировать btrfs, созданный более новыми версиями ядер.
+root=UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 rootfstype=btrfs ro rootflags=subvolid=259 resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea init=/sbin/openrc-init vga=0x0377 zswap.enabled=1 zswap.compressor=zstd zswap.zpool=z3fold
+
+
+Создал снапшоты системы 04:13 17.05.2025
+Ядро сейчас буду пробовать. Успешно запустилось только 6.6, но оно не умеет новую версию btrfs.
+
+=========================================================================================================================
+
+Запускается с такими параметрами resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea init=/sbin/openrc-init vga=0x0377 zswap.enabled=1 zswap.compressor=zstd
+
+
+loginctl
+The command loginctl may be used to control and introspect the login manager. For example, to shut down or reboot the system:
+
+loginctl poweroff
+loginctl reboot
+For example, to suspend, hibernate or hybrid-suspend the system:
+
+loginctl suspend
+loginctl hibernate
+loginctl hybrid-sleep
+To suspend the system and then hibernate after a period of inactivity while the system is suspended:
+
+loginctl suspend-then-hibernate
+where hibernation delay can be specified in /etc/elogind/logind.conf.
+
+sudo usermod -aG pipewire kazak
+
+=========================================================================================================================
+
+Не работает выключение/перезагрузка и т.п. от имени пользователя.
+Для этого правим файл sudo nano /usr/share/polkit-1/actions/org.freedesktop.login1.policy
+По мотивам https://dzen.ru/a/ZoU303sBiACvWRDV
+Или так: sudo nano /etc/polkit-1/rules.d/99-kazak_power.rulse
+По мотивам https://community.ublinux.ru/ru/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F/%D0%91%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0_%D1%81_%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8_Polkit/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_Polkit
+
+=========================================================================================================================
+
+Не выключался и не перезагружался комп из-за того, что был выключен флаг sysv-utils в пакете openrc.
+WiFi не работал по идее потому что был включён флаг privsep для wpa_supplicant.
+Для WiFi установился в итоге net-wireless/rtl8812au-20250330-3::rasdark
+
+
+Установил вместо dmenu launcher x11-misc/rofi для запуска приложений. Должен выглядеть красивее и быть удобнее.
+
+###
+

@@ -1,0 +1,4 @@
+net-misc/networkmanager concheck -gtk-doc -modemmanager -ppp tools wifi connecntion-sharing dhcpcd policykit syslog -systemd -bluetooth resolvconf # -introspection  
+gnome-extra/nm-applet -modemmanager
+
+# modemmanager требует cinnamon

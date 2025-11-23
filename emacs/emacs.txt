@@ -1,0 +1,26 @@
+﻿Хорошо настроенный Emacs
+https://zahardzhan.github.io/well-tuned-emacs/
+
+GNU Emacs. Статья, которую я так и не нашел…
+https://habr.com/ru/post/248663/
+
+Моя конфигурация Emacs Nickey Emacs Configuration
+https://nickey.ru/20181110-my-emacs-config.html
+
+RUST IDE
+https://robert.kra.hn/posts/rust-emacs-setup/
+https://reangdblog.blogspot.com/2015/04/emacs-ide-rust.html
+
+MAN EMACS
+https://www.gnu.org/software/emacs/manual/html_mono/emacs.html
+
+Классное руководство с конфигами
+https://github.com/snosov1/dot-emacs/blob/master/tutorial.org
+
+https://www.linuxadictos.com/ru/gnu-emacs-29-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%82-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D1%83-%D1%83%D0%BB%D1%83%D1%87%D1%88%D0%B5%D0%BD%D0%B8%D0%B9-%D1%81%D0%B8%D1%82%D1%82%D0%B5%D1%80%D0%B0-webp-tree-%D0%B8-%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%B5-%D0%B4%D1%80%D1%83%D0%B3%D0%BE%D0%B5.html
+
+
+Плагины
+
+Улучшенный файловый менеджер
+https://github.com/alexluigit/dirvish

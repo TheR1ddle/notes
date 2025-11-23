@@ -1,0 +1,22 @@
+media-video/ffmpeg opus openal opencl vdpau
+
+# required by media-video/ffmpeg-4.4.3::gentoo[vdpau]
+# required by media-libs/tg_owt-0_pre20220507::gentoo
+# required by media-libs/libtgvoip-2.4.4_p20220503::gentoo[dsp]
+# required by net-im/telegram-desktop-4.4.1::gentoo
+# required by net-im/telegram-desktop (argument)
+>=x11-libs/libvdpau-1.5 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[opencl]
+# required by media-libs/tg_owt-0_pre20220507::gentoo
+# required by media-libs/libtgvoip-2.4.4_p20220503::gentoo[dsp]
+# required by net-im/telegram-desktop-4.4.1::gentoo
+# required by net-im/telegram-desktop (argument)
+>=virtual/opencl-3-r2 abi_x86_32
+# required by virtual/opencl-3-r2::gentoo
+# required by media-video/ffmpeg-4.4.3::gentoo[opencl]
+# required by media-libs/tg_owt-0_pre20220507::gentoo
+# required by media-libs/libtgvoip-2.4.4_p20220503::gentoo[dsp]
+# required by net-im/telegram-desktop-4.4.1::gentoo
+# required by net-im/telegram-desktop (argument)
+>=dev-libs/opencl-icd-loader-2022.09.30 abi_x86_32
+

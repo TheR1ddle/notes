@@ -1,0 +1,166 @@
+{
+  "profiles" : [
+    {
+      "profile-name" : "Keenetic",
+      "hostname" : "e08c3993a42719641934373e.keenetic.io",
+      "port" : 8090,
+      "rpc-url-path" : "/transmission/rpc",
+      "username" : "kazak",
+      "password" : ".r1ddle15.",
+      "auto-connect" : true,
+      "ssl" : false,
+      "ssl-validate" : false,
+      "timeout" : 40,
+      "retries" : 3,
+      "update-active-only" : false,
+      "activeonly-fullsync-enabled" : false,
+      "activeonly-fullsync-every" : 2,
+      "update-interval" : 3,
+      "min-update-interval" : 3,
+      "session-update-interval" : 60,
+      "custom-headers" : [],
+      "exec-commands" : [],
+      "destinations" : []
+    },
+    {
+      "profile-name" : "Default",
+      "hostname" : "",
+      "port" : 9091,
+      "rpc-url-path" : "/transmission/rpc",
+      "username" : "",
+      "password" : "",
+      "auto-connect" : false,
+      "ssl" : false,
+      "ssl-validate" : false,
+      "timeout" : 40,
+      "retries" : 3,
+      "custom-headers" : [],
+      "update-active-only" : false,
+      "activeonly-fullsync-enabled" : false,
+      "activeonly-fullsync-every" : 2,
+      "update-interval" : 3,
+      "min-update-interval" : 3,
+      "session-update-interval" : 60
+    }
+  ],
+  "profile-id" : 0,
+  "tree-views" : {
+    "TrgTorrentTreeView" : {
+      "sort-col" : 22,
+      "sort-type" : 0,
+      "widths" : [
+        1016,
+        104,
+        79,
+        95,
+        87,
+        111,
+        119,
+        127,
+        111,
+        71,
+        111,
+        127,
+        87,
+        178
+      ],
+      "columns" : [
+        "name",
+        "size",
+        "done",
+        "status",
+        "seeds",
+        "leechers",
+        "connected-peers",
+        "down-speed",
+        "up-speed",
+        "eta",
+        "uploaded",
+        "downloaded",
+        "ratio",
+        "added"
+      ]
+    },
+    "TrgTrackersTreeView" : {
+      "sort-col" : -2,
+      "sort-type" : 0,
+      "widths" : [
+        152,
+        569,
+        160,
+        216,
+        224,
+        249,
+        553,
+        433
+      ],
+      "columns" : [
+        "tier",
+        "announce-url",
+        "last-announce-peer-count",
+        "seeder-count",
+        "leecher-count",
+        "last-announce-time",
+        "last-result",
+        "scrape-url"
+      ]
+    },
+    "TrgFilesTreeView" : {
+      "sort-col" : -2,
+      "sort-type" : 0,
+      "widths" : [
+        1107,
+        347,
+        362,
+        362,
+        364
+      ],
+      "columns" : [
+        "name",
+        "size",
+        "progress",
+        "wanted",
+        "priority"
+      ]
+    },
+    "TrgPeersTreeView" : {
+      "sort-col" : -2,
+      "sort-type" : 0,
+      "widths" : [
+        370,
+        498,
+        345,
+        329,
+        329,
+        305,
+        380
+      ],
+      "columns" : [
+        "ip",
+        "host",
+        "down-speed",
+        "up-speed",
+        "progress",
+        "flags",
+        "client"
+      ]
+    }
+  },
+  "start-paused" : false,
+  "add-options-dialog" : true,
+  "delete-local-torrent" : false,
+  "show-state-selector" : true,
+  "filter-dirs" : true,
+  "filter-trackers" : true,
+  "directories-first" : true,
+  "show-notebook" : true,
+  "system-tray" : true,
+  "system-tray-minimise" : true,
+  "add-notify" : true,
+  "complete-notify" : true,
+  "window-height" : 1367,
+  "window-width" : 2560,
+  "notebook-paned-pos" : 1067,
+  "states-paned-pos" : 120,
+  "style" : 1
+}

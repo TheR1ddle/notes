@@ -1,0 +1,3 @@
+sys-devel/gcc custom-cflags 
+media-libs/libsdl2 costom-cflags
+

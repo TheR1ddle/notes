@@ -1,0 +1,77 @@
+# These settings were set by the catalyst build script that automatically
+# built this stage.
+# Please consult /usr/share/portage/config/make.conf.example for a more
+# detailed example.
+COMMON_FLAGS="-march=native -O2 -pipe -ftree-vectorize -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2 -mmmx -Wno-all -mfpmath=sse -s -g0"
+CFLAGS="${COMMON_FLAGS}"
+CXXFLAGS="${COMMON_FLAGS}"
+FCFLAGS="${COMMON_FLAGS}"
+FFLAGS="${COMMON_FLAGS}"
+# Ядро и загрузчик
+#BOOT_CFLAGS="${COMMON_CFLAGS}"
+#T_CFLAGS="${COMMON_CFLAGS}"
+
+# NOTE: This stage was built with the bindist Use flag enabled
+PORTDIR="/var/db/repos/gentoo"
+DISTDIR="/var/cache/distfiles"
+PKGDIR="/var/cache/binpkgs"
+
+# This sets the language of build output to English.
+# Please keep this setting intact when reporting bugs.
+LC_MESSAGES=C
+
+# Железо
+VIDEO_CARDS="nvidia radeon"
+#INPUT_DEVICE="evdev"
+GRUB_PLATFORMS="efi-64"
+
+# Возможности процессора
+CPU_FLAGS_X86="${CPU_FLAGS_X86} f16c aes avx avx2 mmx mmxext pclmulqdq popcnt abm rdrand sha sse sse2 sse3 sse4_1 sse4_2 sse4a ssse3"
+
+# Опции софта
+AUTOCLEAN="yes"
+ACCEPT_KEYWORDS="amd64"
+ACCEPT_LICENSE="*"
+TKBBER_PLUGINS="cyrillize"
+LINGUAS="ru ru_RU"
+L10N="ru ru_RU"
+LC_ALL="ru_RU.UTF-8"
+
+# A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+# Добавлено - выше, удалено - ниже
+USE="apng aom \
+bluetooth blake2 \
+cups clippy \
+elogind efiemu \
+dbus dhcpcd dist-kernel \
+egl \
+flac firmware \
+gui gif \
+icu idn \
+jpeg \
+kdesu \
+lto lzma lm-sensors llvm_targets_AMDGPU llvm_targets_NVPTX llvm_targets_WebAssembly \
+man matroska mp3 mpeg musepack mtp \
+nvidia \
+ogg opengl \
+plasma pgo png phonon \
+qml qt5 \
+raw rdp resolvconf rustfmt rls rust-analyzer \
+system-png samba svg syslog savedconfig \
+truetype tiff threads \
+vulkan vlc vdpau vaapi verify-sig vnc \
+widgets wayland wifi \
+X \
+-initramfs \
+-ppp"
+
+# Опции PORTAGE
+PORTAGE_NICENESS="19"
+PORTAGE_IONICE_COMMAND="ionice -c 3 -p \${PID}"
+MAKEOPTS="--jobs 12 --load-average 13"
+PORTAGE_COMPRESS_FLAGS="-9"
+PORTAGE_ELOG_CLASSES="warn error log"
+PORTAGE_ELOG_SYSTEM="save"
+EMERGE_DEFAULT_OPTS="--verbose --keep-going --quiet-build --quiet"
+FEATURES="buildpkg collision-protect fakeroot metadata-transfer multilib-strict news parallel-fetch sandbox userfetch userpriv usersandbox usersync"
+GENTOO_MIRRORS="https://mirror.yandex.ru/gentoo-distfiles/"

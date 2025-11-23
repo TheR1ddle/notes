@@ -1,0 +1,8 @@
+CFLAGS="${CFLAGS} -fvisibility=default"              # C
+CXXFLAGS="${CXXFLAGS} -fvisibility=default"          # C++
+FCFLAGS="${FCFLAGS} -fvisibility=default"            # Fortran
+FFLAGS="${FFLAGS} -fvisibility=default"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -fvisibility=default"
+T_CFLAGS="${BOOT_CFLAGS} -fvisibility=default"
+

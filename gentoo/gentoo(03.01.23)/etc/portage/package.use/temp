@@ -1,0 +1,5 @@
+#dev-qt/qtmultimedia widgets
+#media-libs/libsndfile minimal
+#app-admin/setools -X
+#dev-lang/python -tk
+#sys-libs/ncurses -gpm

@@ -1,0 +1,9 @@
+CFLAGS="${CFLAGS} -flto-partition=none"              # C
+CXXFLAGS="${CXXFLAGS} -flto-partition=none"          # C++
+FCFLAGS="${FCFLAGS} -flto-partition=none"            # Fortran
+FFLAGS="${FFLAGS} -flto-partition=none"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -flto-partition=none"
+T_CFLAGS="${T_CFLAGS} -flto-partition=none"
+
+LDFLAGS="${LDFLAGS} -flto-partition=none"

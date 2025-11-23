@@ -1,0 +1,502 @@
+gnome-extra/chrome-gnome-shell  gnome-extra/gnome-browser-connector  -- чтобы через браузер устанавливать расширения
+https://chrome.google.com/webstore/detail/gphhapmejobijbbhgpjhcjognlahblep
+
+=========================================================================================================================
+
+Форматирование раздела EFI:
+sudo mkfs.fat -c -F32 -nEFI  -S1024 -v /dev/sdc1
+Форматирую root:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Oextref,no-holes,skinny-metadata /dev/sda1
+Форматирую HOME:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LHOMEFS -Oextref,no-holes,skinny-metadata  /dev/sdc2
+
+sudo blkid
+/dev/loop0: TYPE="squashfs"
+/dev/sda1: LABEL="ROOTFS" UUID="766b0b08-6fa1-4068-a9c5-865286cf266c" UUID_SUB="c11ffd07-2091-440d-a089-b7d9ee8ae0d9" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="aeb59b28-51bd-a14c-a0e8-cd368f60ab42"
+/dev/sdc1: LABEL_FATBOOT="EFI" LABEL="EFI" UUID="B2E0-5833" BLOCK_SIZE="1024" TYPE="vfat" PARTUUID="84deb0a6-a007-8640-850b-0c96246466cb"
+/dev/sdc2: LABEL="HOMEFS" UUID="f58f5ae0-e01d-4f45-b503-b1818d73f3fe" UUID_SUB="ad9807e3-9cf2-4196-97c7-819b3815f65d" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="11d09def-3415-2c4f-8ed5-ebb82f355ba4"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/sdh3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+=========================================================================================================================
+
+Создаём подтома в свежих ФС:
+
+-------------------------------------------------------------------------------------------------------------------------
+
+ROOTFS:
+
+sudo mkdir /mnt/gentoo
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo
+
+sudo btrfs subvolume create /mnt/gentoo/@swap
+sudo btrfs subvolume create /mnt/gentoo/@tmp
+sudo btrfs subvolume create /mnt/gentoo/@var
+sudo btrfs subvolume create /mnt/gentoo/@log
+sudo btrfs subvolume create /mnt/gentoo/@
+
+Включаем сжатие по умолчанию везде:
+sudo btrfs property set /mnt/gentoo compression lzo
+sudo btrfs property set /mnt/gentoo/@tmp compression lzo
+sudo btrfs property set /mnt/gentoo/@var compression lzo
+sudo btrfs property set /mnt/gentoo/@log compression lzo
+sudo btrfs property set /mnt/gentoo/@ compression lzo
+sudo btrfs property set /mnt/gentoo/@swap compression none
+
+Создаём файл подкачки:
+sudo chattr +C /mnt/gentoo/@swap
+sudo truncate -s 0 /mnt/gentoo/@swap/swapfile
+sudo chattr +C /mnt/gentoo/@swap/swapfile
+#sudo chattr -c /mnt/gentoo/@swap/swapfile
+sudo fallocate -l 33G /mnt/gentoo/@swap/swapfile
+#sudo dd if=/dev/zero of=/mnt/gentoo/@swap/swapfile bs=1G count=33
+sudo chmod 0600 /mnt/gentoo/@swap/swapfile
+
+sudo btrfs subvolume list -tapcgu /mnt/gentoo
+ID      gen     cgen    parent  top level       uuid    path
+--      ---     ----    ------  ---------       ----    ----
+292     21      13      5       5               74f09044-dca9-f840-9489-f89732320532    @tmp
+293     26      14      5       5               f2ef6bb5-07f2-6d46-ad7b-2be0bbb19430    @var
+294     47      15      5       5               1e76bfa3-f5b2-614e-8377-256f0ae88df5    @
+295     21      18      5       5               250b167e-57e1-9a40-b0f8-ed851785de0f    @log
+388     61      59      5       5               74b978c3-8da7-de4a-a180-10a42ac67d66    @swap
+
+sudo lsattr /mnt/gentoo
+--------c------------- /mnt/gentoo/@tmp
+--------c------------- /mnt/gentoo/@var
+--------c------------- /mnt/gentoo/@
+--------c------------- /mnt/gentoo/@log
+---------------C------ /mnt/gentoo/@swap
+
+sudo lsattr -lv /mnt/gentoo
+13         /mnt/gentoo/@tmp                       Compression_Requested
+14         /mnt/gentoo/@var                       Compression_Requested
+15         /mnt/gentoo/@                          Compression_Requested
+18         /mnt/gentoo/@log                       Compression_Requested
+59         /mnt/gentoo/@swap                      No_COW
+
+sudo umount /mnt/gentoo
+
+-------------------------------------------------------------------------------------------------------------------------
+
+HOMEFS:
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache  --uuid f58f5ae0-e01d-4f45-b503-b1818d73f3fe /mnt/gentoo
+
+sudo btrfs subvolume create /mnt/gentoo/@distfiles
+sudo btrfs subvolume create /mnt/gentoo/@binpkgs
+sudo btrfs subvolume create /mnt/gentoo/@home
+
+sudo btrfs property set /mnt/gentoo compression lzo
+sudo btrfs property set /mnt/gentoo/@distfiles compression lzo
+sudo btrfs property set /mnt/gentoo/@binpkgs compression lzo
+sudo btrfs property set /mnt/gentoo/@home compression lzo
+
+sudo btrfs subvolume list -tapcgu /mnt/gentoo
+ID      gen     cgen    parent  top level       uuid    path
+--      ---     ----    ------  ---------       ----    ----
+257     11      8       5       5               9694cec4-d391-7244-8dc1-4c2276ea9ea4    @distfiles
+258     11      9       5       5               97894b7f-a2af-b148-8758-7cb8c6a78f47    @binpkgs
+259     11      10      5       5               791500cf-8650-5142-8ff4-ed85e47a9e05    @home
+
+sudo lsattr /mnt/gentoo
+--------c------------- /mnt/gentoo/@distfiles
+--------c------------- /mnt/gentoo/@binpkgs
+--------c------------- /mnt/gentoo/@home
+
+sudo lsattr -lv /mnt/gentoo
+8          /mnt/gentoo/@distfiles       Compression_Requested
+9          /mnt/gentoo/@binpkgs         Compression_Requested
+10         /mnt/gentoo/@home            Compression_Requested
+
+sudo umount /mnt/gentoo
+
+=========================================================================================================================
+
+Монтирую всю систему:
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=294  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo
+
+sudo mkdir /mnt/gentoo/tmp
+sudo mkdir /mnt/gentoo/var
+sudo mkdir /mnt/gentoo/swap
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=292  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo/tmp
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=293  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo/var
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,nodatacow,nodatasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=388  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo/swap
+
+sudo mkdir /mnt/gentoo/var/log
+sudo mkdir /mnt/gentoo/var/cache
+sudo mkdir /mnt/gentoo/var/cache/distfiles
+sudo mkdir /mnt/gentoo/var/cache/binpkgs
+sudo mkdir /mnt/gentoo/home
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=295  --uuid 766b0b08-6fa1-4068-a9c5-865286cf266c /mnt/gentoo/var/log
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvolid=257  --uuid f58f5ae0-e01d-4f45-b503-b1818d73f3fe /mnt/gentoo/var/cache/distfiles
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvolid=258  --uuid f58f5ae0-e01d-4f45-b503-b1818d73f3fe /mnt/gentoo/var/cache/binpkgs
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvolid=259  --uuid f58f5ae0-e01d-4f45-b503-b1818d73f3fe /mnt/gentoo/home
+
+sudo mkswap /mnt/gentoo/swap/swapfile
+Setting up swapspace version 1, size = 33 GiB (35433476096 bytes)
+без метки, UUID=b12221c4-27d9-4ef3-8adc-1110ea80314d
+
+sudo swapon /mnt/gentoo/swap/swapfile
+
+sudo mkdir --parents --verbose /mnt/gentoo/mnt/BigData
+sudo mkdir --parents --verbose /mnt/gentoo/mnt/NanoBrother
+
+sudo mkdir --parents --verbose /mnt/gentoo/boot/efi
+
+sudo mount  --verbose --options defaults,discard,fat=32,nodev --uuid B2E0-5833 /mnt/gentoo/boot/efi
+
+=========================================================================================================================
+
+Распаковываю stage3 и устанавливаю систему:
+
+cd /mnt/gentoo
+
+sudo tar xpvf "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/stage3-amd64-hardened-selinux-openrc-20230220T081656Z.tar.xz" --xattrs-include='*.*' --numeric-owner
+
+-------------------------------------------------------------------------------------------------------------------------
+
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/make.conf"  /mnt/gentoo/etc/portage/make.conf
+mkdir --parents /mnt/gentoo/etc/portage/repos.conf
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/portage/repos.conf/yandex.conf" /mnt/gentoo/etc/portage/repos.conf/yandex.conf
+sudo mkdir --verbose /mnt/gentoo/etc/portage/package.env
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/portage/package.env/gentooLTO" /mnt/gentoo/etc/portage/package.env/gentooLTO
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/portage/package.use/gcc" /mnt/gentoo/etc/portage/package.use/gcc
+sudo cp --recursive --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/portage/env/" /mnt/gentoo/etc/portage/
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/kazak.sh" /mnt/gentoo/etc/bash/bashrc.d/kazak.sh
+
+-------------------------------------------------------------------------------------------------------------------------
+
+sudo cp --dereference --verbose /etc/resolv.conf /mnt/gentoo/etc/
+sudo mount --types proc /proc /mnt/gentoo/proc
+sudo mount --rbind /sys /mnt/gentoo/sys
+sudo mount --make-rslave /mnt/gentoo/sys
+sudo mount --rbind /dev /mnt/gentoo/dev
+sudo mount --make-rslave /mnt/gentoo/dev
+sudo mount --bind /run /mnt/gentoo/run
+sudo mount --make-slave /mnt/gentoo/run
+sudo test -L /dev/shm && sudo rm /dev/shm && sudo mkdir /dev/shm
+sudo chmod 1777 /dev/shm /run/shm
+
+sudo chroot /mnt/gentoo /bin/bash
+
+env-update && source /etc/profile
+export PS1="{chr0o+} ${PS1}"
+
+emerge-webrsync
+emerge --sync
+
+-------------------------------------------------------------------------------------------------------------------------
+
+emerge  gentoolkit
+
+Пересобираю sys-devel/gcc сначала с флагом graphite, затем со всеми нужными флагами и моими флагами сборки.
+
+После обновления sys-devel/gcc надо пересобрать:
+1. sys-devel/libtool
+2. sys-devel/binutils
+3. linux-headers glibc gcc-config
+
+
+echo "Europe/Moscow" > /etc/timezone
+emerge --config sys-libs/timezone-data
+nano -w /etc/locale.gen
+eselect locale set ru_RU.utf8
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+emerge -euND @system
+emerge -euND @world
+
+emerge gentoolkit fakeroot
+emerge sys-kernel/pf-sources sys-kernel/linux-firmware sys-firmware/bluez-firmware
+
+Отключил из FEATURES collision-protect чтобы установился alternatives-cpio
+
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/src/linux-6.1.9-gentoo/.config" /mnt/gentoo/usr/src/linux/.config
+
+eselect kernel set 1
+cd /usr/src/linux
+
+make oldconfig
+make menuconfig
+
+https://translated.turbopages.org/proxy_u/en-ru.ru.e6b45783-63f8b25d-2b6cb1a3-74722d776562/https/www.kernel.org/doc/html/latest/kbuild/kbuild.html
+BAD:
+make "KCPPFLAGS=-march=native -O2 -flimit-function-alignment -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2 -mmmx -pipe -Wformat-security -ftree-vectorize -fgraphite-identity -floop-nest-optimize -flto=12 -fdevirtualize-at-ltrans -ffat-lto-objects -flto-partition=one -fuse-linker-plugin -Wl,-O1 -Wl,-O2 -Wl,--sort-common -Wl,-z,noexecstack -Wl,-z,relro" "KCFLAGS=-march=native -O2 -flimit-function-alignment -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2 -mmmx -pipe -Wformat-security -ftree-vectorize -fgraphite-identity -floop-nest-optimize -flto=12 -fdevirtualize-at-ltrans -ffat-lto-objects -flto-partition=one -fuse-linker-plugin -Wl,-O1 -Wl,-O2 -Wl,--sort-common -Wl,-z,noexecstack -Wl,-z,relro" "KRUSTFLAGS=-C target-cpu=native -C opt-level=3 -C embed-bitcode=on -C lto=thin -C linker-plugin-lto=on" "LDFLAGS_MODULE=-Wl,-O1 -Wl,-O2 -Wl,--sort-common -Wl,-z,noexecstack -Wl,-z,relro -Wl,-flto=12 -Wl,-fuse-linker-plugin" -j12
+
+OK:
+make "KCPPFLAGS=-march=native -O2 -pipe -ftree-vectorize -fgraphite-identity -floop-nest-optimize" "KCFLAGS=-march=native -O2 -pipe -ftree-vectorize -fgraphite-identity -floop-nest-optimize" "KRUSTFLAGS=-C target-cpu=native -C opt-level=3" -j12
+
+Не прбовал:
+make "KCPPFLAGS=-march=native -O2 -pipe -ftree-vectorize -fgraphite-identity -floop-nest-optimize -flto=12 -fdevirtualize-at-ltrans -ffat-lto-objects -flto-partition=one -fuse-linker-plugin" "KCFLAGS=-march=native -O2 -pipe -ftree-vectorize -fgraphite-identity -floop-nest-optimize -flto=12 -fdevirtualize-at-ltrans -ffat-lto-objects -flto-partition=one -fuse-linker-plugin" "KRUSTFLAGS=-C target-cpu=native -C opt-level=3 -C embed-bitcode=on -C lto=thin -C linker-plugin-lto=on" -j12
+
+
+
+sudo cp --verbose "/run/media/altlinux/BIG_DATA/gentoo/gentoo(21.02.2023)/fstab" /mnt/gentoo/etc/
+echo BigBrother > /etc/hostname
+nano /etc/hosts
+passwd
+nano /etc/rc.conf
+
+nano /etc/conf.d/keymaps
+keymap="ruwin_ct_sh-UTF-8"
+
+nano /etc/conf.d/consolefont
+consolefont="UniCyrExt_8x16"
+
+sudo cp --verbose -r "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/udev/rules.d/" /mnt/gentoo/etc/udev/
+
+emerge -uND @world app-admin/metalog sys-process/cronie sys-process/cronie sys-boot/grub net-misc/networkmanager net-misc/chrony app-eselect/eselect-python app-eselect/eselect-repository app-admin/sudo
+
+nano /etc/conf.d/netmount
+rc_need="NetworkManager"
+
+nano /etc/conf.d/hostname
+hostname="BigBrother"
+
+emerge -uND @world net-wireless/rtl8812au net-print/panasonic-mccgdi-bin media-gfx/panamfs-scan-bin sys-fs/btrfs-progs sys-fs/e2fsprogs gnome-base/gnome dev-util/gnome-builder gnome-extra/gnome-firmware gnome-extra/nm-applet app-office/libreoffice net-misc/yandex-disk x11-terms/guake www-client/vivaldi app-arch/rar dev-java/openjdk app-admin/conky gnome-extra/gnome-browser-connector sys-apps/xdg-desktop-portal-gnome
+
+sudo cp --verbose --recursive "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/NetworkManager/system-connections/}{0Tt@Bbl4-5G.nmconnection" "/mnt/gentoo/etc/NetworkManager/system-connections/}{0Tt@Bbl4-5G.nmconnection"
+rc-update add NetworkManager  default
+
+sudo cp --verbose --recursive "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/wpa_supplicant/wpa_supplicant-wlan0.conf" "/mnt/gentoo/etc/wpa_supplicant/wpa_supplicant-wlan0.conf"
+
+sudo cp --verbose --recursive "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/X11/xorg.conf.d/nvidia.conf" "/mnt/gentoo/etc/X11/xorg.conf.d/nvidia.conf"
+
+sudo cp --verbose --recursive "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/etc/sysctl.d/swap.conf" "/mnt/gentoo/etc/sysctl.d/swap.conf"
+
+sudo cp --verbose --recursive "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/leaf_splash.xpm" "/mnt/gentoo/boot/grub/leaf_splash.xpm"
+
+nano /etc/metalog.conf
+rc-update add metalog default
+
+rc-update add cronie default
+
+nano /etc/chrony/chrony.conf
+# Атомные часы в ВНИИФТРИ
+server ntp2.vniiftri.ru iburst
+# https://kb.msk-ix.ru/public/ntp-server/
+server ntp.msk-ix.ru ibrust
+# https://www.ntp-servers.net/servers.html
+server ntp0.ntp-servers.net ibrust
+server ntp2.ntp-servers.net ibrust
+server ntp3.ntp-servers.net ibrust
+server ntp4.ntp-servers.net ibrust
+server ntp6.ntp-servers.net ibrust
+rc-update add chronyd default
+
+nano /etc/conf.d/display-manager
+DISPLAYMANAGER="gdm"
+rc-update add display-manager default
+
+rc-update add dbus default
+rc-update add cupsd default
+rc-update add saned default
+rc-update add samba default
+
+https://wiki.gentoo.org/wiki/Samba/Guide
+nano /etc/samba/smb.conf
+
+
+Дополнение для vivaldi, chrome и т.п.: https://chrome.google.com/webstore/detail/gphhapmejobijbbhgpjhcjognlahblep
+Для Firefox:  https://addons.mozilla.org/firefox/addon/gnome-shell-integration/
+
+Чтобы все члены группы wheel были админами внутри gnome (чтобы всё настраивать, устаналивать принтеры и т.п.)
+nano /etc/polkit-1/rules.d/49-wheel.rules
+polkit.addAdminRule(function(action, subject) {
+    return ["unix-group:wheel"];
+});
+
+https://wiki.gentoo.org/wiki/GNOME/Guide
+FILE ~/.gnupg/gpg.conf
+use-agent
+pinentry-mode loopback
+FILE ~/.gnupg/gpg-agent.conf
+pinentry-program /usr/bin/pinentry-gnome3
+
+Чтобы GNOME запускался на Nvidia под Wayland
+https://forum.manjaro.org/t/howto-use-wayland-with-proprietary-nvidia-drivers/36130/23
+nano /etc/gdm/custom.conf
+Закоментировать #WaylandEnable=false
+nano /etc/udev/rules.d/61-gdm.rules
+Закоментировать строку DRIVER==“nvidia”, RUN+="/usr/lib/gdm-disable-wayland"
+
+Для сканера Panasonic KX-MB1500
+nano /etc/udev/rules.d/40-libsane.rules
+1 # Panasonic MFS scanners
+2 # https://panasonic.net/cns/pcc/support/fax/common/table/linuxdriver.html#SD
+3 ATTRS{idVendor}=="04da", ENV{libsane_matched}="yes"
+
+Если будут проблемы с принтером: https://wiki.gentoo.org/wiki/Printing
+
+rc-update add avahi-daemon default
+nano /etc/nsswitch.conf
+
+rc-update add lm_sensors default
+rc-update add hddtemp default
+
+https://wiki.gentoo.org/wiki/GPM
+nano /etc/conf.d/gpm
+rc-update add gpm default
+
+rc-update add bluetooth default
+
+nano /etc/conf.d/consolefont
+consolefont="UniCyrExt_8x16"
+rc-update add consolefont boot
+
+rc-update add elogind boot
+rc-update add fwupd default
+rc-update add numlock default
+
+emerge -uND @world media-fonts/hack media-fonts/Humor-Sans media-fonts/clearsans media-fonts/cm-unicode media-fonts/fantasque-sans-mono media-fonts/fonts-meta
+
+eselect pinentry set pinentry-gnome3
+
+useradd -m -G users,wheel,audio,video,tty,lp,lpadmin,news,console,cdrom,cdrw,usb,portage,man,scanner,plugdev -s /bin/bash kazak
+passwd kazak
+
+mkdir /etc/pipewire
+cp /usr/share/pipewire/pipewire.conf /etc/pipewire/pipewire.conf
+support.dbus                          = true
+default.clock.allowed-rates = [ 48000 44100 96000 ]
+default.clock.rate          = 48000
+
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable
+emerge media-gfx/grub-splashes
+grub-mkconfig -o /boot/grub/grub.cfg
+
+sudo swapoff --all
+sudo umount --verbose /mnt/gentoo/boot/efi && sudo umount --verbose /mnt/gentoo/var/cache/binpkgs && sudo umount --verbose /mnt/gentoo/var/cache/distfiles&& sudo umount --verbose /mnt/gentoo/var/log && sudo umount --verbose /mnt/gentoo/home && sudo umount --verbose /mnt/gentoo/swap && sudo umount --verbose --force --lazy --recursive /mnt/gentoo
+
+=========================================================================================================================
+
+env-update && source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+net-wireless/rtl8812au
+net-print/panasonic-mccgdi-bin media-gfx/panamfs-scan-bin
+net-misc/dhcpcd
+net-wireless/wpa_supplicant
+sys-boot/efibootmgr
+sys-fs/btrfs-progs sys-fs/e2fsprogs
+sys-kernel/linux-firmware sys-firmware/bluez-firmware
+app-eselect/eselect-repository
+app-eselect/eselect-python
+dev-lang/rust
+x11-base/xorg-server
+gnome-base/gnome dev-util/gnome-builder gnome-extra/gnome-firmware gnome-extra/nm-applet
+games-util/steam-meta
+app-office/libreoffice
+dev-vcs/git
+app-admin/sudo
+net-misc/yandex-disk
+x11-terms/guake
+www-client/vivaldi
+media-fonts/hack media-fonts/Humor-Sans media-fonts/clearsans media-fonts/cm-unicode media-fonts/fantasque-sans-mono media-fonts/fonts-meta
+media-fonts/liberation-fonts
+# app-editors/neovim app-editors/neovim-gtk
+app-arch/rar
+dev-java/openjdk
+#dev-util/tree-sitter-cli nodejs nerd-fonts dev-python/isort dev-python/pynvim
+app-admin/metalog sys-process/cronie net-misc/chrony sys-boot/grub
+dev-python/python-lsp-server
+app-admin/conky
+
+Install the persistence daemon for keeping devices state when unused
+Настройка шрифтов как в Ubuntu: https://habr.com/ru/sandbox/48114/
+
+
+
+>>> Unmerging (1 of 27) dev-libs/newt-0.52.23...
+>>> Unmerging (2 of 27) dev-python/pygobject-3.42.2...
+>>> Unmerging (3 of 27) net-misc/modemmanager-1.18.12...
+>>> Unmerging (4 of 27) app-eselect/eselect-iptables-20220320...
+>>> Unmerging (5 of 27) net-misc/dhcpcd-9.4.1...
+>>> Unmerging (6 of 27) net-dialup/ppp-2.4.9-r8...
+>>> Unmerging (7 of 27) virtual/resolvconf-1...
+>>> Unmerging (8 of 27) net-wireless/wpa_supplicant-2.10-r1...
+>>> Unmerging (9 of 27) sec-policy/selinux-shutdown-2.20221101-r3...
+>>> Unmerging (10 of 27) dev-python/appdirs-1.4.4-r2...
+>>> Unmerging (11 of 27) net-misc/mobile-broadband-provider-info-20221107...
+>>> Unmerging (12 of 27) net-libs/libndp-1.8...
+>>> Unmerging (13 of 27) sys-libs/slang-2.3.2...
+>>> Unmerging (14 of 27) net-libs/libqmi-1.30.8...
+>>> Unmerging (15 of 27) acct-group/plugdev-0-r1...
+>>> Unmerging (16 of 27) net-dialup/ppp-scripts-0...
+>>> Unmerging (17 of 27) net-dns/openresolv-3.12.0-r1...
+>>> Unmerging (18 of 27) sec-policy/selinux-networkmanager-2.20221101-r3...
+>>> Unmerging (19 of 27) net-wireless/crda-4.14...
+>>> Unmerging (20 of 27) dev-libs/libpcre-8.45-r1...
+>>> Unmerging (21 of 27) sec-policy/selinux-resolvconf-2.20221101-r3...
+>>> Unmerging (22 of 27) dev-python/m2crypto-0.38.0...
+>>> Unmerging (23 of 27) net-libs/libmbim-1.26.4...
+>>> Unmerging (24 of 27) dev-libs/libgudev-237-r1...
+>>> Unmerging (25 of 27) net-libs/libqrtr-glib-1.2.2...
+>>> Unmerging (26 of 27) net-wireless/wireless-regdb-20220606...
+>>> Unmerging (27 of 27) dev-libs/libnl-3.7.0...
+
+* Messages for package x11-apps/xinit-1.4.2:
+
+* If you use startx to start X instead of a login manager like gdm/kdm,
+* you can set the XSESSION variable to anything in /etc/X11/Sessions/ or
+* any executable. When you run startx, it will run this as the login session.
+* You can set this in a file in /etc/env.d/ for the entire system,
+* or set it per-user in ~/.bash_profile (or similar for other shells).
+* Here's an example of setting it for the whole system:
+*     echo XSESSION="Gnome" > /etc/env.d/90xsession
+*     env-update && source /etc/profile
+
+
+* Messages for package gnome-base/gnome-keyring-42.1-r1:
+
+* Please select pinentry-gnome3 as default pinentry provider:
+*  # eselect pinentry set pinentry-gnome3
+
+* Messages for package media-video/pipewire-0.3.65-r3:
+
+* PipeWire daemon startup has been moved to a launcher script!
+* Make sure that /etc/pipewire/pipewire.conf either does not exist or no
+* longer is set to start a session manager or PulseAudio compatibility daemon (all
+* lines similar to '{ path = /usr/bin/pipewire*' should be commented out)
+*
+* Those manually starting /usr/bin/pipewire via .xinitrc or similar _must_ from
+* now on start /usr/bin/gentoo-pipewire-launcher instead! It is highly
+* advised that a D-Bus user session is set up before starting the script.
+
+
+* Messages for package media-video/wireplumber-0.4.13:
+
+* pipewire-media-session.service is no longer installed. You must switch
+* to wireplumber.service user unit before your next logout/reboot:
+* systemctl --user disable pipewire-media-session.service
+* systemctl --user --force enable wireplumber.service
+
+
+* Messages for package media-libs/libsdl-1.2.15_p20221201:
+
+* Since you've chosen to use possibly unsafe CFLAGS,
+* don't bother filing libsdl-related bugs until trying to remerge
+* libsdl without the custom-cflags use flag in USE.
+
+=========================================================================================================================
+
+После перезагрузки
+
+net-im/telegram-desktop
+
+app-emulation/virtualbox
+app-emulation/virtualbox-additions
+app-emulation/virtualbox-extpack-oracle
+
+

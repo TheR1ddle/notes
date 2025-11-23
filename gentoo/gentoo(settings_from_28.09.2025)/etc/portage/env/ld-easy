@@ -1,0 +1,18 @@
+
+MY_LD_HARD="-Wl,-O1 -Wl,-z,pack-relative-relocs"
+MY_LD_HARD="${MY_LD_HARD} -Wl,-O2"
+MY_LD_HARD="${MY_LD_HARD} -Wl,--sort-common"    # сортировка блоков в секциях по размеру, чтобы компактнее расположить
+MY_LD_HARD="${MY_LD_HARD} -Wl,--strip-all"      # удалить все лишние символы
+#MY_LD_HARD="${MY_LD_HARD} -Wl,--strip-debug"    # удалить все отладочные символы
+
+#MY_LD_HARD="${MY_LD_HARD}  -Wl,--hash-style=gnu" # Стиль хэша gnu приводит к уменьшению объектов и более быстрому динамическому связыванию во время выполнения.
+
+# линковать только действительно нужное
+MY_LD_HARD="${MY_LD_HARD} -Wl,--as-needed"
+MY_LD_HARD="${MY_LD_HARD} -Wl,--no-copy-dt-needed-entries"
+MY_LD_HARD="${MY_LD_HARD} -Wl,-z,noexecstack"   # стек помечен как не исполняемый
+                                                # ВКЛЮЧЁН ПО УМОЛЧАНИЮ
+MY_LD_HARD="${MY_LD_HARD} -Wl,-z,relro"         # сегменты только для чтения после перемещения
+
+LDFLAGS="${MY_LD_HARD}"
+

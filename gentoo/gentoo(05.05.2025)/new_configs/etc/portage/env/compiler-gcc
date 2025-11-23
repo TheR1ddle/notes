@@ -1,0 +1,19 @@
+# set the compiler(s) to be used
+CC="gcc"
+CPP="cpp"
+CXX="g++"
+AR="gcc-ar" 
+NM="gcc-nm" 
+RANLIB="gcc-ranlib"
+LD="ld.bfd"
+STRIP="strip"
+OBJCOPY="objcopy"
+OBJDUMP="objdump"
+
+# reset flags in case compiler specific flags have been defined
+COMMON_FLAGS="${MY_COMMON_CFLAGS_GCC}"
+CFLAGS="${COMMON_FLAGS}"
+CXXFLAGS="${COMMON_FLAGS}"
+FCFLAGS="${COMMON_FLAGS}"
+FFLAGS="${COMMON_FLAGS}"
+LDFLAGS="${LDFLAGS} ${MY_LD_HARD}"

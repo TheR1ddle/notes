@@ -1,0 +1,6 @@
+#=net-wireless/rtl8812au-20240510::rasdark ~amd64
+#=net-wireless/rtl8812au-20240316::rasdark ~amd64
+=net-wireless/rtl8812au-20250330::rasdark ~amd64
+#=net-wireless/rtl8812au_aircrack-ng-5.6.4.2_p20200816 ~amd64
+#=net-wireless/rtl8812au_aircrack-ng-9999 ~amd64
+#=net-wireless/rtl8812au_aircrack-ng-9999::menelkir  ~amd64

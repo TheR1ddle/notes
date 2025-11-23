@@ -1,0 +1,9 @@
+CFLAGS="${CFLAGS} ${FAT_LTO}"              # C
+CXXFLAGS="${CXXFLAGS} ${FAT_LTO}"          # C++
+FCFLAGS="${FCFLAGS} ${FAT_LTO}"            # Fortran
+FFLAGS="${FFLAGS} ${FAT_LTO}"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} ${FAT_LTO}"
+T_CFLAGS="${T_CFLAGS} ${FAT_LTO}"
+
+LDFLAGS="${LDFLAGS} ${FAT_LTO}"

@@ -1,0 +1,5 @@
+CFLAGS="${CFLAGS} -fno-exceptions"            # C
+CXXFLAGS="${CXXFLAGS} -fno-exceptions"        # C++
+FCFLAGS="${FCFLAGS} -fno-exceptions"          # Fortran
+FFLAGS="${FFLAGS} -fno-exceptions"            # Fortran 77
+

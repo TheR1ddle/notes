@@ -1,0 +1,8 @@
+CFLAGS="${CFLAGS} -O2"              # C
+CXXFLAGS="${CXXFLAGS} -O2"          # C++
+FCFLAGS="${FCFLAGS} -O2"            # Fortran
+FFLAGS="${FFLAGS} -O2"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -O2"
+T_CFLAGS="${BOOT_CFLAGS} -O2"
+

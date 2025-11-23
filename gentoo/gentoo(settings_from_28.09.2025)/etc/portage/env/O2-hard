@@ -1,0 +1,10 @@
+CFLAGS="${MY_BASE_CFLAGS_GCC} -O2 ${MY_NOPLT} ${MY_WARN} ${MY_HARD} ${MY_VECTORIZE}"             # C
+CXXFLAGS="${CFLAGS}"          # C++
+FCFLAGS="${CFLAGS}"            # Fortran
+FFLAGS="${CFLAGS}"              # Fortran 77
+
+BOOT_CFLAGS="${CFLAGS}"
+T_CFLAGS="${CFLAGS}"
+
+#LDFLAGS="${MY_LD_HARD}"
+

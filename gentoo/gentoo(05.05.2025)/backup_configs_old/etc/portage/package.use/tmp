@@ -1,0 +1,6 @@
+#media-libs/tiff -webp
+#media-libs/libwebp -tiff
+#dev-python/pillow -truetype
+
+#media-libs/harfbuzz -glib
+

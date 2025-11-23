@@ -1,0 +1,6 @@
+# required by sys-libs/ncurses-6.5_p20250125::gentoo[gpm]
+# required by dev-libs/libedit-20240808.3.1::gentoo
+# required by net-misc/chrony-4.6.1::gentoo[readline]
+# required by net-misc/chrony (argument)
+>=sys-libs/gpm-1.20.7-r6 abi_x86_32 abi_x86_64
+

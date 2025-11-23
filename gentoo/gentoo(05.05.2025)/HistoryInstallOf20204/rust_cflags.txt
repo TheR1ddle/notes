@@ -1,0 +1,10 @@
+﻿rustc -C debug-assertions=off
+-C debuginfo=0
+-C embed-bitcode=on # для LTO
+-C lto
+-C link-dead-code=off
+-C linker-plugin-lto
+-C opt-level=3
+-C relocation-model=pic
+-C strip=symbols
+-C target-cpu=native

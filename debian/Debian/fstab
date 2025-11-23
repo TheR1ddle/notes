@@ -1,0 +1,47 @@
+# /etc/fstab: static file system information.
+
+#########################################################################################################################
+#   Никита Юрьевич Казаков                                                                                              #
+#   08.07.2023                                                                                                          #
+#   kazak715@yandex.ru                                                                                                  #
+#########################################################################################################################
+#   ROOT                                                                                                                #
+#=======================================================================================================================#
+UUID=566dfc3c-b616-4298-8ddf-093c77e88733 / btrfs defaults,auto,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=294 0 1
+#########################################################################################################################
+#   TMP                                                                                                                 #
+#=======================================================================================================================#
+UUID=566dfc3c-b616-4298-8ddf-093c77e88733 /tmp btrfs defaults,auto,nodev,diratime,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=292 0 2
+#########################################################################################################################
+#   VAR                                                                                                                 #
+#=======================================================================================================================#
+UUID=566dfc3c-b616-4298-8ddf-093c77e88733 /var btrfs defaults,auto,nodev,diratime,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=293 0 2
+#########################################################################################################################
+#   LOG                                                                                                                 #
+#=======================================================================================================================#
+UUID=566dfc3c-b616-4298-8ddf-093c77e88733 /var/log btrfs defaults,auto,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvolid=295 0 2
+#########################################################################################################################
+#   SWAP                                                                                                                #
+#=======================================================================================================================#
+UUID=c6558da9-598c-4edf-8062-92db341fd020 none swap sw 0 0
+#########################################################################################################################
+#   HOME                                                                                                                #
+#=======================================================================================================================#
+UUID=a3941e24-4c7c-431c-9ebf-6b7c19de61f1 /home ext4 defaults,auto,nodev,diratime,exec,i_version,mand,relatime,lazytime,nosuid,rw,acl,barrier,journal_checksum,errors=remount-ro 0 2
+#########################################################################################################################
+#   APT-ARCHIVES portage                                                                                                   #
+#=======================================================================================================================#
+UUID=4d6b24a8-0a9d-4fab-9b3d-aaa7dbbe4d5a /var/cache/apt/archives ext4 defaults,auto,nodev,diratime,exec,i_version,mand,relatime,lazytime,nosuid,rw,acl,barrier,journal_checksum,errors=remount-ro 0 2
+#########################################################################################################################
+#   BigData                                                                                                             #
+#=======================================================================================================================#
+UUID=d085cc1b-a37d-477b-b6ea-0b70cd40664d /mnt/BigData ext4  defaults,auto,rw,acl,barrier,journal_checksum,i_version,owner,mand,diratime,relatime,lazytime,nodev,nosuid,noexec,errors=remount-ro 0 2
+#########################################################################################################################
+#   NanoBrother router NAS                                                                                              #
+#=======================================================================================================================#
+//192.168.15.1/DreamDisk_WD/ /mnt/NanoBrother cifs user,nofail,owner,nomand,nodev,noexec,nosuid,diratime,relatime,lazytime,username=guest,password=,uid=1000,iocharset=utf8,_netdev 0 0
+#########################################################################################################################
+#   EFI                                                                                                                 #
+#=======================================================================================================================#
+UUID=3758-06D1 /boot/efi vfat defaults,noauto,discard,fat=32,nodev 0 2
+#########################################################################################################################

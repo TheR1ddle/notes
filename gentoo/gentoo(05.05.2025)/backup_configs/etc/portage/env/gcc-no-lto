@@ -1,0 +1,19 @@
+CFLAGS="${CFLAGS} -fno-lto -fno-use-linker-plugin"              # C
+CXXFLAGS="${CXXFLAGS} -fno-lto -fno-use-linker-plugin"          # C++
+FCFLAGS="${FCFLAGS} -fno-lto -fno-use-linker-plugin"            # Fortran
+FFLAGS="${FFLAGS} -fno-lto -fno-use-linker-plugin"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -fno-lto -fno-use-linker-plugin"
+T_CFLAGS="${BOOT_CFLAGS} -fno-lto -fno-use-linker-plugin"
+
+LDFLAGS="${LDFLAGS} -fno-lto -fno-use-linker-plugin"
+
+#CFLAGS="${MY_BASE_CFLAGS_GCC} ${MY_HARD} ${MY_NOPLT} ${MY_IPAPTA} ${MY_VECTORIZE} ${MY_WARN}" # ${MY_GRAPHITE}"
+#CXXFLAGS="${CFLAGS}"
+#FCFLAGS="${CFLAGS}"
+#FFLAGS="${CFLAGS}"
+#BOOT_CFLAGS="${CFLAGS}"
+#T_CFLAGS="${CFLAGS}"
+
+#LDFLAGS="${MY_LD_HARD}"
+

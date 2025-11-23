@@ -1,0 +1,306 @@
+# Используются следующие фалы настроек:
+#
+# no-lto                # FLAGS="-fno-lto"
+# no-strict-aliasing    # FLAGS="-fno-strict-aliasing"
+# no-graphite           # = COMMON_FLAGS - GRPHITE
+# fat-lto               # = COMMON_FLAGS + FAT_LTO
+# lto-partition-none    # FLAGS="-flto-partition=none"
+# as-need               # FLAGS="-Wl,--as-needed"
+# no-seminterops        # = COMMON_FLAGS - SEMINTERPOS
+# no-plt                # = COMMON_FLAGS - NOPLT
+# no-ipapta             # = COMMON_FLAGS - IPAPTA
+# no-devirt             # = COMMON_FLAGS - DEVIRTLTO
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/portage-bashrc-mv.conf
+########################################################################################################################
+
+# BEGIN: portage-bashrc-mv remove-la workarounds
+dev-util/colm   no-lto  # NOLAFILEREMOVE=true # See issue 690 and https://bugs.gentoo.org/766210
+# END: portage-bashrc-mv remove-la workarounds
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/no-semantic-interposition.conf
+########################################################################################################################
+
+# BEGIN: Semantic Interposition workarounds
+app-crypt/tpm2-tss      no-seminterops # Problem with inlining, see issue #592
+app-emulation/libvirt   no-seminterops # Test failure
+app-misc/tracker        no-seminterops # builds but makes gnome-base/nautilus deadlock
+dev-lang/jimtcl         no-seminterops # buffer overflow error when running an autosetup script.
+dev-lang/swi-prolog     no-seminterops # segfaults during build
+dev-util/umockdev       no-seminterops # /usr/include/bits/unistd.h:145:1: error: inlining failed in call
+                                       # to 'always_inline' 'readlink.localalias': function not inlinable
+media-sound/ardour      no-seminterops # ICE in record_target_from_binfo during GIMPLE pass
+media-video/ffmpeg      no-seminterops # doesn't build, function inlining fails
+net-fs/autofs           no-seminterops # builds but segfault in lookup_file.so
+net-libs/libiscsi       no-seminterops
+net-print/cups          no-seminterops # ICE
+sys-devel/llvm          no-seminterops
+#sys-libs/glibc          no-seminterops
+sys-libs/readline       no-seminterops # breaks ncurses for some users, #681 #392
+# END: Semantic Interposition Workarounds
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/no-plt.conf         #
+########################################################################################################################
+
+# BEGIN: No PLT workarounds
+app-emulation/wine-staging      no-plt
+app-emulation/wine-vanilla      no-plt
+dev-db/mysql-connector-c        no-plt # SIGABRT during compile if not used
+dev-libs/nss                    no-plt
+media-video/ffmpeg              no-plt
+#sys-libs/glibc                  no-plt #When using prelink, will cause a bunch of segfaults.
+sys-libs/compiler-rt-sanitizers no-plt
+x11-base/xorg-server            no-plt # Undefined symbol in i956 driver
+# END: No PLT workarounds
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/ipa-pta.conf        #
+########################################################################################################################
+
+# BEGIN: -fipa-pta workarounds
+www-client/firefox          no-ipapta #ICE on -fipa-pta
+www-client/torbrowser       no-ipapta #ICE on -fipa-pta
+=sys-apps/gawk-4.1.4        no-ipapta # during IPA pass: pta lto1: internal compiler error: Segmentation fault
+dev-qt/qtwebkit             no-ipapta
+dev-lang/R                  no-ipapta # during IPA pass: pta lto1: internal compiler error: Segmentation fault
+sys-devel/gcc               no-ipapta
+dev-lang/duktape            no-ipapta # fixes polkit from musl overlay not starting
+dev-lang/gnat-gpl           no-ipapta
+dev-lang/php                no-ipapta # Segfaults when compiled with -fipa-pta
+dev-lisp/sbcl               no-ipapta #ICE on -fipa-pta
+x11-wm/bspwm                no-ipapta # needed for version 0.9.7 on 17.0 profile running the testing branch everywhere with GCC 8.3.0
+media-libs/libwebp          no-ipapta # no compilation issues, but -fipa-pta causes webp images to be displayed incorrectly
+dev-qt/qtgui                no-ipapta # Same problem as above
+dev-db/mongodb              no-ipapta # ICE with -fipa-pta
+dev-lang/ocaml              no-ipapta # ICE during IPA pass: pta in lto1: Segmentation fault
+app-emulation/libvirt       no-ipapta # Segmentation fault when starting libvirtd
+dev-python/libvirt-python   no-ipapta # Test failure
+dev-db/postgresql           no-ipapta # Test failure
+dev-libs/protobuf           no-ipapta # Test failure
+media-video/ffmpeg          no-ipapta # Test failure
+sys-devel/clang             no-ipapta # Test failure
+net-p2p/monero              no-ipapta # ICE with -fipa-pta
+mail-client/thunderbird     no-ipapta # ICE with GCC 10.2.0 (seen with thunderbird 68.12.0)
+>=dev-lang/spidermonkey-78.3.1 no-ipapta # Segfault during build with GCC 10.2.0
+>=media-libs/mesa-21.1.0    no-ipapta # Segfault with vulkan
+x11-base/xwayland           no-ipapta # SIGABRT when querying for GLX information
+>=dev-vcs/git-2.32.0        no-ipapta # Segfault in git fetch with GCC < 11.3.0
+# END: -fipa-pta workarounds
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/devirtualize-at-ltrans.conf
+########################################################################################################################
+
+# BEGIN: -fdevirtualize-at-ltrans workarounds
+app-text/lcdf-typetools     no-devirt   # *FLAGS-="-fdevirtualize-at-ltrans" # ICE on static-var pass
+# END: -fdevirtualize-at-ltrans workarounds
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/cmake-makefile.conf #
+########################################################################################################################
+
+# BEGIN: Will not build with ninja
+app-doc/doxygen         CMAKE_MAKEFILE_GENERATOR=emake
+dev-lang/swi-prolog     CMAKE_MAKEFILE_GENERATOR=emake
+games-arcade/supertux   CMAKE_MAKEFILE_GENERATOR=emake
+media-libs/musicbrainz  CMAKE_MAKEFILE_GENERATOR=emake
+x11-misc/polybar        CMAKE_MAKEFILE_GENERATOR=emake
+# END: Will not build with ninja
+
+
+########################################################################################################################
+#   https://github.com/InBetweenNames/gentooLTO/blob/master/sys-config/ltoize/files/package.cflags/lto.conf            #
+########################################################################################################################
+
+# BEGIN: ffat-lto-objects
+# Packages which require fat LTO objects in order to build (TESTING: STRIP_MASK) or which others depend on non-LTO symbols
+app-crypt/efitools  fat-lto # textrel?
+app-editors/vim     fat-lto # "has perl ${IUSE//+} && use perl && FlagAddAllFlags -ffat-lto-objects" # required for perl USE flag
+dev-haskell/*       fat-lto #This is so non-portage GHC compilations work, as GHC is oblivious to LTO.  portage builds are fine.
+dev-lang/moarvm     fat-lto # required for perl6 (i.e., dev-lang/nqp and dev-lang/rakudo to build)
+dev-util/cargo      fat-lto # fails to link against git2 functions without
+dev-util/cargo-c    fat-lto # fails to link against ssh functions without
+dev-util/sccache    fat-lto # fails to link
+media-libs/libvpx   fat-lto # Test failure
+net-libs/quiche     fat-lto # relocation R_X86_64_PC32 against undefined hidden symbol `GFp_ia32cap_P' can not be used when making a shared object
+sci-libs/mpir       fat-lto # compilation error without fat LTO (not linking error)
+sys-apps/bat        fat-lto # fails to link against git2 functions
+sys-apps/exa        fat-lto # fails to link against git2 functions
+sys-boot/syslinux   fat-lto #Requires ld.bfd
+sys-libs/libosinfo  fat-lto # Causes virt-manager to segfault when opening VM window. May be related to GCC 11. Seen with 1.9.0
+sys-power/nut       fat-lto # fails during configure otherwise
+x11-terms/alacritty fat-lto
+# END: ffat-lto-objects
+
+# BEGIN: lto
+# Packages which cannot be built with LTO at all
+app-admin/keepassxc         no-lto # segfaults on start since Qt 5.15.1
+app-emulation/dosemu        no-lto # Issue #163
+app-emulation/libguestfs    no-lto
+app-emulation/libpod        no-lto
+app-emulation/qemu          no-strict-aliasing no-lto # required to compile qemu
+app-emulation/virtualbox-extpack-oracle no-lto
+app-emulation/virtualbox    no-lto
+app-emulation/wine*         no-lto
+app-office/gnucash          no-lto # error: type ‘struct _iterate’ violates the C++ One Definition Rule [-Werror=odr]
+app-office/libreoffice      no-lto #"has firebird ${IUSE//+} && use firebird && FlagSubAllFlags -flto*"
+app-office/scribus          no-lto # Scribus crashes on startup if compiled with LTO
+<app-text/mupdf-1.12.0      no-lto # Only older versions are affected
+app-text/texlive-core       no-lto
+app-text/yodl               no-lto # Fixes build
+cross-arm-none-eabi/newlib  no-lto # Causes 'arm-none-eabi-gcc' to segfault
+cross-i686-w64-mingw32/mingw64-runtime      no-lto # linking errors
+cross-x86_64-w64-mingw32/mingw64-runtime    no-lto # linking errors
+dev-db/firebird             no-lto
+dev-db/mariadb              no-lto
+dev-db/mysql-connector-c    no-lto # required to compiled mysql-connector-c
+games-fps/gzdoom            no-lto # Assertion `Class != nullptr' failed. SIGABRT
+games-fps/zandronum         no-lto # Can't read wads properly with LTO
+dev-java/icedtea            no-lto
+<dev-java/openjdk-14        no-lto # Issue #204, undefined references with LTO.
+dev-lang/erlang             no-lto # Starting with Erlang 24.0, yeccparser.erl: internal error in pass beam_kernel_to_ssa
+dev-lang/lua                no-lto # Causes issues building packages like neovim and awesomewm, fixes #772
+dev-lang/mono               no-lto
+dev-lang/perl               no-lto
+>=dev-lang/php-7.2.0        no-lto # lto-wrapper link failure / https://github.com/InBetweenNames/gentooLTO/issues/135
+dev-lang/rust               no-lto
+dev-lang/spidermonkey       no-lto
+dev-libs/elfutils           no-lto
+dev-libs/intel-neo          no-lto # error: violates the C++ One Definition Rule [-Werror=odr]
+dev-libs/libbpf             no-lto # lto-wrapper link failure
+dev-libs/libsigsegv         no-lto # Issue #189
+dev-libs/weston             no-lto
+dev-python/libvirt-python   no-lto # ICE with GCC 10.2.0
+dev-qt/qtwebkit             no-lto
+dev-scheme/guile            no-lto # Issue #193
+dev-scheme/racket           no-ipapta no-lto  # Undefined references and multiple segfaults / violations during build.
+dev-tex/chktex              no-lto # Segmentation faults as libpcre doesn't get linked-in properly
+dev-util/github-cli         no-lto
+dev-util/perf               no-lto
+dev-util/radare2            no-lto # ICE in IPA pass
+dev-util/valgrind           no-lto
+dev-vcs/cvs                 no-lto # Undefined references
+games-action/extreme-tuxracer           no-lto
+games-emulation/mupen64plus-libretro    no-lto
+games-emulation/parallel-n64-libretro   no-lto
+gnome-base/gnome-keyring    no-lto
+gnustep-base/gnustep-make   no-lto # Issue #581, tools to build gnustep-base/gnustep-base, if built with LTO doesn't build gnustep code
+kde-apps/kdenlive           no-lto
+kde-frameworks/kjs          no-lto # Issue #181
+mail-filter/procmail        no-lto # Causes compile to hang indefinitely
+media-gfx/shotwell          no-lto # Library search error with LTO enabled
+media-libs/alsa-lib         no-lto
+media-libs/dav1d            no-lto # Starting with GCC 11.1.0, various undefined reference errors during linking
+media-libs/mlt              no-lto
+media-sound/pulseaudio      no-lto
+media-video/ffmpeg          no-lto #NOTE: Depending on your CPUFLAGS this may work with LTO.  The SSE intrinsics seem to cause problems in some cases. Only x86 requires workaround
+media-video/mplayer         no-lto
+net-analyzer/wireshark      no-lto # Segfaults trying to load GUI on QT5, see issue 746
+net-libs/nodejs             no-lto # LTO is controlled by a USE flag; currently won't build with LTO and GCC 11
+net-libs/webkit-gtk         no-lto
+net-misc/autossh            no-lto # Undefined references
+net-misc/dhcp               no-lto # Cannot be built with LTO by default, but can if "server" USE is disabled
+net-misc/lksctp-tools       no-lto # function `main': <artificial>:(.text.startup+0x16de): undefined reference to `sctp_connectx'
+net-misc/nextcloud-client   no-lto # Segfaults at start with libQt5Core.so
+net-misc/nx                 no-lto # ODR violation during compilation
+net-news/newsboat           no-lto # Fails to build with LTO
+net-p2p/cpuminer-opt        no-lto
+net-p2p/retroshare          no-lto # Issue #129, ICE on amd64
+net-wireless/aircrack-ng    no-lto
+sci-electronics/kicad       no-lto # Issue #168
+sci-libs/arrayfire          no-lto
+sci-libs/scipy              no-lto
+sys-apps/acl                no-lto # Issue #209, builds fine but we cannot set any acl value using the program.
+sys-apps/fakechroot         no-lto # "Cgraph edge statement index out of range" error when linking with LTO enabled
+sys-apps/fwupd              no-lto # Issue #225, LTO causes runtime failures
+sys-apps/man-db             no-lto # Issue #403, LTO causes runtime failures
+sys-apps/nix                no-lto # Issue #222, LTO causes runtime failures
+sys-cluster/ceph            no-lto  # linking error during compilation
+sys-cluster/glusterfs       no-lto # undefined reference to `glfs_subvol_done'
+sys-devel/clang             no-lto # Issue #619 Same as above
+sys-devel/gdb               no-lto
+sys-devel/llvm              no-lto # Issue #619 temporarily disabled for now due to build errors
+sys-fabric/libibverbs       no-lto # Issue #506, Undefined references
+sys-fs/fuse-common          no-lto
+sys-fs/fuse                 no-lto # Issue #139 and #142, it appears the symbol __fuse_read_cmd goes missing if LTO is enabled, causing linking problems on some systems.  Using gold seems to help.
+#sys-libs/glibc              no-lto #Alternative: no-fat-lto no-ipapta Fails in configure stage with LTO enabled, checking for builtin redirect.  With -ffat-lto-objects, and no -fipa-pta, we get further, but get multiple definition errors  Forcing past that yields undefined symbol errors.
+sys-libs/libcxxabi          no-lto # /var/tmp/portage/sys-libs/libcxxabi-4.0.1/temp/ccXYODmk.ltrans0.ltrans.o:<artificial>:DW.ref.__gcc_personality_v0: error: undefined reference to '__gcc_personality_v0'
+sys-libs/libomp             no-lto # Issue #619 libomp-11.0.0_rc4 fails to build with LTO
+sys-libs/libselinux         no-lto
+sys-libs/libsemanage        no-lto
+sys-libs/libsepol           no-lto
+sys-libs/musl               no-lto
+sys-process/criu            no-graphite no-lto # Fewer settings may be possible. Needs testing. (Dependency of LXC.)
+sys-process/numactl         no-lto # Undefined references
+www-apps/hugo               no-lto
+www-misc/shellinabox        no-lto
+x11-base/xorg-server        no-lto # linking error during compilation
+x11-drivers/xf86-video-intel no-lto
+# END: lto
+
+# BEGIN: -flto-partition=none workarounds
+=sys-libs/efivar-37 lto-partition-none # FLAGS+="-flto-partition=none"
+# END: -flto-partition=none workaround
+
+# BEGIN: LTO not recommended
+# Packages which can be built with LTO but leads to problems/crashes/segfaults
+app-cdr/cdrtools        no-lto # SCSI buffer size 0 when attempting to burn disc, reports "Unknown error 64512"
+app-crypt/gcr           no-lto # Test failure
+dev-lang/ruby           no-lto # Test failure
+dev-libs/folks          no-lto # Programs which depend on folks fail to launch, https://gitlab.gnome.org/GNOME/folks/-/issues/123
+>=dev-libs/gjs-1.66.1   no-lto # generates general protection fault when starting up gnome
+dev-libs/libaio         no-lto # Issue #314, missing symbols in LTO build compared to non-LTO build, leads to problems with sys-fs/lvm2
+dev-libs/libbsd         no-lto # Undefined symbol error when building mail-client/mailx
+dev-libs/libpcre        no-lto # Test failure
+dev-libs/protobuf       no-lto # Upstream bug https://github.com/protocolbuffers/protobuf/issues/4958
+dev-libs/rocr-runtime   no-lto # Causes crashes in multiple OpenCL tools
+dev-qt/qtscript         no-lto #LTO patch exists, but crashes on newer Qt versions.  Needs to be updated.
+dev-scheme/gambit       no-lto # Runtime errors when gsc when built with LTO on > GCC 8
+media-libs/mesa         no-lto # "has video_cards_i965 ${IUSE//+} && use video_cards_i965 && FlagSubAllFlags -flto*"
+media-sound/jack2       no-lto # segfault in libjack.so.0.1.0 when ANY app trying to use it (breaks everithing built w/ JACK support)
+net-misc/networkmanager no-lto # Test failure
+net-misc/openssh        no-lto # hangs on exit with lto
+net-news/rssguard       no-lto # https://bugreports.qt.io/browse/QTBUG-41301 and https://github.com/martinrotter/rssguard/issues/156
+net-proxy/privoxy       no-lto #Issue #145, service will not start when built with LTO
+sci-libs/tensorflow     no-lto # Issue #432 tensorflow-estimator fails with missing symbol __cpu_model
+sci-misc/boinc          no-lto # buffer overflow when starting boinc_client
+sys-apps/apparmor       no-lto # Issue #299, ODR violation, still builds and runs on some configurations
+>=sys-apps/attr-2.4.48  no-lto # Issue #268, causes segfaults all over the system
+sys-apps/sandbox        no-lto # Issue #347, LTO breaks basic sandboxing functionality
+sys-fs/cryfs            no-lto # Test failure
+sys-libs/libapparmor    no-lto # Undefined symbol error when trying to compile sys-apps/apparmor
+sys-libs/libxcrypt      no-lto # Undefined symbols in library files cause dependencies like net-misc/whois to fail to build
+app-misc/openrgb        no-lto # Segmentation fault on launch
+# END: LTO not recommended
+
+# BEGIN: Build Workarounds
+# Packages which require build workarounds to be built with LTO that can be resolved directly in *FLAGS
+dev-lisp/clisp          no-lto  # *FLAGS+=-falign-functions # Issue #128.  Function alignment problem.
+kde-apps/dolphin        as-need # *FLAGS-="-Wl,--as-needed" # ( https://github.com/InBetweenNames/gentooLTO/issues/50 )
+media-libs/ilmbase      no-lto  # *FLAGS+=-lrt # needed for linker to build media-libs/openexr with LTO
+#media-video/aegisub    no-lto  # NOLDADD=1 C*FLAGS-="-Wl,*" # does not build when -Wl linker flags are passed to the compiler through C*FLAGS
+net-mail/mailutils      no-lto  # "has ldap ${IUSE//+} && use ldap && FlagAdd LDFLAGS -llber"
+                                # With LTO, this dependency must be linked in explicitly to resolve undefined reference errors "ber_memvfree" and so on
+sys-devel/gettext       no-lto  # *FLAGS+=-lm # needed for linker to resolve libm's log10 -- only needed for LTO
+sys-libs/ncurses-compat no-lto  # *FLAGS-=-Wl,--as-needed *FLAGS+=-ldl # checking whether able to link to dl*() functions... configure:
+                                # error: Cannot link test program for libdl (#111)
+sys-libs/ncurses        no-lto  # *FLAGS-=-Wl,--as-needed *FLAGS+=-ldl # checking whether able to link to dl*() functions... configure:
+                                # error: Cannot link test program for libdl (#111)
+sys-power/thermald      no-lto  # *FLAGS+=-Wl,--no-fatal-warnings *FLAGS+=-Wno-error
+#x11-libs/wxGTK         no-lto  # NOLDADD=1 C*FLAGS-="-Wl,*" # Issue #40, does not build when -Wl linker flags are passed to the compiler through C*FLAGS
+# END: Build Workarounds
+
+# BEGIN: Misc Workarounds
+dev-lang/ruby                   no-lto  # *FLAGS+=-fno-strict-aliasing # No build or runtime failures, but recommended by the package to avoid
+                                        # incorrect optimizations
+sys-libs/compiler-rt-sanitizers no-lto  # *FLAGS+=-Wno-unused-command-line-argument # Test failure
+# END: Misc Workarounds

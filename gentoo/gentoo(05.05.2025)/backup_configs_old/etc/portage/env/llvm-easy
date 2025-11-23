@@ -1,0 +1,12 @@
+
+# reset flags in case compiler specific flags have been defined
+COMMON_FLAGS=" -march=native" # # -O2 -fomit-frame-pointer  -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2 -mmmx  -pipe" # -stdlib=libstdc++
+#  -s -g0 -Wformat=2 -Wformat-security -Wtrampolines -D_FORTIFY_SOURCE=3 -Wp,-D_FORTIFY_SOURCE=3 -D_GLIBCXX_ASSERTIONS -fstrict-flex-arrays=3 -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -fexceptions -fvisibility=hidden -fasynchronous-unwind-tables -fno-delete-null-pointer-checks -fno-strict-overflow -fno-strict-aliasing  -ftrivial-auto-var-init=zero -fno-semantic-interposition -ftrapping-math -fPIC -fPIE -fno-plt -ftree-vectorize "
+#-flto=thin -flto-jobs=${NTHREADS}  "
+
+CFLAGS="${COMMON_FLAGS}"
+CXXFLAGS="${COMMON_FLAGS}"
+FCFLAGS="${COMMON_FLAGS}"
+FFLAGS="${COMMON_FLAGS}"
+
+LDFLAGS="" #-Wl,-O1 -Wl,--as-needed -Wl,-z,relro" # -Wl,--sort-common -Wl,--strip-all  -Wl,-z,noexecstack  " # -Wl,--no-copy-dt-needed-entries -Wl,-O2

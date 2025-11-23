@@ -1,0 +1,31 @@
+#sys-auth/pambase minimal
+#app-text/xmlto text
+#sys-libs/zlib minizip
+www-client/firefox -clang geckodriver hwaccel -screencast
+#media-libs/libvpx postproc
+#x11-base/xorg-server xvfb
+
+#kde-frameworks/kfilemetadata epub exif ffmpeg office pdf taglib
+
+#x11-drivers/nvidia-drivers abi_x86_32 
+
+#net-misc/openssh X509 hpn security-key verify-sig
+
+#sys-kernel/gentoo-sources symlink
+app-admin/sysklogd logger logrotate
+dev-python/PyQt5 declarative network printsupport sensors x11extras 
+net-fs/samba client 
+
+kde-plasma/plasma-meta discover grub gtk plymouth 
+kde-plasma/kwin lock
+
+# Временно 
+#dev-qt/qtgui -jpeg
+#dev-util/cmake -qt5
+#media-libs/mesa -vaapi
+# move x11-libs/libva media-libs/libva
+#media-libs/libva -opengl 
+
+# Миграция на PipeWire
+#media-video/pipewire sound-server
+

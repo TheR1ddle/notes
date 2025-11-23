@@ -1,0 +1,70 @@
+user@debian:~$ sudo blkid
+/dev/sdh1: LABEL="Windows10" BLOCK_SIZE="512" UUID="F02EDAF12EDAB038" TYPE="ntfs" PARTUUID="0059bb73-01"
+/dev/sdi1: LABEL="UUI" UUID="0818-3B4E" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="b87bc804-01"
+/dev/loop0: TYPE="squashfs"
+/dev/sda1: LABEL="SYSTEM" UUID="35af22ff-719b-4ded-945e-36a5fa09360d" UUID_SUB="cf02480f-9a6e-414e-a85c-72f8c4a8c9c7" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="36671ba3-01"
+/dev/sdg1: LABEL="Big_Data" UUID="dd36e4e8-1ab2-4a60-82e7-53507b3a3b9f" UUID_SUB="bc274efe-29f8-43c1-b0b2-ecd209b1c939" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="9f55f211-3f65-2e48-9adb-101ce2b282de"
+/dev/sdc1: LABEL="HOME" UUID="096b9f3a-7ecc-4acc-9d4a-8021ae7c77c9" UUID_SUB="0e4a6c00-a882-42d5-8714-8f724eb2f3ce" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="c0b4e9f2-7ae6-ac4c-8d5b-5c0bd8369caa"
+
+user@debian:~$ sudo mkfs.ext4 /dev/sda1 -v -b1024  -eremount-ro -LROOTFS -m5 -O64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,has_journal,inline_data,huge_file,large_file,quota,resize_inode,uninit_bg,metadata_csum,sparse_super,needs_recovery -text4
+
+Filesystem UUID: 2f278ffe-276e-4137-b5ad-de5dfa8f7eae
+
+sudo tune2fs /dev/sda1 -c1 -eremount-ro -i1w -ouser_xattr,acl,journal_data,discard
+
+sudo mount /dev/sda1 /mnt/debian -o defaults,auto,journal_checksum,i_version,atime,diratime,discard,suid,exec,rw,dev,errors=remount-ro -text4 -v
+
+
+
+sudo mkfs.ext4 /dev/sdb1 -v -b1024 -eremount-ro -Elazy_itable_init=1,lazy_journal_init=1 -LHOME -m0 -O64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,has_journal,inline_data,huge_file,large_dir,large_file,quota,resize_inode,uninit_bg,metadata_csum,sparse_super,needs_recovery -text4  
+
+Filesystem UUID: 7984ca41-1715-4cc1-bf03-2eb3d08cbe3e
+
+sudo tune2fs /dev/sdb1 -c3 -eremount-ro -i1w -ouser_xattr,acl,journal_data
+
+sudo mount /dev/sdb1 /mnt/debian/home -o defaults,auto,journal_checksum,i_version,atime,diratime,suid,exec,rw,dev,errors=remount-ro -text4 -v
+sudo mount -U7984ca41-1715-4cc1-bf03-2eb3d08cbe3e /mnt/debian/home -odefaults,auto,journal_checksum,i_version,atime,diratime,nodiscard,exec,rw,nodev,errors=remount-ro -text4 -v
+
+
+
+sudo mkfs.ext4 /dev/sdc1 -v -b4096 -C4096 -eremount-ro -Elazy_itable_init=1,lazy_journal_init=1 -LBIG_DATA -m0 -O64bit,bigalloc,casefold,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,has_journal,inline_data,huge_file,large_dir,large_file,metadata_csum,quota,resize_inode,metadata_csum_seed -text4 
+
+Filesystem UUID: d085cc1b-a37d-477b-b6ea-0b70cd40664d
+
+sudo tune2fs /dev/sdc1 -c5 -eremount-ro -i1w -ouser_xattr,acl,journal_data
+
+
+
+/swapfile
+Setting up swapspace version 1, size = 10 GiB (10737414144 bytes)
+без метки, UUID=afbdd18b-c6a9-4725-8c6d-224e922ad54b
+
+
+git clone https://github.com/aircrack-ng/rtl8812au
+cd rtl*
+sudo make dkms_install
+sudo modprobe 88XXau
+
+git clone https://github.com/aircrack-ng/rtl8812au && cd rtl* && sudo make dkms_install && sudo modprobe 88XXau
+
+
+Было для ROOTFS как я сделал:
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg large_dir inline_data sparse_super large_file huge_file uninit_bg dir_nlink extra_isize quota
+Filesystem flags:         signed_directory_hash 
+Default mount options:    journal_data user_xattr acl discard
+
+Инсталятор Debian сделал так:
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl
+
+DEBOOTSTRAP
+https://habr.com/ru/post/147522/
+https://comp-gluk.ru/2012/01/debootstrap-переустановка-debian/
+
+HIBERNATE
+https://pontyk.com.ua/linux/aktivaciya-rezhima-gibernaciispyashhij-rezhim-v-kde/
+https://www.opennet.ru/tips/3181_hibernate_kde_neon_sleep_swap_upower.shtml
+
+
+sudo mount -t smb3 -o nofail,user,username=guest,password=,uid=1000,iocharset=utf8,nofail,_netdev "//192.168.15.1/DreamDisk_WD/" /mnt/NanoBrother

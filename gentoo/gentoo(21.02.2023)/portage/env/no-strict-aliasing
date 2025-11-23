@@ -1,0 +1,7 @@
+CFLAGS="${CFLAGS} -fno-strict-aliasing"              # C
+CXXFLAGS="${CXXFLAGS} -fno-strict-aliasing"          # C++
+FCFLAGS="${FCFLAGS} -fno-strict-aliasing"            # Fortran
+FFLAGS="${FFLAGS} -fno-strict-aliasing"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -fno-strict-aliasing"
+T_CFLAGS="${T_CFLAGS} -fno-strict-aliasing"

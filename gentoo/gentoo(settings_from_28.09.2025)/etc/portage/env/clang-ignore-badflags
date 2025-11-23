@@ -1,0 +1,4 @@
+CFLAGS="-Wignored-optimization-argument -Wno-unknown-warning-option -w"               #${MY_COMMON_CFLAGS_LLVM}"            # C
+CXXFLAGS="${CFLAGS}"    #${MY_COMMON_CFLAGS_LLVM}"          # C++
+FCFLAGS="${CFLAGS}"     #${MY_COMMON_CFLAGS_LLVM}"           # Fortran
+FFLAGS="${CFLAGS}"      #${MY_COMMON_CFLAGS_LLVM}"            # Fortran 77

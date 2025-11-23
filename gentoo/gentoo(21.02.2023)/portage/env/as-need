@@ -1,0 +1,9 @@
+CFLAGS="${CFLAGS} -Wl,--as-needed"              # C
+CXXFLAGS="${CXXFLAGS} -Wl,--as-needed"          # C++
+FCFLAGS="${FCFLAGS} -Wl,--as-needed"            # Fortran
+FFLAGS="${FFLAGS} -Wl,--as-needed"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} -Wl,--as-needed"
+T_CFLAGS="${T_CFLAGS} -Wl,--as-needed"
+
+LDFLAGS="${LDFLAGS} -Wl,--as-needed"

@@ -1,0 +1,225 @@
+/var/cache/apt/archives/
+sudo umount --recursive --verbose /target
+
+
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Uddec6815-6e18-46da-b6a0-6fb3406ce0d8 --force -Oextref,no-holes,skinny-metadata,free-space-tree /dev/sda1
+btrfs-progs v6.16
+See https://btrfs.readthedocs.io for more information.
+
+Performing full device TRIM /dev/sda1 (92.76GiB) ...
+Label:              ROOTFS
+UUID:               ddec6815-6e18-46da-b6a0-6fb3406ce0d8
+Node size:          16384
+Sector size:        4096	(CPU page size: 4096)
+Filesystem size:    92.76GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Features:           extref, skinny-metadata, no-holes, free-space-tree
+Checksum:           blake2b
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH     
+    1    92.76GiB  /dev/sda1
+
+
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2  --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/btrfs
+mount: /dev/sda1 mounted on /mnt/btrfs.
+
+sudo btrfs subvolume create /mnt/btrfs/@
+Create subvolume '/mnt/btrfs/@'
+
+sudo btrfs subvolume create /mnt/btrfs/@var
+Create subvolume '/mnt/btrfs/@var'
+
+sudo btrfs subvolume create /mnt/btrfs/@log
+Create subvolume '/mnt/btrfs/@log'
+
+sudo btrfs subvolume create /mnt/btrfs/@tmp
+Create subvolume '/mnt/btrfs/@tmp'
+
+ubuntu@ubuntu:/mnt$ sudo btrfs property set /mnt/btrfs compression zstd
+ubuntu@ubuntu:/mnt$ sudo btrfs property set /mnt/btrfs/@ compression zstd
+ubuntu@ubuntu:/mnt$ sudo btrfs property set /mnt/btrfs/@var compression zstd
+ubuntu@ubuntu:/mnt$ sudo btrfs property set /mnt/btrfs/@log compression zstd
+ubuntu@ubuntu:/mnt$ sudo btrfs property set /mnt/btrfs/@tmp compression zstd
+
+
+sudo btrfs subvolume list -tapcgu /mnt/btrfs
+ID	gen	cgen	parent	top level	uuid	path	
+--	---	----	------	---------	----	----	
+256	11	10	5	5		512fb799-ce6d-6e4a-92b5-f5067a4c345f	@
+257	11	10	5	5		87d88e17-7903-ca4d-bb3b-030b106dc02e	@var
+258	11	10	5	5		3d219377-86b3-064b-93cb-fbec91469592	@log
+259	11	10	5	5		e34a0047-0574-9048-b480-abdabff45131	@tmp
+
+
+sudo lsattr /mnt/btrfs
+--------c------------- /mnt/btrfs/@
+--------c------------- /mnt/btrfs/@var
+--------c------------- /mnt/btrfs/@log
+--------c------------- /mnt/btrfs/@tmp
+
+
+sudo lsattr -lv /mnt/btrfs
+10         /mnt/btrfs/@                 Compression_Requested
+10         /mnt/btrfs/@var              Compression_Requested
+10         /mnt/btrfs/@log              Compression_Requested
+10         /mnt/btrfs/@tmp              Compression_Requested
+
+
+sudo umount --verbose /mnt/btrfs
+umount: /mnt/btrfs unmounted
+
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2  --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/btrfs
+mount: /dev/sdc2 mounted on /mnt/btrfs.
+
+
+
+sudo lsattr /mnt/btrfs
+--------c------------- /mnt/btrfs/@distfiles
+--------c------------- /mnt/btrfs/@binpkgs
+--------c------------- /mnt/btrfs/@home
+--------c------------- /mnt/btrfs/snapshots
+--------c------------- /mnt/btrfs/@apt-archives
+
+sudo lsattr -lv /mnt/btrfs
+7          /mnt/btrfs/@distfiles        Compression_Requested
+7          /mnt/btrfs/@binpkgs          Compression_Requested
+8          /mnt/btrfs/@home             Compression_Requested
+1891       /mnt/btrfs/snapshots         Compression_Requested
+8427       /mnt/btrfs/@apt-archives     Compression_Requested
+
+
+sudo btrfs subvolume list -tapcgu /mnt/btrfs
+ID	gen	cgen	parent	top level	uuid	path	
+--	---	----	------	---------	----	----	
+256	8449	7	5	5		f9569fdd-f2b8-d249-b922-19f8f46090d5	@distfiles
+257	8449	7	5	5		d18ceaf6-dc09-e748-9ff5-b7c9cb47f282	@binpkgs
+258	8448	8	5	5		138e6a3a-43da-d548-9518-1507f374c2a4	@home
+259	1893	1893	5	5		373ca590-4f04-bc41-9c11-e12d95a0c66d	snapshots/full-isntalled-kernel-not-worked/@home
+260	1894	1894	5	5		d3838bb8-70e4-404c-999a-34083d0d83b9	snapshots/full-isntalled-kernel-not-worked/@distfiles
+261	1895	1895	5	5		962da930-5a79-e14a-ae3d-674670ce1ba8	snapshots/full-isntalled-kernel-not-worked/@binpkgs
+262	7137	7137	5	5		2b83060d-cc42-2f4c-ba50-0516dd6213d2	snapshots/xfce-worked/@binpkgs
+263	7138	7138	5	5		9925ea10-038a-524b-bacd-728f7c48548e	snapshots/xfce-worked/@distfiles
+264	7140	7139	5	5		42cd928d-bf51-714d-bd69-22d5be20b52e	snapshots/xfce-worked/@home
+265	8429	8427	5	5		c72d4658-938a-5d46-b325-e3163ffab419	@apt-archives
+
+sudo umount --verbose /mnt/btrfs
+umount: /mnt/btrfs unmounted
+
+# Move of files
+
+# ROOT
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=256 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/btrfs
+mount: /dev/sda1 mounted on /mnt/btrfs.
+
+# VAR LOG
+cd btrfs
+sudo mkdir var
+sudo mkdir tmp
+
+# VAR
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=257 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/btrfs/var
+mount: /dev/sda1 mounted on /mnt/btrfs/var.
+
+# LOG
+sudo mkdir var/log
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=258 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/btrfs/var/log
+mount: /dev/sda1 mounted on /mnt/btrfs/var/log.
+
+# APT-ARCHIVES
+sudo mkdir --parents --verbose var/cache/apt/archives/
+mkdir: created directory 'var/cache'
+mkdir: created directory 'var/cache/apt'
+mkdir: created directory 'var/cache/apt/archives/'
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=265 --uuid 271f984a-7199-4af1-b956-61fc82c4c368 var/cache/apt/archives
+mount: /dev/sdc2 mounted on /mnt/btrfs/var/cache/apt/archives.
+
+# TMP
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=259 --uuid ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /mnt/btrfs/tmp
+mount: /dev/sda1 mounted on /mnt/btrfs/tmp.
+
+# HOME
+sudo mkdir home
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=258 --uuid 271f984a-7199-4af1-b956-61fc82c4c368 /mnt/btrfs/home
+mount: /dev/sdc2 mounted on /mnt/btrfs/home.
+
+# Files
+sudo tar xpvf /media/ubuntu/BIG_DATA/gentoo/ubuntu25.10-stage4-202509.29.tar.zstd --xattrs-include='*.*' --numeric-owner
+
+sudo rm --recursive --verbose target/cdrom
+
+sudo mv --verbose --progress target/* .
+warning: failed to scan target/bin: Too many levels of symbolic links (os error 40)
+warning: failed to scan target/dev: Too many levels of symbolic links (os error 40)
+warning: failed to scan target/etc: No such file or directory (os error 2)
+warning: failed to scan target/lib: No such file or directory (os error 2)
+warning: failed to scan target/run: Too many levels of symbolic links (os error 40)
+warning: failed to scan target/usr: Too many levels of symbolic links (os error 40)
+warning: failed to scan target/var: No such file or directory (os error 2)
+found 20 hardlink groups with 155 total files
+renamed 'target/bin' -> './bin'
+renamed 'target/boot' -> './boot'
+renamed 'target/dev' -> './dev'
+renamed 'target/etc' -> './etc'
+mv: cannot move 'target/home' to './home': Device or resource busy
+renamed 'target/lib' -> './lib'
+renamed 'target/lib64' -> './lib64'
+renamed 'target/media' -> './media'
+renamed 'target/mnt' -> './mnt'
+renamed 'target/opt' -> './opt'
+renamed 'target/proc' -> './proc'
+renamed 'target/root' -> './root'
+renamed 'target/run' -> './run'
+renamed 'target/sbin' -> './sbin'
+renamed 'target/snap' -> './snap'
+renamed 'target/srv' -> './srv'
+renamed 'target/sys' -> './sys'
+mv: cannot move 'target/tmp' to './tmp': Device or resource busy
+renamed 'target/usr' -> './usr'
+mv: cannot move 'target/var' to './var': Directory not empty
+
+sudo cp --recursive --verbose --progress --update  target/var/ .
+
+sudo rm --recursive --verbose target
+
+
+# GRUB
+
+Added to grub.cfg:
+resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea vga=0x0377 zswap.enabled=1 zswap.compressor=zstd
+
+and correcting:
+
+/boot/vmlinuz-6.17.0-5-generic root=UUID=2265135d-b229-4ece-bae7-c579ebd69585 
+to
+/@/boot/vmlinuz-6.17.0-5-generic root=UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 rootflags=subvol=@
+
+result:
+
+/@/boot/vmlinuz-6.17.0-5-generic root=UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 rootflags=subvol=@ ro resume=UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea vga=0x0377 zswap.enabled=1 zswap.compressor=zstd  quiet splash crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M $vt_handoff
+
+
+# Settings
+ubuntu@ubuntu:/mnt/btrfs/etc/sysctl.d$ sudo cp --verbose "/media/ubuntu/BIG_DATA/gentoo/gentoo(settings_from_28.09.2025)/etc/sysctl.d/90-swappines.conf" .
+'/media/ubuntu/BIG_DATA/gentoo/gentoo(settings_from_28.09.2025)/etc/sysctl.d/90-swappines.conf' -> './90-swappines.conf'
+ubuntu@ubuntu:/mnt/btrfs/etc/sysctl.d$ sudo cp --verbose "/media/ubuntu/BIG_DATA/gentoo/gentoo(settings_from_28.09.2025)/etc/sysctl.d/91-my-expirements.conf" .
+'/media/ubuntu/BIG_DATA/gentoo/gentoo(settings_from_28.09.2025)/etc/sysctl.d/91-my-expirements.conf' -> './91-my-expirements.conf'
+
+ubuntu@ubuntu:/media/ubuntu/BIG_DATA/gentoo/gentoo(settings_from_28.09.2025)/etc/udev/rules.d$ sudo cp --verbose ./* /mnt/btrfs/etc/udev/rules.d/
+'./40-libsane.rules' -> '/mnt/btrfs/etc/udev/rules.d/40-libsane.rules'
+'./60-scheduler.rules' -> '/mnt/btrfs/etc/udev/rules.d/60-scheduler.rules'
+'./80-nvidia-pm.rules' -> '/mnt/btrfs/etc/udev/rules.d/80-nvidia-pm.rules'
+
+sudo mkdir /mnt/btrfs/mnt/BigData
+sudo mkdir /mnt/btrfs/mnt/NanoBrother
+

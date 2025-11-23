@@ -1,0 +1,10 @@
+CFLAGS="${CFLAGS} ${MY_LTO_GCC}"              # C
+CXXFLAGS="${CXXFLAGS} ${MY_LTO_GCC}"          # C++
+FCFLAGS="${FCFLAGS} ${MY_LTO_GCC}"            # Fortran
+FFLAGS="${FFLAGS} ${MY_LTO_GCC}"              # Fortran 77
+
+BOOT_CFLAGS="${BOOT_CFLAGS} ${MY_LTO_GCC}"
+T_CFLAGS="${BOOT_CFLAGS} ${MY_LTO_GCC}"
+
+#LDFLAGS="${MY_LD_HARD}"
+

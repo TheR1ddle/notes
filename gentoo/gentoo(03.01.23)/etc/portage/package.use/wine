@@ -1,0 +1,725 @@
+app-arch/libarchive abi_x86_32
+
+# required by media-video/ffmpeg-4.4.3::gentoo[vulkan]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/vulkan-loader-1.3.236 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[sdl]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libsdl2-2.26.2 haptic abi_x86_32 joystick
+media-libs/libsdl joystick
+
+# required by media-plugins/gst-plugins-v4l2-1.20.4::gentoo
+# required by media-video/cheese-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/libv4l-1.22.1 abi_x86_32
+# required by media-video/pipewire-0.3.63-r2::gentoo[pipewire-alsa]
+# required by media-libs/libpulse-16.1-r2::gentoo
+# required by gnome-base/gnome-shell-43.2-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[gnome-shell]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/alsa-lib-1.2.8-r1 abi_x86_32
+# required by media-plugins/gst-plugins-v4l2-1.20.4::gentoo
+# required by media-video/cheese-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/gst-plugins-base-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-v4l2-1.20.4::gentoo
+# required by media-video/cheese-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/gstreamer-1.20.4 abi_x86_32
+# required by media-sound/pulseaudio-16.1::gentoo
+# required by gnome-base/gnome-settings-daemon-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libpulse-16.1-r2 abi_x86_32
+# required by app-emulation/wine-proton-7.0.5::gentoo[unwind,-llvm-libunwind]
+# required by virtual/wine-0-r10::gentoo[proton]
+# required by virtual/wine (argument)
+>=sys-libs/libunwind-1.6.2-r1 abi_x86_32
+# required by app-emulation/wine-proton-7.0.5::gentoo[usb]
+# required by virtual/wine-0-r10::gentoo[proton]
+# required by virtual/wine (argument)
+>=dev-libs/libusb-1.0.26 abi_x86_32
+# required by app-emulation/wine-proton-7.0.5::gentoo[vkd3d]
+# required by virtual/wine-0-r10::gentoo[proton]
+# required by virtual/wine (argument)
+>=app-emulation/vkd3d-1.6 abi_x86_32
+# required by app-emulation/wine-proton-7.0.5::gentoo[gstreamer]
+# required by virtual/wine-0-r10::gentoo[proton]
+# required by virtual/wine (argument)
+>=media-plugins/gst-plugins-meta-1.20.4 abi_x86_32
+# required by app-arch/libarchive-3.6.1-r1::gentoo[blake2]
+# required by www-client/epiphany-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=app-crypt/libb2-0.98.1-r3 abi_x86_32
+# required by app-crypt/mit-krb5-1.20.1::gentoo
+# required by virtual/krb5-0-r1::gentoo
+# required by net-fs/cifs-utils-7.0::gentoo[ads]
+# required by net-fs/samba-4.16.7-r2::gentoo[client]
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-fs/e2fsprogs-1.46.5-r4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/gst-plugins-good-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[a52,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-a52dec-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[aac]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-faad-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dts]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-dts-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dv]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-dv-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-dvdread-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/gst-plugins-ugly-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-dvdread-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd,mpeg,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-mpeg2dec-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-resindvd-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-libav-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[flac]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-flac-1.20.4-r1 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[lame]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-lame-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libass]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-assrender-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libvisual]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-libvisual-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[mp3]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-mpg123-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[pulseaudio]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-pulse-1.20.4-r1 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[taglib]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-taglib-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[v4l]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-v4l2-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-mplex-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vpx]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-vpx-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[wavpack]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-wavpack-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[x264]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-x264-1.20.4 abi_x86_32
+# required by media-plugins/gst-plugins-x264-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[x264]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/x264-0.0.20220222 abi_x86_32
+# required by media-plugins/gst-plugins-wavpack-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[wavpack]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-sound/wavpack-5.6.0 abi_x86_32
+# required by media-plugins/gst-plugins-vpx-1.20.4::gentoo
+# required by media-video/cheese-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/libvpx-1.12.0-r1 abi_x86_32
+# required by media-plugins/gst-plugins-mplex-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-video/mjpegtools-2.2.1 abi_x86_32
+# required by media-plugins/gst-plugins-mplex-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/gst-plugins-bad-1.20.4-r1 abi_x86_32
+# required by media-video/mjpegtools-2.2.1::gentoo[dv]
+# required by media-plugins/gst-plugins-mplex-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libdv-1.0.0-r4 abi_x86_32
+# required by media-video/mjpegtools-2.2.1::gentoo[sdl]
+# required by media-plugins/gst-plugins-mplex-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libsdl-1.2.15_p20221201 abi_x86_32
+# required by media-libs/libsdl2-2.26.2::gentoo[pulseaudio]
+# required by media-video/ffmpeg-4.4.3::gentoo[sdl]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-sound/pulseaudio-16.1 abi_x86_32
+# required by media-libs/libsdl-1.2.15_p20221201::gentoo[sound]
+# required by media-libs/libmpeg2-0.5.1-r3::gentoo[sdl]
+# required by media-plugins/gst-plugins-mpeg2dec-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd,mpeg,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/audiofile-0.3.6-r5 abi_x86_32
+# required by media-plugins/gst-plugins-flac-1.20.4-r1::gentoo
+# required by media-sound/sound-juicer-3.38.0::gentoo[flac]
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/flac-1.4.2-r1 abi_x86_32
+# required by media-libs/gst-plugins-base-1.20.4::gentoo[ogg]
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libogg-1.3.5-r1 abi_x86_32
+# required by media-plugins/gst-plugins-v4l2-1.20.4::gentoo[udev]
+# required by media-video/cheese-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=dev-libs/libgudev-237-r1 abi_x86_32
+# required by media-plugins/gst-plugins-taglib-1.20.4::gentoo
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/taglib-1.13 abi_x86_32
+# required by media-plugins/gst-plugins-mpg123-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[mp3]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-sound/mpg123-1.31.1 abi_x86_32
+# required by media-plugins/libvisual-plugins-0.4.1::gentoo
+# required by media-plugins/gst-plugins-libvisual-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libvisual]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libvisual-0.4.1 abi_x86_32
+# required by media-plugins/gst-plugins-libvisual-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libvisual]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/libvisual-plugins-0.4.1 abi_x86_32
+# required by media-plugins/libvisual-plugins-0.4.1::gentoo
+# required by media-plugins/gst-plugins-libvisual-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libvisual]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=x11-libs/libXt-1.2.1 abi_x86_32
+# required by x11-libs/libSM-1.2.4::gentoo
+# required by x11-wm/mutter-43.2::gentoo
+# required by gnome-base/gnome-shell-43.2-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[gnome-shell]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=x11-libs/libICE-1.1.1-r1 abi_x86_32
+# required by x11-libs/libXt-1.2.1::gentoo
+# required by media-libs/libwmf-0.2.8.4-r9::gentoo[X]
+# required by media-gfx/imagemagick-7.1.0.48-r1::gentoo[wmf]
+# required by virtual/imagemagick-tools-0-r1::gentoo
+# required by gnome-extra/libgsf-1.14.50::gentoo[gtk]
+# required by app-misc/tracker-miners-3.4.2-r1::gentoo[gsf]
+# required by gnome-base/nautilus-43.1-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[nautilus]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=x11-libs/libSM-1.2.4 abi_x86_32
+# required by media-plugins/gst-plugins-assrender-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libass]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libass-0.16.0 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[mp3,encode]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-sound/lame-3.100-r3 abi_x86_32
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-video/ffmpeg-4.4.3 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[dav1d]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/dav1d-1.0.0 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[theora,encode]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libtheora-1.1.1-r2 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[x265,encode]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/x265-3.5-r2 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[xvid,encode]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/xvid-1.3.7-r1 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[jpeg2k]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/openjpeg-2.5.0-r4 abi_x86_32
+# required by media-video/ffmpeg-4.4.3::gentoo[samba]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=net-fs/samba-4.16.7-r2 abi_x86_32
+# required by media-libs/libtheora-1.1.1-r2::gentoo[encode]
+# required by media-libs/gst-plugins-base-1.20.4::gentoo[theora]
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libvorbis-1.3.7-r1 abi_x86_32
+# required by media-libs/gst-plugins-base-1.20.4::gentoo[X]
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=x11-libs/libXv-1.0.12 abi_x86_32
+# required by sys-libs/tdb-1.4.7-r1::gentoo
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-libs/libbsd-0.11.7 abi_x86_32
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-libs/popt-1.19 abi_x86_32
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+=sys-libs/ldb-2.5.2 abi_x86_32
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-libs/liburing-2.3 abi_x86_32
+# required by sys-libs/tevent-0.13.0::gentoo
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-libs/talloc-2.3.4 abi_x86_32
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-libs/tdb-1.4.7-r1 abi_x86_32
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-libs/tevent-0.13.0 abi_x86_32
+# required by net-fs/samba-4.16.7-r2::gentoo[system-mitkrb5]
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=app-crypt/mit-krb5-1.20.1 abi_x86_32
+# required by sys-libs/tevent-0.13.0::gentoo
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=net-libs/libtirpc-1.3.3 abi_x86_32
+# required by app-crypt/mit-krb5-1.20.1::gentoo[keyutils]
+# required by virtual/krb5-0-r1::gentoo
+# required by net-fs/cifs-utils-7.0::gentoo[ads]
+# required by net-fs/samba-4.16.7-r2::gentoo[client]
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=sys-apps/keyutils-1.6.3 abi_x86_32
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-util/cmocka-1.1.5 abi_x86_32
+# required by sys-libs/ldb-2.5.2::gentoo[lmdb]
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-db/lmdb-0.9.29 abi_x86_32
+# required by dev-libs/libbsd-0.11.7::gentoo
+# required by sys-libs/ldb-2.5.2::gentoo
+# required by net-fs/samba-4.16.7-r2::gentoo
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=app-crypt/libmd-1.0.4 abi_x86_32
+# required by media-plugins/gst-plugins-resindvd-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libdvdnav-6.1.1 abi_x86_32
+# required by media-libs/libdvdnav-6.1.1::gentoo
+# required by media-plugins/gst-plugins-resindvd-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libdvdread-6.1.3 abi_x86_32
+# required by media-libs/libdvdread-6.1.3::gentoo[css]
+# required by sys-apps/gnome-disk-utility-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=media-libs/libdvdcss-1.4.3 abi_x86_32
+# required by media-plugins/gst-plugins-mpeg2dec-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd,mpeg,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libmpeg2-0.5.1-r3 abi_x86_32
+# required by media-plugins/gst-plugins-dts-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[dts]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libdca-0.0.7 abi_x86_32
+# required by media-plugins/gst-plugins-faad-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[aac]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/faad2-2.10.1 abi_x86_32
+# required by media-plugins/gst-plugins-a52dec-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[a52,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/a52dec-0.7.4-r8 abi_x86_32
+# required by media-libs/libpulse-16.1-r2::gentoo
+# required by gnome-base/gnome-shell-43.2-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[gnome-shell]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libsndfile-1.2.0 abi_x86_32
+# required by media-libs/libpulse-16.1-r2::gentoo[asyncns]
+# required by gnome-base/gnome-shell-43.2-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[gnome-shell]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=net-libs/libasyncns-0.8-r4 abi_x86_32
+# required by media-libs/libsndfile-1.2.0::gentoo[-minimal]
+# required by media-libs/libpulse-16.1-r2::gentoo
+# required by gnome-base/gnome-shell-43.2-r1::gentoo
+# required by x11-terms/gnome-terminal-3.46.7::gentoo[gnome-shell]
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/opus-1.3.1-r4 abi_x86_32
+# required by media-libs/gst-plugins-base-1.20.4::gentoo[-gles2,opengl]
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/graphene-1.10.8 abi_x86_32
+# required by media-libs/libsdl2-2.26.2::gentoo[libsamplerate]
+# required by media-video/ffmpeg-4.4.3::gentoo[sdl]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/libsamplerate-0.2.2 abi_x86_32
+# required by media-libs/libsdl2-2.26.2::gentoo[pipewire]
+# required by media-video/ffmpeg-4.4.3::gentoo[sdl]
+# required by media-plugins/gst-plugins-libav-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[ffmpeg]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-video/pipewire-0.3.63-r2 abi_x86_32
+# required by media-plugins/libvisual-plugins-0.4.1::gentoo[opengl]
+# required by media-plugins/gst-plugins-libvisual-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[libvisual]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=virtual/glu-9.0-r2 abi_x86_32
+# required by virtual/glu-9.0-r2::gentoo
+# required by media-libs/libsdl-1.2.15_p20221201::gentoo[opengl]
+# required by media-libs/libmpeg2-0.5.1-r3::gentoo[sdl]
+# required by media-plugins/gst-plugins-mpeg2dec-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd,mpeg,dvd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-libs/glu-9.0.2 abi_x86_32
+# required by media-video/mjpegtools-2.2.1::gentoo
+# required by media-plugins/gst-plugins-mplex-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[vcd]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=virtual/jpeg-100-r1 abi_x86_32
+# required by app-crypt/mit-krb5-1.20.1::gentoo
+# required by virtual/krb5-0-r1::gentoo
+# required by net-fs/cifs-utils-7.0::gentoo[ads]
+# required by net-fs/samba-4.16.7-r2::gentoo[client]
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-libs/libverto-0.3.2 abi_x86_32
+# required by dev-libs/libverto-0.3.2::gentoo[libev]
+# required by app-crypt/mit-krb5-1.20.1::gentoo
+# required by virtual/krb5-0-r1::gentoo
+# required by net-fs/cifs-utils-7.0::gentoo[ads]
+# required by net-fs/samba-4.16.7-r2::gentoo[client]
+# required by gnome-base/gvfs-1.50.2-r1::gentoo[samba]
+# required by gnome-base/gnome-core-libs-41.3::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=dev-libs/libev-4.33 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-plugins/gst-plugins-cdparanoia-1.20.4 abi_x86_32
+# required by app-arch/libarchive-3.6.1-r1::gentoo[acl]
+# required by www-client/epiphany-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=virtual/acl-0-r2 abi_x86_32
+# required by virtual/acl-0-r2::gentoo
+# required by app-arch/libarchive-3.6.1-r1::gentoo[acl]
+# required by www-client/epiphany-43.0::gentoo
+# required by gnome-base/gnome-extra-apps-41.0::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo[extras]
+# required by gnome-base/gnome (argument)
+>=sys-apps/acl-2.3.1-r1 abi_x86_32
+# required by media-plugins/gst-plugins-cdparanoia-1.20.4::gentoo
+# required by media-plugins/gst-plugins-meta-1.20.4::gentoo[cdda]
+# required by media-video/totem-43.0::gentoo
+# required by gnome-base/gnome-core-apps-41.3::gentoo
+# required by gnome-base/gnome-40.0-r1::gentoo
+# required by gnome-base/gnome (argument)
+>=media-sound/cdparanoia-3.10.2-r7 abi_x86_32
+

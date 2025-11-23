@@ -1,0 +1,11 @@
+
+# required by www-client/firefox-138.0.1::gentoo[system-libvpx]
+# required by www-client/firefox (argument)
+>=media-libs/libvpx-1.14.1 postproc
+# required by www-client/firefox-138.0.1::gentoo[system-png]
+# required by www-client/firefox (argument)
+>=media-libs/libpng-1.6.47 apng
+# required by www-client/firefox-138.0.1::gentoo[X,pgo]
+# required by www-client/firefox (argument)
+>=x11-base/xorg-server-21.1.16 xvfb
+

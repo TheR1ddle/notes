@@ -1,0 +1,7 @@
+net-wireless/rtl8812au ~amd64
+net-print/panasonic-mccgdi-bin ~amd64
+
+<sys-kernel/pf-sources-6.0 ~amd64
+
+<=sys-firmware/nvidia-firmware-340.32-r1 ~amd64
+<=x11-drivers/nvidia-drivers-520.56.06 ~amd64

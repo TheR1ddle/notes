@@ -1,0 +1,136 @@
+Module                  Size  Used by
+xfs                  1855488  0
+jfs                   212992  0
+btrfs                1691648  0
+blake2b_generic        20480  0
+xor                    24576  1 btrfs
+raid6_pq              122880  1 btrfs
+libcrc32c              16384  2 btrfs,xfs
+quota_v2               16384  2
+quota_tree             20480  1 quota_v2
+rfcomm                 49152  4
+af_packet              53248  4
+snd_seq_midi           16384  0
+snd_seq_midi_event     16384  1 snd_seq_midi
+snd_seq                77824  2 snd_seq_midi,snd_seq_midi_event
+snd_rawmidi            40960  1 snd_seq_midi
+snd_seq_device         16384  3 snd_seq,snd_seq_midi,snd_rawmidi
+cfg80211             1036288  0
+cmac                   16384  3
+algif_hash             16384  1
+algif_skcipher         16384  1
+af_alg                 28672  6 algif_hash,algif_skcipher
+bnep                   20480  2
+msr                    16384  0
+cpufreq_ondemand       16384  12
+nvidia_drm             73728  7
+nvidia_modeset       1163264  23 nvidia_drm
+nvidia              39149568  1330 nvidia_modeset
+intel_rapl_msr         16384  0
+intel_rapl_common      24576  1 intel_rapl_msr
+edac_mce_amd           36864  0
+kvm_amd               143360  0
+kvm                  1036288  1 kvm_amd
+pktcdvd                45056  0
+snd_hda_codec_realtek   151552  1
+irqbypass              16384  1 kvm
+snd_hda_codec_generic    90112  1 snd_hda_codec_realtek
+ledtrig_audio          16384  1 snd_hda_codec_generic
+snd_hda_codec_hdmi     69632  2
+uvcvideo              118784  0
+snd_hda_intel          57344  6
+videobuf2_vmalloc      16384  1 uvcvideo
+videobuf2_memops       16384  1 videobuf2_vmalloc
+videobuf2_v4l2         36864  1 uvcvideo
+videobuf2_common       69632  4 videobuf2_vmalloc,videobuf2_v4l2,uvcvideo,videobuf2_memops
+snd_intel_dspcfg       24576  1 snd_hda_intel
+snd_intel_sdw_acpi     16384  1 snd_intel_dspcfg
+8812au               1060864  0
+videodev              262144  3 videobuf2_v4l2,uvcvideo,videobuf2_common
+btusb                  57344  0
+snd_hda_codec         167936  4 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec_realtek
+crct10dif_pclmul       16384  1
+crc32_pclmul           16384  0
+snd_hda_core          106496  5 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek
+snd_hwdep              16384  1 snd_hda_codec
+ghash_clmulni_intel    16384  0
+mc                     57344  4 videodev,videobuf2_v4l2,uvcvideo,videobuf2_common
+btrtl                  24576  1 btusb
+snd_pcm               135168  4 snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,snd_hda_core
+btbcm                  20480  1 btusb
+btintel                40960  1 btusb
+snd_timer              36864  2 snd_seq,snd_pcm
+bluetooth             507904  33 btrtl,btintel,btbcm,bnep,btusb,rfcomm
+aesni_intel           380928  4
+eeepc_wmi              16384  0
+snd                   106496  23 snd_hda_codec_generic,snd_seq,snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek,snd_timer,snd_pcm,snd_rawmidi
+soundcore              16384  1 snd
+asus_wmi               45056  1 eeepc_wmi
+joydev                 24576  0
+input_leds             16384  0
+crypto_simd            16384  1 aesni_intel
+platform_profile       16384  1 asus_wmi
+cryptd                 24576  3 crypto_simd,ghash_clmulni_intel
+battery                24576  1 asus_wmi
+sp5100_tco             16384  0
+ecdh_generic           16384  2 bluetooth
+sparse_keymap          16384  1 asus_wmi
+rfkill                 32768  8 asus_wmi,bluetooth,cfg80211
+i2c_piix4              24576  0
+pcspkr                 16384  0
+k10temp                16384  0
+usblp                  24576  0
+wmi_bmof               16384  0
+tiny_power_button      16384  0
+acpi_cpufreq           20480  0
+sch_fq_codel           20480  6
+vboxvideo              49152  0
+button                 20480  0
+dm_crypt               53248  0
+dm_mod                172032  5 dm_crypt
+trusted                36864  1 dm_crypt
+asn1_encoder           16384  1 trusted
+tee                    32768  1 trusted
+efi_pstore             16384  0
+fuse                  155648  1
+efivarfs               16384  1
+ip_tables              28672  0
+x_tables               49152  1 ip_tables
+autofs4                40960  2
+overlay               135168  1
+squashfs               57344  1
+isofs                  45056  1
+evdev                  24576  34
+hid_generic            16384  0
+usbhid                 57344  0
+uas                    28672  0
+hid                   143360  2 usbhid,hid_generic
+usb_storage            77824  2 uas
+amdgpu               6979584  2
+iommu_v2               24576  1 amdgpu
+gpu_sched              49152  1 amdgpu
+drm_ttm_helper         16384  2 vboxvideo,amdgpu
+ttm                    77824  3 vboxvideo,amdgpu,drm_ttm_helper
+drm_kms_helper        315392  3 vboxvideo,amdgpu,nvidia_drm
+cec                    61440  1 drm_kms_helper
+sr_mod                 28672  0
+cdrom                  45056  3 pktcdvd,isofs,sr_mod
+sd_mod                 61440  4
+rc_core                53248  1 cec
+hwmon                  32768  3 k10temp,asus_wmi,amdgpu
+ahci                   45056  2
+i2c_algo_bit           16384  1 amdgpu
+libahci                45056  1 ahci
+xhci_pci               20480  0
+ccp                    98304  1 kvm_amd
+xhci_pci_renesas       16384  1 xhci_pci
+crc32c_intel           24576  3
+libata                294912  2 libahci,ahci
+drm                   638976  18 gpu_sched,drm_kms_helper,nvidia,vboxvideo,amdgpu,drm_ttm_helper,nvidia_drm,ttm
+rng_core               16384  2 ccp
+r8169                  98304  0
+xhci_hcd              270336  1 xhci_pci
+scsi_mod              270336  5 sd_mod,usb_storage,uas,libata,sr_mod
+realtek                28672  1
+wmi                    32768  2 asus_wmi,wmi_bmof
+video                  53248  1 asus_wmi

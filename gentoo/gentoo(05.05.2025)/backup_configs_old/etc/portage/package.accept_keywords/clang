@@ -1,0 +1,13 @@
+#=llvm-core/clang-runtime-20.1.4 ~amd64
+#=llvm-runtimes/libcxx-20.1.4 ~amd64
+#=llvm-runtimes/libcxxabi-20.1.4 ~amd64
+#=llvm-runtimes/compiler-rt-sanitizers-20.1.4 ~amd64
+#=llvm-runtimes/compiler-rt-20.1.4 ~amd64
+#=llvm-core/clang-toolchain-symlinks-20 ~amd64
+#=llvm-core/clang-20.1.4 ~amd64
+#=llvm-core/lld-toolchain-symlinks-20 ~amd64
+#=llvm-core/lld-20.1.4 ~amd64
+#=llvm-core/llvm-toolchain-symlinks-20-r1 ~amd64
+#=llvm-core/llvm-20.1.4 ~amd64
+#=llvm-runtimes/openmp-20.1.4 ~amd64
+#=llvm-core/clang-common-20.1.4 ~amd64

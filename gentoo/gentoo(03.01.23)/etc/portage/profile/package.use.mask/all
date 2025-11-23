@@ -1,0 +1,17 @@
+media-libs/libsdl2 -custom-cflags
+*/* -custom-cflags
+media-sound/mpg123 -mmx
+*/* -mmx
+*/* -selinux
+*/* -unknown-license
+*/* -lto
+*/* -threads
+*/* -tracker
+dev-lang/rust -profiler -nightly
+app-office/libreoffice -firebird -base
+
+=dev-libs/glib-2.74.5 gtk-doc # Bug, не собирается с этим флагом
+
+#sys-devel/gcc custom-cflags
+#dev-util/mingw64-toolchain custom-cflags
+#app-emulation/wine-proton custom-cflags

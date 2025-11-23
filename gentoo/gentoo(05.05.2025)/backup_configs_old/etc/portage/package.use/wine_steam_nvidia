@@ -1,0 +1,10 @@
+# required by dev-libs/libxml2-2.13.7::gentoo[icu]
+# required by app-crypt/gcr-3.41.1-r2::gentoo[gtk]
+# required by gnome-base/gnome-keyring-46.2::gentoo
+# required by virtual/secret-service-0::gentoo
+# required by app-crypt/libsecret-0.21.4-r2::gentoo
+# required by app-crypt/gcr-4.2.1::gentoo
+# required by app-crypt/pinentry-1.3.1-r1::gentoo[gtk]
+# required by app-emacs/pinentry-0.1_p20231126::gentoo
+>=dev-libs/icu-76.1-r1 abi_x86_32
+

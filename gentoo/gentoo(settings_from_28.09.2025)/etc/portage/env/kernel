@@ -1,0 +1,23 @@
+CFLAGS="-march=native -O3" # -flto -flto=thin"
+CXXFLAGS="${CFLAGS}"          # C++
+FCFLAGS="${CFLAGS}"           # Fortran
+FFLAGS="${CFLAGS}"            # Fortran 77
+
+BOOT_CFLAGS="${CFLAGS}"
+T_CFLAGS="${CFLAGS}"
+
+LDFLAGS=" " #${MY_LD_HARD}"
+
+
+RUSTFLAGS="-C target-cpu=native -C opt-level=3" # -C lto=thin -C linker-plugin-lto=on"
+
+
+#CC="gcc"
+#CXX="g++"
+#AR="ar" 
+#NM="nm" 
+#RANLIB="ranlib"
+#LD="ld"
+#STRIP="strip"
+#OBJCOPY="objcopy"
+#OBJDUMP="objdump"

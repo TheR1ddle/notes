@@ -1,0 +1,51 @@
+# /etc/fstab: static file system information.
+
+#########################################################################################################################
+#   Никита Юрьевич Казаков                                                                                              #
+#   05.05.2025                                                                                                          #
+#   kazak715@yandex.ru                                                                                                  #
+#########################################################################################################################
+#   ROOT                                                                                                                #
+#=======================================================================================================================#
+UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 / btrfs defaults,dev,diratime,exec,iversion,relatime,lazytime,suid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=259 0 1
+#########################################################################################################################
+#   TMP                                                                                                                 #
+#=======================================================================================================================#
+UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /tmp btrfs defaults,nodev,diratime,exec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=256 0 2
+#########################################################################################################################
+#   VAR                                                                                                                 #
+#=======================================================================================================================#
+UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /var btrfs defaults,nodev,diratime,exec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=257 0 2
+#########################################################################################################################
+#   LOG                                                                                                                 #
+#=======================================================================================================================#
+UUID=ddec6815-6e18-46da-b6a0-6fb3406ce0d8 /var/log btrfs defaults,nodev,diratime,noexec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,compress=zstd:3,datacow,datasum,discard=async,fatal_errors=bug,ssd,treelog,space_cache=v2,subvolid=258 0 2
+#########################################################################################################################
+#   SWAP                                                                                                                #
+#=======================================================================================================================#
+UUID=38c5c12f-fe6d-4a53-a5e5-350520a840ea none swap sw,discard=pages 0 0
+#########################################################################################################################
+#   HOME                                                                                                                #
+#=======================================================================================================================#
+UUID=271f984a-7199-4af1-b956-61fc82c4c368 /home btrfs defaults,nodev,diratime,exec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=258 0 2
+#########################################################################################################################
+#   DISTFILES portage                                                                                                   #
+#=======================================================================================================================#
+UUID=271f984a-7199-4af1-b956-61fc82c4c368 /var/cache/distfiles btrfs defaults,nodev,diratime,noexec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=256 0 2
+#########################################################################################################################
+#   BINPKGS portage                                                                                                     #
+#=======================================================================================================================#
+UUID=271f984a-7199-4af1-b956-61fc82c4c368 /var/cache/binpkgs btrfs defaults,nodev,diratime,noexec,iversion,relatime,lazytime,nosuid,rw,acl,barrier,autodefrag,compress=zstd:3,datacow,datasum,nodiscard,fatal_errors=bug,nossd,treelog,space_cache=v2,subvolid=257 0 2
+#########################################################################################################################
+#   BigData                                                                                                             #
+#=======================================================================================================================#
+UUID=d085cc1b-a37d-477b-b6ea-0b70cd40664d /mnt/BigData	ext4	defaults,auto,nodev,noexec,nosuid,rw,acl,barrier,diratime,relatime,lazytime,i_version,journal_checksum,errors=remount-ro 0 2
+#########################################################################################################################
+#   NanoBrother router NAS                                                                                              #
+#=======================================================================================================================#
+//192.168.15.1/DreamDisk_WD/ /mnt/NanoBrother cifs user,nofail,owner,nodev,noexec,nosuid,diratime,relatime,lazytime,username=guest,password=,uid=1000,iocharset=utf8,_netdev 0 0
+#########################################################################################################################
+#   EFI                                                                                                                 #
+#=======================================================================================================================#
+UUID=2144-FE0E /boot/efi vfat defaults,noauto,discard,fat=32,nodev,rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro 0 2
+#########################################################################################################################

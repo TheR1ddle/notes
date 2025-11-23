@@ -1,0 +1,8 @@
+# required by gnome-extra/nemo-6.4.5::gentoo
+# required by gnome-extra/cinnamon-6.4.10-r1::gentoo
+# required by gnome-extra/cinnamon (argument)
+>=x11-libs/xapp-2.8.9 introspection
+# required by gnome-extra/nemo-6.4.5::gentoo
+# required by gnome-extra/cinnamon-6.4.10-r1::gentoo
+# required by gnome-extra/cinnamon (argument)
+>=dev-libs/libxmlb-0.3.21 introspection

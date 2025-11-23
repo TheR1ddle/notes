@@ -1,0 +1,2 @@
+sys-devel/gcc custom-cflags
+*/* custom-cflags

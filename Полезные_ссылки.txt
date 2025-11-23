@@ -1,0 +1,30 @@
+﻿RUST:
+
+Framework полного цикла и front и back
+https://github.com/MoonZoon/MoonZoon
+
+ORM для доступа к БД:
+https://diesel.rs/
+
+Framework для beckend
+https://rocket.rs/
+
+
+Диаграммы:
+Текстовый редактор диаграм Plant
+https://habr.com/ru/company/rostelecom/blog/701970/
+
+
+Клавиатуры:
+https://market.yandex.ru/product--remnant/1803831461?cpa=1
+https://habr.com/ru/company/dododev/blog/703734/
+https://shop.keyboard.io/pages/model100
+
+
+Для настроек ядра
+
+в настройки grub дописано nvidia-drm.modeset=1
+возможно дописать в параметры ядра udev
+
+Проблема решается изменением параметра CONFIG_EXPERT=y на CONFIG_EXPERT=n
+https://forums.gentoo.org/viewtopic-p-8737535.html

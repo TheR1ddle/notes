@@ -1,0 +1,5 @@
+=www-client/firefox-138.0.1 ~amd64
+#www-client/firefox ~amd64
+
+<=dev-libs/nss-3.111 ~amd64
+

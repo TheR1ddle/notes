@@ -1,0 +1,272 @@
+# sources.list
+deb http://deb.debian.org/debian/ bookworm contrib main non-free non-free-firmware
+# deb-src http://deb.debian.org/debian/ bookworm contrib main non-free non-free-firmware
+
+deb http://deb.debian.org/debian/ bookworm-updates contrib main non-free non-free-firmware
+# deb-src http://deb.debian.org/debian/ bookworm-updates contrib main non-free non-free-firmware
+
+# deb http://deb.debian.org/debian/ bookworm-proposed-updates contrib main non-free non-free-firmware
+# deb-src http://deb.debian.org/debian/ bookworm-proposed-updates contrib main non-free non-free-firmware
+
+deb http://deb.debian.org/debian/ bookworm-backports contrib main non-free non-free-firmware
+# deb-src http://deb.debian.org/debian/ bookworm-backports contrib main non-free non-free-firmware
+
+deb http://deb.debian.org/debian-security/ bookworm-security contrib main non-free non-free-firmware
+# deb-src http://deb.debian.org/debian-security/ bookworm-security contrib main non-free non-free-firmware
+
+
+sudo blkid
+/dev/sda1: LABEL="ROOTFS" UUID="766b0b08-6fa1-4068-a9c5-865286cf266c" UUID_SUB="c11ffd07-2091-440d-a089-b7d9ee8ae0d9" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="aeb59b28-51bd-a14c-a0e8-cd368f60ab42"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: LABEL_FATBOOT="EFI" LABEL="EFI" UUID="B2E0-5833" BLOCK_SIZE="1024" TYPE="vfat" PARTUUID="84deb0a6-a007-8640-850b-0c96246466cb"
+/dev/sdc2: LABEL="HOMEFS" UUID="f58f5ae0-e01d-4f45-b503-b1818d73f3fe" UUID_SUB="ad9807e3-9cf2-4196-97c7-819b3815f65d" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="11d09def-3415-2c4f-8ed5-ebb82f355ba4"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2023-06-10-08-51-17-00" LABEL="Debian bookworm 20230610-08:51" TYPE="iso9660" PARTUUID="9dc2c09d-01"
+/dev/loop0: TYPE="squashfs"
+/dev/sdh2: SEC_TYPE="msdos" UUID="6484-3985" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="9dc2c09d-02"
+
+
+# Переделал разделы с помощью fdisk
+
+Disk /dev/sda: 111.79 GiB, 120034123776 bytes, 234441648 sectors
+Disk model: SPCC Solid State
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 3C8B7CE3-7F9C-CA42-9EA2-F0B4512E3077
+
+Device         Start       End   Sectors  Size Type
+/dev/sda1       2048 194594815 194592768 92.8G Linux filesystem
+/dev/sda2  194594816 234440703  39845888   19G Linux swap
+
+
+Disk /dev/sdc: 232.89 GiB, 250059350016 bytes, 488397168 sectors
+Disk model: ST3250410AS
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 0C5BE8D1-382F-3A4F-B3EA-8003BC9DC04B
+
+Device         Start       End   Sectors   Size Type
+/dev/sdc1       2048    526335    524288   256M EFI System
+/dev/sdc2     526336 467425279 466898944 222.6G Linux filesystem
+/dev/sdc3  467425280 488396799  20971520    10G Linux filesystem
+
+
+# Форматирую разделы
+
+# Форматирование раздела EFI:
+sudo mkfs.fat -c -F32 -nEFI  -S1024 -v /dev/sdc1
+
+mkfs.fat 4.2 (2021-01-31)
+/dev/sdc1 has 255 heads and 63 sectors per track,
+hidden sectors 0x0800;
+logical sector size is 1024,
+using 0xf8 media descriptor, with 262143 sectors;
+drive number 0x80;
+filesystem has 2 32-bit FATs and 1 sector per cluster.
+FAT size is 1016 sectors, and provides 260079 clusters.
+There are 32 reserved sectors.
+Volume ID is 375806d1, volume label EFI.
+Searching for bad blocks
+
+# Форматирование раздела HOME
+sudo mkfs.ext4 /dev/sdc2 -v -b1024 -eremount-ro -Eencoding=utf8,encoding_flags=strict,lazy_itable_init=1,lazy_journal_init=1,orphan_file_size=144 -LHOME -m0 -text4 -O64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,fast_commit,has_journal,inline_data,huge_file,large_dir,large_file,quota,resize_inode,uninit_bg,metadata_csum,sparse_super
+
+mke2fs 1.47.0 (5-Feb-2023)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=HOME
+OS type: Linux
+Block size=1024 (log=0)
+Fragment size=1024 (log=0)
+Stride=0 blocks, Stripe width=0 blocks
+14590976 inodes, 233449472 blocks
+0 blocks (0.00%) reserved for the super user
+First data block=1
+Maximum filesystem blocks=267124736
+28498 block groups
+8192 blocks per group, 8192 fragments per group
+512 inodes per group
+Filesystem UUID: a3941e24-4c7c-431c-9ebf-6b7c19de61f1
+Superblock backups stored on blocks:
+        8193, 24577, 40961, 57345, 73729, 204801, 221185, 401409, 663553,
+        1024001, 1990657, 2809857, 5120001, 5971969, 17915905, 19668993,
+        25600001, 53747713, 128000001, 137682945, 161243137
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (266240 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+
+sudo tune2fs /dev/sdc2 -c3 -eremount-ro -i1w -ouser_xattr,acl,journal_data
+
+tune2fs 1.47.0 (5-Feb-2023)
+Setting maximal mount count to 3
+Setting error behavior to 2
+Setting interval between checks to 604800 seconds
+
+
+# Форматирование раздела /var/cache/apt/archives
+sudo mkfs.ext4 /dev/sdc3 -v -b1024 -eremount-ro -Eencoding=utf8,encoding_flags=strict,lazy_itable_init=1,lazy_journal_init=1,orphan_file_size=144 -LAPT-ARCHIVES -m5 -text4 -O64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,fast_commit,has_journal,inline_data,huge_file,large_dir,large_file,quota,resize_inode,uninit_bg,metadata_csum,sparse_super
+
+mke2fs 1.47.0 (5-Feb-2023)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=APT-ARCHIVES
+OS type: Linux
+Block size=1024 (log=0)
+Fragment size=1024 (log=0)
+Stride=0 blocks, Stripe width=0 blocks
+655360 inodes, 10485760 blocks
+524288 blocks (5.00%) reserved for the super user
+First data block=1
+Maximum filesystem blocks=44040192
+1280 block groups
+8192 blocks per group, 8192 fragments per group
+512 inodes per group
+Filesystem UUID: 4d6b24a8-0a9d-4fab-9b3d-aaa7dbbe4d5a
+Superblock backups stored on blocks:
+        8193, 24577, 40961, 57345, 73729, 204801, 221185, 401409, 663553,
+        1024001, 1990657, 2809857, 5120001, 5971969
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (66560 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+
+sudo tune2fs /dev/sdc3 -c3 -eremount-ro -i1w -oacl,journal_data_writeback
+
+tune2fs 1.47.0 (5-Feb-2023)
+Setting maximal mount count to 3
+Setting error behavior to 2
+Setting interval between checks to 604800 seconds
+
+
+Форматирую root:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Oextref,no-holes,skinny-metadata /dev/sda1
+
+btrfs-progs v6.2
+See http://btrfs.wiki.kernel.org for more information.
+
+Performing full device TRIM /dev/sda1 (92.79GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              ROOTFS
+UUID:               566dfc3c-b616-4298-8ddf-093c77e88733
+Node size:          16384
+Sector size:        4096
+Filesystem size:    92.79GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes
+Runtime features:   free-space-tree
+Checksum:           blake2
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH
+    1    92.79GiB  /dev/sda1
+
+
+# Форматирую SWAP
+sudo mkswap -LSWAP --verbose /dev/sda2
+
+Setting up swapspace version 1, size = 19 GiB (20401090560 bytes)
+LABEL=SWAP, UUID=c6558da9-598c-4edf-8062-92db341fd020
+
+
+sudo blkid
+/dev/sda1: LABEL="ROOTFS" UUID="566dfc3c-b616-4298-8ddf-093c77e88733" UUID_SUB="2c95e134-2918-43a8-83c0-58efbddcd342" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="2ab2b459-1889-af46-acc8-5384df1bf6d8"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: LABEL_FATBOOT="EFI" LABEL="EFI" UUID="3758-06D1" BLOCK_SIZE="1024" TYPE="vfat" PARTUUID="84deb0a6-a007-8640-850b-0c96246466cb"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2023-06-10-08-51-17-00" LABEL="Debian bookworm 20230610-08:51" TYPE="iso9660" PARTUUID="9dc2c09d-01"
+/dev/loop0: TYPE="squashfs"
+/dev/sdh2: SEC_TYPE="msdos" UUID="6484-3985" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="9dc2c09d-02"
+/dev/sdc2: LABEL="HOME" UUID="a3941e24-4c7c-431c-9ebf-6b7c19de61f1" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="5e250478-e2a2-8948-bf39-4eed497fecc0"
+/dev/sdc3: LABEL="APT-ARCHIVES" UUID="4d6b24a8-0a9d-4fab-9b3d-aaa7dbbe4d5a" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="9db7a1b1-4024-9548-89a1-d0efc438e1c2"
+/dev/sda2: LABEL="SWAP" UUID="c6558da9-598c-4edf-8062-92db341fd020" TYPE="swap" PARTUUID="3543f66a-1916-d448-b6a3-c23b3631d598"
+
+
+
+# Создаю подтома в ROOTFS BTRFS
+
+sudo mkdir /mnt/debian
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,clear_cache  --uuid 566dfc3c-b616-4298-8ddf-093c77e88733 /mnt/debian
+
+mount: /dev/sda1 mounted on /mnt/debian.
+
+sudo btrfs subvolume create /mnt/debian/@
+Create subvolume '/mnt/debian/@'
+
+sudo btrfs subvolume create /mnt/debian/@log
+Create subvolume '/mnt/debian/@log'
+
+sudo btrfs subvolume create /mnt/debian/@tmp
+Create subvolume '/mnt/debian/@tmp'
+
+sudo btrfs subvolume create /mnt/debian/@var
+Create subvolume '/mnt/debian/@var'
+
+sudo btrfs subvolume create /mnt/debian/@snapshots
+Create subvolume '/mnt/debian/@snapshots'
+
+
+# Включаем сжатие по умолчанию
+
+sudo btrfs property set /mnt/debian compression lzo
+sudo btrfs property set /mnt/debian/@ compression lzo
+sudo btrfs property set /mnt/debian/@log compression lzo
+sudo btrfs property set /mnt/debian/@tmp compression lzo
+sudo btrfs property set /mnt/debian/@var compression lzo
+sudo btrfs property set /mnt/debian/@snapshots compression lzo
+
+sudo btrfs subvolume list -tapcgu /mnt/debian
+ID      gen     cgen    parent  top level       uuid    path
+--      ---     ----    ------  ---------       ----    ----
+257     13      9       5       5               238c2475-65ef-7e45-a4f7-ee0f160f3eba    @
+258     14      10      5       5               64840ae9-0f45-d845-84bb-761aee047e68    @log
+259     14      11      5       5               4840f67c-9685-014d-8e9d-60da82584495    @tmp
+260     15      12      5       5               682e1bea-6aa7-0240-801a-66b5cbab9554    @var
+261     18      18      5       5               7a95fe82-4cd3-ec49-ad32-e1b4bda9cac8    @snapshots
+
+
+sudo lsattr /mnt/debian
+--------c------------- /mnt/debian/@
+--------c------------- /mnt/debian/@log
+--------c------------- /mnt/debian/@tmp
+--------c------------- /mnt/debian/@var
+--------c------------- /mnt/debian/@snapshots
+
+sudo lsattr -lv /mnt/debian
+9          /mnt/debian/@                Compression_Requested
+10         /mnt/debian/@log             Compression_Requested
+11         /mnt/debian/@tmp             Compression_Requested
+12         /mnt/debian/@var             Compression_Requested
+18         /mnt/debian/@snapshots       Compression_Requested
+
+
+sudo umount /mnt/debian
+
+
+
+# Разметка из под инсталятора debian
+
+1. Ручная разметка. Создаём файловые системы, записываем изменения.
+2. Переходим в консоль CTRL+ALT+F2 Enter
+3. Смотрим что куда смонтировано mount
+4. Отмонтируем то что нужно переформатировать umount /dev/sda1
+5. Форматируем, создаём подтома.
+6. Монтируем туда куда был корень смонтирован в п.3. Скорее всего в /target
+7. Правим fstab, чтобы при загрузке всё было хорошо.
+8. Переходим в инсталятор для продолжения установки CTRL+ALT+F1
+

@@ -1,0 +1,21 @@
+# created by eselect-repo
+
+[rasdark]
+location = /var/db/repos/rasdark
+sync-type = git
+sync-uri = https://github.com/gentoo-mirror/rasdark.git
+
+[yandex]
+location = /var/db/repos/yandex
+sync-type = git
+sync-uri = https://github.com/gentoo-mirror/yandex.git
+
+[steam-overlay]
+location = /var/db/repos/steam-overlay
+sync-type = git
+sync-uri = https://github.com/gentoo-mirror/steam-overlay.git
+
+[akater]
+location = /var/db/repos/akater
+sync-type = git
+sync-uri = https://github.com/gentoo-mirror/akater.git

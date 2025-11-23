@@ -1,0 +1,399 @@
+Сохраняю ключевые файлы debian
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/debian
+mount: /dev/sda1 mounted on /mnt/debian.
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/var  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/debian/var
+mount: /dev/sda1 mounted on /mnt/debian/var.
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/binpkgs  --uuid cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /mnt/debian/var/cache/binpkgs
+mount: /dev/sdc2 mounted on /mnt/debian/var/cache/binpkgs.
+
+cd /mnt/debian/etc
+XZ_OPT="-9e --format=xz --check=sha256" sudo tar  --create --file "/run/media/altlinux/BIG_DATA/debian/debian(03.01.23)/debian-etc-20.02.2023.tar.xz"  --sparse --atime-preserve  --totals  --atime-preserve=system --sort=name --acls --selinux --xattrs --xz  --hard-dereference --recursion --checkpoint --verbose  .
+Всего записано байт: 25825280 (25MiB, 5,2MiB/s)
+
+cd /mnt/debian
+XZ_OPT="-9e --format=xz --check=sha256" sudo tar  --create --file "/run/media/altlinux/BIG_DATA/debian/debian(03.01.23)/debian-root-20.02.2023.tar.xz"  --sparse --atime-preserve  --totals  --atime-preserve=system --sort=name --acls --selinux --xattrs --xz  --hard-dereference --recursion --checkpoint --verbose  ./root
+Всего записано байт: 419840 (410KiB, 7,2MiB/s)
+
+cd /mnt/debian/var/cache/binpkgs
+XZ_OPT="-9e --format=xz --check=sha256" sudo tar  --create --file "/run/media/altlinux/BIG_DATA/debian/debian(03.01.23)/debian-binpkgs-20.02.2023.tar.xz"  --sparse --atime-preserve  --totals  --atime-preserve=system --sort=name --acls --selinux --xattrs --xz  --hard-dereference --recursion --checkpoint --verbose  .
+Всего записано байт: 2635223040 (2,5GiB, 3,0MiB/s)
+
+sudo umount /mnt/debian/var/cache/binpkgs
+sudo umount /mnt/debian/var
+sudo umount /mnt/debian
+
+Было:
+sudo blkid
+/dev/loop0: TYPE="squashfs"
+/dev/sda1: LABEL="ROOTFS" UUID="6d794a64-89e4-4cf6-a1e5-581711d9a56c" UUID_SUB="77e3ac2c-5d52-459f-9900-4926bd34a1af" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="03b648b7-8fcd-624e-91ce-28c2611ffd8c"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: LABEL_FATBOOT="EFI" LABEL="EFI" UUID="7F8E-0467" BLOCK_SIZE="1024" TYPE="vfat" PARTUUID="1e3ff0fd-1ee2-ad44-90a4-d0d889decacb"
+/dev/sdc2: LABEL="HOMEFS" UUID="c037c97c-7be5-441f-b7af-f9d6da9b7405" UUID_SUB="a202e91d-20aa-4fc7-b6b4-c2718338c708" BLOCK_SIZE="4096" TYPE="btrfs" PARTUUID="0dc8d96a-a87e-864e-8613-bc8dbf670d8e"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/sdh3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+
+Размечаю диски заново:
+
+sudo fdisk /dev/sda
+
+Команда (m для справки): g
+Created a new GPT disklabel (GUID: CD9DB987-8550-BA4D-829F-0C84D2A388F5).
+
+Команда (m для справки): p
+Диск /dev/sda: 111,79 GiB, 120034123776 байт, 234441648 секторов
+Disk model: SPCC Solid State
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: gpt
+Идентификатор диска: CD9DB987-8550-BA4D-829F-0C84D2A388F5
+
+Команда (m для справки): n
+Номер раздела (1-128, default 1):
+Первый сектор (2048-234441614, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-234441614, default 234441614):
+
+Создан новый раздел 1 с типом 'Linux filesystem' и размером 111,8 GiB.
+Partition #1 contains a btrfs signature.
+
+Do you want to remove the signature? [Y] Да/[N] Нет: y
+
+The signature will be removed by a write command.
+
+Команда (m для справки): p
+Диск /dev/sda: 111,79 GiB, 120034123776 байт, 234441648 секторов
+Disk model: SPCC Solid State
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: gpt
+Идентификатор диска: CD9DB987-8550-BA4D-829F-0C84D2A388F5
+
+Устр-во    начало     Конец   Секторы Размер Тип
+/dev/sda1    2048 234441614 234439567 111,8G Файловая система Linux
+
+Filesystem/RAID signature on partition 1 will be wiped.
+
+Команда (m для справки): w
+Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Синхронизируются диски.
+
+
+sudo fdisk /dev/sdc
+
+Команда (m для справки): g
+Created a new GPT disklabel (GUID: 0C5BE8D1-382F-3A4F-B3EA-8003BC9DC04B).
+
+Команда (m для справки): p
+Диск /dev/sdc: 232,89 GiB, 250059350016 байт, 488397168 секторов
+Disk model: ST3250410AS
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: gpt
+Идентификатор диска: 0C5BE8D1-382F-3A4F-B3EA-8003BC9DC04B
+
+Команда (m для справки): n
+Номер раздела (1-128, default 1):
+Первый сектор (2048-488397134, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-488397134, default 488397134): +256M
+
+Создан новый раздел 1 с типом 'Linux filesystem' и размером 256 MiB.
+Partition #1 contains a vfat signature.
+
+Do you want to remove the signature? [Y] Да/[N] Нет: y
+
+The signature will be removed by a write command.
+
+Команда (m для справки): t
+Выбранный раздел 1
+Partition type or alias (type L to list all): 1
+Тип раздела 'Linux filesystem' изменен на 'EFI System'.
+
+Команда (m для справки): n
+Номер раздела (2-128, default 2):
+Первый сектор (526336-488397134, default 526336):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (526336-488397134, default 488397134):
+
+Создан новый раздел 2 с типом 'Linux filesystem' и размером 232,6 GiB.
+Partition #2 contains a btrfs signature.
+
+Do you want to remove the signature? [Y] Да/[N] Нет: y
+
+The signature will be removed by a write command.
+
+Команда (m для справки): p
+Диск /dev/sdc: 232,89 GiB, 250059350016 байт, 488397168 секторов
+Disk model: ST3250410AS
+Единицы: секторов по 1 * 512 = 512 байт
+Размер сектора (логический/физический): 512 байт / 512 байт
+Размер I/O (минимальный/оптимальный): 512 байт / 512 байт
+Тип метки диска: gpt
+Идентификатор диска: 0C5BE8D1-382F-3A4F-B3EA-8003BC9DC04B
+
+Устр-во    начало     Конец   Секторы Размер Тип
+/dev/sdc1    2048    526335    524288   256M EFI
+/dev/sdc2  526336 488397134 487870799 232,6G Файловая система Linux
+
+Filesystem/RAID signature on partition 1 will be wiped.
+Filesystem/RAID signature on partition 2 will be wiped.
+
+Команда (m для справки): w
+Таблица разделов была изменена.
+Вызывается ioctl() для перечитывания таблицы разделов.
+Синхронизируются диски.
+
+
+sudo blkid
+/dev/loop0: TYPE="squashfs"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: PARTUUID="84deb0a6-a007-8640-850b-0c96246466cb"
+/dev/sdc2: PARTUUID="11d09def-3415-2c4f-8ed5-ebb82f355ba4"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/sda1: PARTUUID="aeb59b28-51bd-a14c-a0e8-cd368f60ab42"
+/dev/sdh3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+
+Форматирую root:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Oextref,no-holes,skinny-metadata /dev/sda1
+btrfs-progs v5.16.2
+See http://btrfs.wiki.kernel.org for more information.
+
+Performing full device TRIM /dev/sda1 (111.79GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+this does not affect your deployments:
+- DUP for metadata (-m dup)
+- enabled no-holes (-O no-holes)
+- enabled free-space-tree (-R free-space-tree)
+
+Label:              ROOTFS
+UUID:               f9c3db28-8259-44e4-8234-ad909b3f69ac
+Node size:          16384
+Sector size:        4096
+Filesystem size:    111.79GiB
+Block group profiles:
+Data:             single            8.00MiB
+Metadata:         DUP               1.00GiB
+System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes
+Runtime features:   free-space-tree
+Checksum:           blake2
+Number of devices:  1
+Devices:
+ID        SIZE  PATH
+1   111.79GiB  /dev/sda1
+
+
+Форматирую EFI:
+sudo mkfs.fat -c -F32 -nEFI  -S1024 -v /dev/sdc1
+mkfs.fat 4.2 (2021-01-31)
+/dev/sdc1 has 255 heads and 63 sectors per track,
+hidden sectors 0x0800;
+logical sector size is 1024,
+using 0xf8 media descriptor, with 262143 sectors;
+drive number 0x80;
+filesystem has 2 32-bit FATs and 1 sector per cluster.
+FAT size is 1016 sectors, and provides 260079 clusters.
+There are 32 reserved sectors.
+Volume ID is b2e05833, volume label EFI.
+Searching for bad blocks
+
+
+Форматирую HOME:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LHOMEFS -Oextref,no-holes,skinny-metadata /dev/sdc2
+btrfs-progs v5.19.1
+See http://btrfs.wiki.kernel.org for more information.
+
+NOTE: several default settings have changed in version 5.15, please make sure
+this does not affect your deployments:
+- DUP for metadata (-m dup)
+- enabled no-holes (-O no-holes)
+- enabled free-space-tree (-R free-space-tree)
+
+Label:              HOMEFS
+UUID:               4589f2b7-dc7d-4a48-be1f-372c492289b8
+Node size:          16384
+Sector size:        4096
+Filesystem size:    232.63GiB
+Block group profiles:
+Data:             single            8.00MiB
+Metadata:         DUP               1.00GiB
+System:           DUP               8.00MiB
+SSD detected:       no
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes
+Runtime features:   free-space-tree
+Checksum:           blake2
+Number of devices:  1
+Devices:
+ID        SIZE  PATH
+1   232.63GiB  /dev/sdc2
+
+
+Создаём подтома в свежих ФС:
+ROOTFS:
+
+sudo mkdir /mnt/debian
+
+[altlinux@localhost ~]$ sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,clear_cache,space_cache --uuid f9c3db28-8259-44e4-8234-ad909b3f69ac /mnt/debian
+mount: /dev/sda1 mounted on /mnt/debian.
+
+sudo btrfs subvolume show /mnt/debian
+/
+Name:                   <FS_TREE>
+UUID:                   e4ec6052-9609-417d-a85e-265edf62d839
+Parent UUID:            -
+Received UUID:          -
+Creation time:          2023-02-20 21:24:00 +0300
+Subvolume ID:           5
+Generation:             5
+Gen at creation:        0
+Parent ID:              0
+Top level ID:           0
+Flags:                  -
+Send transid:           0
+Send time:              2023-02-20 21:24:00 +0300
+Receive transid:        0
+Receive time:           -
+Snapshot(s):
+
+Для того, чтобы в архивных снимках отсутствовали временные файлы и логи создаю подтома (tmp, var):
+
+sudo btrfs subvolume create /mnt/debian/@tmp
+Create subvolume '/mnt/debian/@tmp'
+sudo btrfs subvolume show /mnt/debian/@tmp
+@tmp
+Name:                   @tmp
+UUID:                   0a9aac95-2733-654d-9595-3e99174d5f84
+Parent UUID:            -
+Received UUID:          -
+Creation time:          2023-02-20 21:48:45 +0300
+Subvolume ID:           257
+Generation:             9
+Gen at creation:        9
+Parent ID:              5
+Top level ID:           5
+Flags:                  -
+Send transid:           0
+Send time:              2023-02-20 21:48:45 +0300
+Receive transid:        0
+Receive time:           -
+Snapshot(s):
+
+sudo btrfs subvolume create /mnt/debian/@var
+Create subvolume '/mnt/debian/@var'
+sudo btrfs subvolume create /mnt/debian/@var
+Create subvolume '/mnt/debian/@var'
+[altlinux@localhost ~]$ sudo btrfs subvolume show /mnt/debian/@var
+@var
+Name:                   @var
+UUID:                   63a78e67-7d95-7e46-93b0-ad44ea501dbd
+Parent UUID:            -
+Received UUID:          -
+Creation time:          2023-02-20 21:49:48 +0300
+Subvolume ID:           258
+Generation:             10
+Gen at creation:        10
+Parent ID:              5
+Top level ID:           5
+Flags:                  -
+Send transid:           0
+Send time:              2023-02-20 21:49:48 +0300
+Receive transid:        0
+Receive time:           -
+Snapshot(s):
+
+sudo btrfs subvolume create /mnt/debian/@
+Create subvolume '/mnt/debian/@'
+sudo btrfs subvolume show /mnt/debian/@
+@
+Name:                   @
+UUID:                   7c9cc546-634e-4a4b-ae2d-106282edeec7
+Parent UUID:            -
+Received UUID:          -
+Creation time:          2023-02-20 21:50:39 +0300
+Subvolume ID:           259
+Generation:             11
+Gen at creation:        11
+Parent ID:              5
+Top level ID:           5
+Flags:                  -
+Send transid:           0
+Send time:              2023-02-20 21:50:39 +0300
+Receive transid:        0
+Receive time:           -
+Snapshot(s):
+
+sudo btrfs subvolume create /mnt/debian/@swap
+Create subvolume '/mnt/debian/@swap'
+sudo btrfs subvolume show /mnt/debian/@swap
+@swap
+Name:                   @swap
+UUID:                   d64870f2-6cdb-b545-828e-a73c283ab3d8
+Parent UUID:            -
+Received UUID:          -
+Creation time:          2023-02-20 21:51:12 +0300
+Subvolume ID:           260
+Generation:             12
+Gen at creation:        12
+Parent ID:              5
+Top level ID:           5
+Flags:                  -
+Send transid:           0
+Send time:              2023-02-20 21:51:12 +0300
+Receive transid:        0
+Receive time:           -
+Snapshot(s):
+
+Включаем сжатие по умолчанию везде:
+sudo btrfs property set /mnt/debian compression lzo
+sudo btrfs property set /mnt/debian/@tmp compression lzo
+sudo btrfs property set /mnt/debian/@var compression lzo
+sudo btrfs property set /mnt/debian/@ compression lzo
+sudo btrfs property set /mnt/debian/@swap compression none
+
+Создаём файл подкачки:
+sudo chattr +C /mnt/debian/@swap
+chattr: Недопустимый аргумент while setting flags on /mnt/debian/@swap
+
+sudo truncate -s 0 /mnt/debian/@swap/swapfile
+sudo chattr +C /mnt/debian/@swap/swapfile
+chattr: Недопустимый аргумент while setting flags on /mnt/debian/@swap/swapfile
+
+sudo fallocate -l 33G /mnt/debian/@swap/swapfile
+sudo chmod 0600 /mnt/debian/@swap/swapfile
+
+
+
+Я предлагаю попробовать другой драйвер вместе. Во-первых, удалите старый неисправный драйвер:
+
+sudo apt purge rtl8812au-dkms
+Далее давайте установим более новый драйвер:
+
+git clone https://github.com/morrownr/8821au-20210708.git
+cd 8821au-20210708
+sudo ./install-driver.sh
+
+
+
+
+DKMS
+This driver can be installed using [DKMS]. This is a system which will automatically recompile and install a kernel module when a new kernel gets installed or updated. To make use of DKMS, install the dkms package, which on Debian (based) systems is done like this:
+
+$ sudo apt-get install dkms
+Download
+$ git clone -b v5.6.4.2 https://github.com/aircrack-ng/rtl8812au.git
+cd rtl*
+Installation of Driver
+In order to install the driver open a terminal in the directory with the source code and execute the following command:
+
+$ sudo make dkms_install

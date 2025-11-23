@@ -1,0 +1,78 @@
+[altlinux@localhost BIG_DATA]$ sudo blkid
+/dev/loop0: TYPE="squashfs"
+/dev/sda1: UUID="28O1vo-22Di-WjFE-7xFV-rmZv-A2Nq-tYpyEh" TYPE="LVM2_member"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: LABEL="HOME" UUID="65106a20-c9f1-4936-b346-e6c56e3df595" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdd1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdd2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/mapper/alt-swap: UUID="5e5d78cc-ca13-418b-bd4d-0e0170cf3616" TYPE="swap"
+/dev/mapper/alt-root: UUID="a77bb22e-4a49-4615-8c2a-a9a94205197f" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdd3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+ROOTFS /dev/sda
+HOME   /dev/sdc
+
+/dev/sda1 256M EFI
+/dev/sda2 111,5G root
+
+# Форматирую  ROOTFS
+
+mkfs.ext4 /dev/sda2 -v -b1024  -eremount-ro -Elazy_itable_init=1,lazy_journal_init=1,discard -LROOTFS -m5 -text4 -O 64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,has_journal,huge_file,large_file,resize_inode,uninit_bg,metadata_csum,sparse_super -Uf0c4f788-49fd-6346-a71c-410d406b1d78
+
+tune2fs /dev/sda2 -c1 -eremount-ro -i1w -ojournal_data,discard
+
+
+# Форматирую HOME
+
+mkfs.ext4 /dev/sdc1 -v -b1024 -eremount-ro -Elazy_itable_init=1,lazy_journal_init=1 -LHOME -m0 -text4 -O64bit,dir_index,dir_nlink,ext_attr,extent,extra_isize,filetype,flex_bg,has_journal,inline_data,huge_file,large_dir,large_file,quota,resize_inode,uninit_bg,metadata_csum,sparse_super -U7984ca41-1715-4cc1-bf03-2eb3d08cbe3e
+
+tune2fs /dev/sdc1 -c3 -eremount-ro -i1w -ouser_xattr,acl,journal_data
+
+# Монтирую
+
+mount -Uf0c4f788-49fd-6346-a71c-410d406b1d78 /mnt/gentoo -o defaults,auto,journal_checksum,i_version,atime,diratime,discard,suid,exec,rw,dev,errors=remount-ro -t ext4 -v
+
+mkdir gentoo/home
+
+mount -U7984ca41-1715-4cc1-bf03-2eb3d08cbe3e /mnt/gentoo/home -o defaults,auto,journal_checksum,i_version,atime,diratime,nodev,nosuid,noexec,errors=remount-ro -t ext4 -v
+
+mkdir gentoo/home/.portage
+mkdir gentoo/home/.portage/distfiles
+mkdir gentoo/home/.portage/binpkgs
+
+# Создаю файл подкачик
+
+fallocate -l 17G gentoo/swapfile
+chmod 600 gentoo/swapfile
+mkswap gentoo/swapfile
+swapon gentoo/swapfile
+
+
+# Извлекаем базовую систему из stage3
+
+tar xpvf /media/BIG_DATA/gentoo/stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner
+
+# Настроил make.conf
+
+cp --dereference /etc/resolv.conf /mnt/gentoo/etc/
+
+mount --types proc /proc /mnt/gentoo/proc
+mount --rbind /sys /mnt/gentoo/sys
+mount --make-rslave /mnt/gentoo/sys
+mount --rbind /dev /mnt/gentoo/dev
+mount --make-rslave /mnt/gentoo/dev
+mount --bind /run /mnt/gentoo/run
+mount --make-slave /mnt/gentoo/run
+
+test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
+mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
+chmod 1777 /dev/shm /run/shm
+
+mount --bind /mnt/gentoo/var/cache/distfiles /mnt/gentoo/home/.portage/distfiles
+mount --bind /mnt/gentoo/var/cache/binpkgs /mnt/gentoo/home/.portage/binpkgs
+
+chroot /mnt/gentoo /bin/bash
+source /etc/profile && export PS1="{chr0o+} ${PS1}"
+
+echo "Europe/Moscow" > /etc/timezone
+

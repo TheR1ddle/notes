@@ -1,0 +1,43 @@
+xfce-base/xfce4-meta archive editor image media upower search remote-fs
+x11-misc/colord extra-print-profiles
+
+# required by x11-libs/gtk+-3.24.48::gentoo[colord]
+# required by x11-libs/gtksourceview-4.8.4-r2::gentoo
+# required by app-editors/mousepad-0.6.5::gentoo
+# required by xfce-base/xfce4-meta-4.20::gentoo[editor]
+# required by xfce-base/xfce4-meta (argument)
+>=x11-misc/colord-1.4.7-r1 abi_x86_32
+# required by x11-misc/colord-1.4.7-r1::gentoo
+# required by x11-libs/gtk+-3.24.48::gentoo[colord]
+# required by x11-libs/gtksourceview-4.8.4-r2::gentoo
+# required by app-editors/mousepad-0.6.5::gentoo
+# required by xfce-base/xfce4-meta-4.20::gentoo[editor]
+# required by xfce-base/xfce4-meta (argument)
+>=dev-db/sqlite-3.49.1 abi_x86_32
+# required by x11-misc/colord-1.4.7-r1::gentoo
+# required by x11-libs/gtk+-3.24.48::gentoo[colord]
+# required by x11-libs/gtksourceview-4.8.4-r2::gentoo
+# required by app-editors/mousepad-0.6.5::gentoo
+# required by xfce-base/xfce4-meta-4.20::gentoo[editor]
+# required by xfce-base/xfce4-meta (argument)
+>=dev-libs/libgusb-0.4.9 abi_x86_32
+# required by dev-libs/libgusb-0.4.9::gentoo
+# required by x11-misc/colord-1.4.7-r1::gentoo
+# required by x11-libs/gtk+-3.24.48::gentoo[colord]
+# required by x11-libs/gtksourceview-4.8.4-r2::gentoo
+# required by app-editors/mousepad-0.6.5::gentoo
+# required by xfce-base/xfce4-meta-4.20::gentoo[editor]
+# required by xfce-base/xfce4-meta (argument)
+>=dev-libs/json-glib-1.10.6 abi_x86_32
+# required by media-plugins/gst-plugins-meta-1.24.11::gentoo[taglib]
+# required by xfce-base/tumbler-4.20.0::gentoo[gstreamer]
+# required by xfce-base/xfce4-meta-4.20::gentoo
+# required by xfce-base/xfce4-meta (argument)
+>=media-plugins/gst-plugins-taglib-1.24.11 abi_x86_32
+# required by media-plugins/gst-plugins-taglib-1.24.11::gentoo
+# required by media-plugins/gst-plugins-meta-1.24.11::gentoo[taglib]
+# required by xfce-base/tumbler-4.20.0::gentoo[gstreamer]
+# required by xfce-base/xfce4-meta-4.20::gentoo
+# required by xfce-base/xfce4-meta (argument)
+>=media-libs/taglib-2.1 abi_x86_32
+

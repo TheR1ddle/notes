@@ -1,0 +1,44 @@
+# Bullseye
+
+deb http://mirror.yandex.ru/debian/ bullseye main contrib non-free
+#deb-src https://mirror.yandex.ru/debian/ stretch main contrib non-free
+
+deb http://mirror.yandex.ru/debian/ bullseye-updates main contrib non-free
+#deb-src https://mirror.yandex.ru/debian/ stretch-updates main contrib non-free
+
+deb http://security.debian.org/debian-security/ bullseye-security/updates main contrib non-free
+#deb-src http://security.debian.org/debian-security/ bullseye-updates main contrib non-free
+
+deb https://mirror.yandex.ru/debian/ bullseye-backports main contrib non-free
+#deb-src https://mirror.yandex.ru/debian/ bullseye-backports main contrib non-free
+
+deb https://mirror.yandex.ru/debian/ bullseye-proposed-updates main contrib non-free
+#deb-src https://mirror.yandex.ru/debian/ bullseye-proposed-updates main contrib non-free
+
+# MULTIMEDIA
+# wget http://www.deb-multimedia.org/pool/main/d/deb-multimedia-keyring/deb-multimedia-keyring_2016.8.1_all.deb && dpkg -i deb-multimedia-keyring_2016.8.1_all.deb
+
+#deb https://mirror.yandex.ru/debian-multimedia/ bullseye main contrib non-free
+#deb-src https://mirror.yandex.ru/debian-multimedia/ stretch main contrib non-free
+
+#deb https://mirror.yandex.ru/debian-multimedia/ bullseye-backports main contrib non-free
+#deb-src https://mirror.yandex.ru/debian-multimedia/ stretch-backports main contrib non-free
+
+
+###Steam
+# apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F24AEA9FB05498B7
+#deb http://repo.steampowered.com/steam/ precise steam
+
+###TOR
+# apt-key adv --keyserver ha.pool.sks-keyservers.net --recv-keys 74A941BA219EC810
+#deb http://deb.torproject.org/torproject.org stable main
+#deb-src http://deb.torproject.org/torproject.org stable main
+
+###Virtualbox
+# wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+# wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+#deb http://download.virtualbox.org/virtualbox/debian bullseye contrib
+
+###Wine
+# apt-key adv --keyserver ha.pool.sks-keyservers.net --recv-keys 818A435C5FCBF54A
+#deb https://dl.winehq.org/wine-builds/debian/ bullseye main

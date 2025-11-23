@@ -1,0 +1,815 @@
+[altlinux@localhost ~]$ sudo blkid
+/dev/loop0: TYPE="squashfs"
+/dev/sda1: UUID="D5A7-1283" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="885ea3ea-70b0-014c-9bd6-9a3b2067b5d8"
+/dev/sda2: LABEL="ROOTFS" UUID="f0c4f788-49fd-6346-a71c-410d406b1d78" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="29eda293-8700-de46-a44a-7bc32b7258f9"
+/dev/sdb1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sdc1: LABEL="HOME" UUID="7984ca41-1715-4cc1-bf03-2eb3d08cbe3e" BLOCK_SIZE="1024" TYPE="ext4" PARTUUID="1e6df15a-70ce-ba4f-acb8-ecba2ccced4a"
+/dev/sdi1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdi2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/sdi3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+На диске /dev/sdc создал раздел EFI и раздел для HOME
+Устр-во    начало     Конец   Секторы Размер Тип
+/dev/sdc1    2048    526335    524288   256M EFI
+/dev/sdc2  526336 488397134 487870799 232,6G Файловая система Linux
+
+Форматирование раздела EFI:
+sudo mkfs.fat -c -F32 -nEFI  -S1024 -v /dev/sdc1
+
+На SSD (/dev/sda) создал цельный раздел для корневой ФС:
+Устр-во    начало     Конец   Секторы Размер Тип
+/dev/sda1    2048 234441614 234439567 111,8G Файловая система Linux
+
+/dev/loop0: TYPE="squashfs"
+/dev/sdb1: LABEL_FATBOOT="EFI" LABEL="EFI" UUID="7F8E-0467" BLOCK_SIZE="1024" TYPE="vfat" PARTUUID="1e3ff0fd-1ee2-ad44-90a4-d0d889decacb"
+/dev/sdb2: PARTUUID="0dc8d96a-a87e-864e-8613-bc8dbf670d8e"
+/dev/sdc1: LABEL="BIG_DATA" UUID="d085cc1b-a37d-477b-b6ea-0b70cd40664d" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="fde00aa2-afd6-1648-a823-9a70ad579584"
+/dev/sda1: PARTUUID="03b648b7-8fcd-624e-91ce-28c2611ffd8c"
+/dev/sdh1: BLOCK_SIZE="2048" UUID="2022-05-04-09-36-31-00" LABEL="ALT Workstation K 10.0 x86_64" TYPE="iso9660" PARTLABEL="ISO9660" PARTUUID="57681b45-f160-4331-94f4-0b3c4e0a0e66"
+/dev/sdh2: SEC_TYPE="msdos" LABEL_FATBOOT="El Torito" LABEL="El Torito" UUID="C3A1-62BE" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="Appended2" PARTUUID="57681b45-f160-4331-94f7-0b3c4e0a0e66"
+/dev/sdh3: PARTLABEL="Gap1" PARTUUID="57681b45-f160-4331-94f6-0b3c4e0a0e66"
+
+Узнать размер страницы памяти:
+[altlinux@localhost ~]$ getconf PAGE_SIZE
+4096
+
+
+Форматирую root:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LROOTFS -Oextref,no-holes,skinny-metadata /dev/sda1
+Performing full device TRIM /dev/sda1 (111.79GiB) ...
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              ROOTFS
+UUID:               ba03c801-a8ea-4cc8-bd4d-a29449d371c0
+Node size:          16384
+Sector size:        4096
+Filesystem size:    111.79GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       yes
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes
+Runtime features:   free-space-tree
+Checksum:           blake2
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH
+    1   111.79GiB  /dev/sda1
+
+
+Форматирую HOME:
+sudo mkfs.btrfs --checksum blake2 --data single --metadata dup --verbose -LHOMEFS -Oextref,no-holes,skinny-metadata  /dev/sdb2
+NOTE: several default settings have changed in version 5.15, please make sure
+      this does not affect your deployments:
+      - DUP for metadata (-m dup)
+      - enabled no-holes (-O no-holes)
+      - enabled free-space-tree (-R free-space-tree)
+
+Label:              HOMEFS
+UUID:               cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5
+Node size:          16384
+Sector size:        4096
+Filesystem size:    232.63GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         DUP               1.00GiB
+  System:           DUP               8.00MiB
+SSD detected:       no
+Zoned device:       no
+Incompat features:  extref, skinny-metadata, no-holes
+Runtime features:   free-space-tree
+Checksum:           blake2
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH
+    1   232.63GiB  /dev/sdb2
+
+
+Создаём подтома в свежих ФС:
+ROOTFS:
+[altlinux@localhost mnt]$ sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/gentoo
+
+[altlinux@localhost mnt]$ sudo btrfs subvolume show /mnt/gentoo
+/
+        Name:                   <FS_TREE>
+        UUID:                   8b194013-cb54-42a0-93ec-360e47e685f2
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 14:04:30 +0300
+        Subvolume ID:           5
+        Generation:             7
+        Gen at creation:        0
+        Parent ID:              0
+        Top level ID:           0
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 14:04:30 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+
+Для того, чтобы в архивных снимках отсутствовали временные файлы и логи создаю подтома (tmp, var):
+[altlinux@localhost mnt]$ sudo btrfs subvolume create /mnt/gentoo/tmp
+[altlinux@localhost mnt]$ sudo btrfs subvolume show /mnt/gentoo/tmp
+tmp
+        Name:                   tmp
+        UUID:                   0d8e65ed-c1c7-af45-86a9-5726e59f0a21
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:00:04 +0300
+        Subvolume ID:           256
+        Generation:             9
+        Gen at creation:        9
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:00:04 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+[altlinux@localhost mnt]$ sudo btrfs subvolume create /mnt/gentoo/var
+[altlinux@localhost mnt]$ sudo btrfs subvolume show /mnt/gentoo/var
+var
+        Name:                   var
+        UUID:                   9da02e77-228d-5546-bce7-0b38f237c59f
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:00:12 +0300
+        Subvolume ID:           257
+        Generation:             10
+        Gen at creation:        10
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:00:12 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+[altlinux@localhost mnt]$ sudo btrfs subvolume create /mnt/gentoo/root
+[altlinux@localhost mnt]$ sudo btrfs subvolume show /mnt/gentoo/root
+root
+        Name:                   root
+        UUID:                   25914740-5afc-9e4a-aaeb-b9bb87716710
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:49:37 +0300
+        Subvolume ID:           278
+        Generation:             34
+        Gen at creation:        33
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:49:37 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+
+[altlinux@localhost mnt]$ sudo btrfs subvolume create /mnt/gentoo/swap
+[altlinux@localhost mnt]$ sudo btrfs subvolume show /mnt/gentoo/swap
+swap
+        Name:                   swap
+        UUID:                   4a27c0ca-cef3-414a-8518-dc06adabab4f
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:05:16 +0300
+        Subvolume ID:           258
+        Generation:             14
+        Gen at creation:        12
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:05:16 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+
+
+Включаем сжатие по умолчанию везде:
+sudo btrfs property set /mnt/gentoo compression lzo
+sudo btrfs property set /mnt/gentoo/tmp compression lzo
+sudo btrfs property set /mnt/gentoo/var compression lzo
+sudo btrfs property set /mnt/gentoo/root compression lzo
+sudo btrfs property set /mnt/gentoo/swap compression none
+
+
+Создаём файл подкачки:
+sudo chattr +C /mnt/gentoo/swap
+sudo truncate -s 0 /mnt/gentoo/swap/swapfile
+sudo chattr +C /mnt/gentoo/swap/swapfile
+sudo fallocate -l 17G /mnt/gentoo/swap/swapfile
+sudo chmod 0600 /mnt/gentoo/swap/swapfile
+
+HOMEFS:
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache  --uuid cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /mnt/gentoo
+
+sudo btrfs subvolume create /mnt/gentoo/distfiles
+sudo btrfs subvolume show /mnt/gentoo/distfiles
+distfiles
+        Name:                   distfiles
+        UUID:                   de3c7197-49c4-af44-b407-b3b3fa3a1fad
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:57:45 +0300
+        Subvolume ID:           257
+        Generation:             9
+        Gen at creation:        9
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:57:45 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+sudo btrfs subvolume create /mnt/gentoo/binpkgs
+sudo btrfs subvolume show /mnt/gentoo/binpkgs
+binpkgs
+        Name:                   binpkgs
+        UUID:                   9376dd20-3933-a84e-8676-daeaaf177312
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:57:57 +0300
+        Subvolume ID:           258
+        Generation:             10
+        Gen at creation:        10
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:57:57 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+sudo btrfs subvolume create /mnt/gentoo/home
+sudo btrfs subvolume show /mnt/gentoo/home
+home
+        Name:                   home
+        UUID:                   0c15cbca-153b-634c-a96a-c9134f92d0d8
+        Parent UUID:            -
+        Received UUID:          -
+        Creation time:          2023-01-04 15:58:05 +0300
+        Subvolume ID:           259
+        Generation:             11
+        Gen at creation:        11
+        Parent ID:              5
+        Top level ID:           5
+        Flags:                  -
+        Send transid:           0
+        Send time:              2023-01-04 15:58:05 +0300
+        Receive transid:        0
+        Receive time:           -
+        Snapshot(s):
+
+sudo btrfs property set /mnt/gentoo/distfiles compression lzo
+sudo btrfs property set /mnt/gentoo/binpkgs compression lzo
+sudo btrfs property set /mnt/gentoo/home compression lzo
+
+
+Монтирую всю систему:
+
+sudo mount --types btrfs --verbose --options defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/gentoo
+
+sudo mkdir /mnt/gentoo/tmp
+sudo mkdir /mnt/gentoo/var
+sudo mkdir /mnt/gentoo/swap
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/tmp  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/gentoo/tmp
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/var  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/gentoo/var
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,nodatacow,nodatasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/swap  --uuid ba03c801-a8ea-4cc8-bd4d-a29449d371c0 /mnt/gentoo/swap
+
+ДОБАВИТЬ к команде EMERGE в make.conf опцию "--usepkg" для использования моих бинарных пакетов в случае переустановки без изменений
+BINPKG_FORMAT = "gpkg"
+
+sudo mkdir /mnt/gentoo/var/cache
+sudo mkdir /mnt/gentoo/var/cache/distfiles
+sudo mkdir /mnt/gentoo/var/cache/binpkgs
+sudo mkdir /mnt/gentoo/home
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,exec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/home  --uuid cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /mnt/gentoo/home
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/distfiles  --uuid cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /mnt/gentoo/var/cache/distfiles
+
+sudo mount --types btrfs --verbose --options defaults,nodev,diratime,noexec,iversion,mand,relatime,lazytime,nosuid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,treelog,space_cache,subvol=/binpkgs  --uuid cf60bbe5-300a-4b6c-a9d6-f569a3e5edf5 /mnt/gentoo/var/cache/binpkgs
+
+sudo mkswap /mnt/gentoo/swap/swapfile
+Setting up swapspace version 1, size = 17 GiB (18253606912 bytes)
+без метки, UUID=f37e49b1-f58c-4fa3-a47d-ddd52eb4b213
+
+Setting up swapspace version 1, size = 33 GiB (35433476096 bytes)
+без метки, UUID=b24d959a-88db-42dc-81ee-475be52d40bf
+
+sudo swapon /mnt/gentoo/swap/swapfile
+
+sudo mkdir /mnt/gentoo/mnt/BigData
+sudo mkdir /mnt/gentoo/mnt/NanoBrother
+
+sudo mount  --verbose --options defaults,discard,fat=32,nodev --uuid 7F8E-0467 /mnt/gentoo/boot/efi
+
+
+Распаковываю stage3 и устанавливаю систему:
+
+cd /mnt/gentoo
+ls
+home  swap  tmp  usr  var
+sudo tar xpvf /run/media/altlinux/BIG_DATA/gentoo/stage3-amd64-desktop-systemd-20230101T164658Z.tar.xz --xattrs-include='*.*' --numeric-owner
+
+Настройка репозитория ebuild-файлов Gentoo
+sudo mkdir --parents /mnt/gentoo/etc/portage/repos.conf
+sudo cp /mnt/gentoo/usr/share/portage/config/repos.conf /mnt/gentoo/etc/portage/repos.conf/gentoo.conf
+
+Подготовка к chroot:
+
+sudo cp --dereference /etc/resolv.conf /mnt/gentoo/etc/
+
+sudo mount --verbose --types proc /proc /mnt/gentoo/proc && sudo mount --verbose --rbind /sys /mnt/gentoo/sys && sudo mount --verbose --make-rslave /mnt/gentoo/sys && sudo mount --verbose --rbind /dev /mnt/gentoo/dev && sudo mount --verbose --make-rslave /mnt/gentoo/dev && sudo mount --verbose --bind /run /mnt/gentoo/run && sudo mount --verbose --make-slave /mnt/gentoo/run
+
+sudo test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
+sudo mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
+sudo chmod 1777 /dev/shm /run/shm
+
+sudo cp "/run/media/altlinux/BIG_DATA/gentoo/gentoo(03.01.23)/kazak.sh" /mnt/gentoo/etc/bash/bashrc.d/
+
+sudo chroot /mnt/gentoo /bin/bash
+source /etc/profile
+export PS1="{chr0o+} ${PS1}"
+
+emerge-webrsync
+emerge --sync
+
+
+Смешиваем профили для получения нужного гибрида
+nano /etc/portage/repos.conf/local.conf
+ Пишем в файле:
+ [local]
+ # 'eselect repository' default location
+ location = /var/db/repos/local
+cd /var/db/repos
+mkdir local
+cd local
+mkdir profiles
+nano profiles/repo_name
+ Пишем в файле:
+ local
+mkdir metadata
+nano metadata/layout.conf
+ Пишем в файле:
+ # Slave repository rather than stand-alone
+ masters = gentoo
+ profile-formats = portage-2
+cd profiles
+mkdir hardened-selinux-systemd-gnome && echo 7 > hardened-selinux-systemd-gnome/eapi
+
+env-update && source /etc/profile
+emerge  gentoolkit fakeroot
+
+Пересобрал gcc
+Ещё нужно пересобрать: sys-devel/binutils-config sys-devel/gcc-config sys-devel/binutils sys-libs/glibc
+
+Список нужных firmware:
+sys-kernel/linux-firmware sys-firmware/bluez-firmware
+gnome-extra/gnome-firmware
+
+Устанавливаю ядро sys-kernel/pf-sources
+cd /usr/src/linux
+make menuconfig
+
+Processor type and features  --->
+        [*] x86 CPU resource control support
+        [*] AMD ACPI2Platform devices support
+        Processor family (AMD-Native optimizations autodetected by the compiler)  --->
+        (12) Maximum number of CPUs
+        [ ]   Intel MCE features
+        Performance monitoring  --->
+                < > Intel uncore performance events
+                < > Intel cstate performance events
+                <*> AMD Processor Power Reporting Mechanism
+                [*] AMD Zen3 Branch Sampling support
+        [ ]   Intel microcode loading support
+        [*] AMD Secure Memory Encryption (SME) support
+        [*] Indirect Branch Tracking
+        TSX enable mode (auto)  --->
+        [*] Built-in kernel command line
+        ()    Built-in kernel command string (NEW) ВВЕСТИ СТРОКУ С ПОДДЕРЖКОЙ systemd и загрузкой из swap
+        [*] Supported processor vendors  --->
+        [*] MTRR (Memory Type Range Register) support
+Binary Emulations  --->
+        [*] x32 ABI for 64-bit mode
+-*- Enable the block layer  --->
+        [*]   Block layer SG support v4 helper lib
+        Partition Types  --->
+                [*] Advanced partition selection
+        IO Schedulers  --->
+                <*> BFQ I/O scheduler
+                [*]   BFQ hierarchical scheduling support
+Device Drivers  --->
+        [*] Network device support  --->
+                <*>   PPP (point-to-point protocol) support
+                <*>     PPP BSD-Compress compression
+                <*>     PPP Deflate compression
+                <*>     PPP MPPE compression (encryption)
+                <*>     PPP over Ethernet
+                <*>     PPP support for async serial ports
+                <*>     PPP support for sync tty ports
+                [*]   Wireless LAN  --->
+                        <M>     Realtek rtlwifi family of devices  --->
+                                <M>   Realtek RTL8821AE/RTL8812AE Wireless Network Adapter
+                                <M>   Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter
+        [*] Staging drivers  --->
+                <M>   Support for rtllib wireless devices
+                <M>     Support for rtllib CCMP crypto (NEW)
+                <M>     Support for rtllib TKIP crypto (NEW)
+                <M>     Support for rtllib WEP crypto (NEW)
+        HID support  --->
+                [*]   Battery level reporting for HID devices
+                AMD SFH HID Support  --->
+                        <*> AMD Sensor Fusion Hub
+        <*> MMC/SD/SDIO card support  --->
+        [*] USB support (NEW)  --->
+                [*]   USB LED Triggers
+                <*>   USB Wireless Device Management support
+                <*>   USB Serial Converter support  --->
+                        [*]   USB Serial Console device support
+                        [*]   USB Generic Serial Driver
+        Character devices  --->
+                <*> IPMI top-level message handler  ----
+        CEC support  --->
+                [*] HDMI CEC drivers  --->
+        <*> Multimedia support  --->
+                Media device types  --->
+                        [*] Cameras and video grabbers
+                        [*] Platform-specific devices
+                Media drivers  --->
+                        [*] Media USB Adapters  --->
+                                <*>   GSPCA based webcams  --->
+                                        <*>   ZC3XX USB Camera Driver
+                                <*>   USB Video Class (UVC)
+                        [*] Media platform devices (NEW)  --->
+                                [*]   V4L platform devices
+        <*> Sound card support  --->
+                <*>   Advanced Linux Sound Architecture  --->
+                        [*]   USB sound devices (NEW)  --->
+                                <*>   USB Audio/MIDI driver
+        Graphics support  --->
+                <*> /dev/agpgart (AGP Support)  --->
+                        < >   Intel 440LX/BX/GX, I8xx and E7x05 chipset support
+                [*] Laptop Hybrid Graphics - GPU switching support
+                <*> ATI Radeon
+                <*> AMD GPU
+                        ACP (Audio CoProcessor) Configuration  --->
+                                [*] Enable AMD Audio CoProcessor IP support
+                < > Intel 8xx/9xx/G3x/G4x/HD Graphics
+                Frame buffer Devices  --->
+                        <*> Support for frame buffer devices  --->
+                                [*]   Enable firmware EDID
+                               # [*]   VESA VGA graphics support
+                                [*]   EFI-based Framebuffer Support
+                               # <*>   Simple framebuffer support
+                Console display driver support  --->
+                        (160) Initial number of console screen columns
+                        (64) Initial number of console screen rows
+        Firmware Drivers  --->
+                EFI (Extensible Firmware Interface) Support  --->
+                        [*] Reset memory attack mitigation
+File systems  --->
+        <*> Second extended fs support
+        [*]   Ext2 extended attributes
+        [*]     Ext2 POSIX Access Control Lists
+        [*]     Ext2 Security Labels
+        <*> Btrfs filesystem support
+        [*]   Btrfs POSIX Access Control Lists
+        <*> FUSE (Filesystem in Userspace) support
+        <*>   Virtio Filesystem
+        CD-ROM/DVD Filesystems  --->
+                <*> UDF file system support
+        DOS/FAT/EXFAT/NT Filesystems  --->
+                [*] Enable FAT UTF-8 option by default
+                <*> exFAT filesystem support
+                (utf8) Default iocharset for exFAT (NEW)
+                <*> NTFS file system support
+                [ ]   NTFS debugging support (NEW)
+                [*]   NTFS write support
+                <*> NTFS Read-Write file system support
+                [*]   64 bits per NTFS clusters
+                [*]   activate support of external compressions lzx/xpress
+                [*]   NTFS POSIX Access Control Lists
+        [*] Network File Systems (NEW)  --->
+                <*>   SMB3 and CIFS support (advanced network filesystem)
+                [*]     Extended statistics (NEW)
+                [*]     Support legacy servers which use less secure dialects (NEW)
+                [*]     CIFS extended attributes
+                [*]       CIFS POSIX Extensions
+                [*]     Enable CIFS debugging routines (NEW)
+                [*]     DFS feature support
+                [*]     SWN feature support
+                -*- Native language support  --->
+                        <*>   Codepage 855 (Cyrillic)
+                        <*>   Codepage 866 (Cyrillic/Russian)
+                        <*>   Windows CP1250 (Slavic/Central European Languages)
+                        <*>   Windows CP1251 (Bulgarian, Belarusian)
+                        <*>   NLS ISO 8859-5  (Cyrillic)
+                        <*>   NLS KOI8-R (Russian)
+                        <*>   NLS KOI8-U/RU (Ukrainian, Belarusian)
+                        <*>   Codepage maccyrillic
+                <M> UTF-8 normalization and casefolding support
+                <M>   Test UTF-8 normalization support
+Kernel hacking  --->
+        printk and dmesg options  --->
+                [*] Show caller information on printks
+                [*] Show build ID information in stacktraces
+        [ ] Kernel debugging
+            Compile-time checks and compiler options  --->
+                (4096) Warn for stack frames larger than
+                [*] Strip assembler-generated symbols during link
+Gentoo Linux --->
+        Support for init systems, system and service managers  --->
+                [ ] OpenRC, runit and other script based systems and managers
+                [*] systemd
+        [*] Kernel Self Protection Project  ----
+Power management and ACPI options  --->
+        [*] ACPI (Advanced Configuration and Power Interface) Support (NEW)  --->
+                < >   Battery
+                [ ]   Dock
+                <*>   IPMI
+                <*>   Processor Aggregator
+[*] Virtualization (NEW)  --->
+        <M>   Kernel-based Virtual Machine (KVM) support
+        <M>     KVM for AMD processors support
+        [*]     Support for Xen hypercall interface
+Memory Management options  --->
+        [*] Support for paging of anonymous memory (swap) (NEW)  --->
+                [*]   Compressed cache for swap pages
+                Default allocator (zsmalloc)  --->
+        SLAB allocator options  --->
+                [*] Randomize slab freelist
+                [*] Harden slab freelist metadata
+-*- Networking support  --->
+        -*-   Wireless  --->
+                [ ]     enable powersave by default
+Security options  --->
+        [*] Harden memory copies between kernel and userspace
+        [*] Harden common str/mem functions against buffer overflows
+General setup  --->
+        Kernel compression mode (LZO)  --->
+        [*] Automatic process group scheduling
+        [ ] Initial RAM filesystem and RAM disk (initramfs/initrd) support
+        [*] Configure standard kernel features (expert users)  --->
+
+Создаём правило для udev для активации планировщика BFQ
+sudo vim /mnt/gentoo/etc/udev/rules.d/60-scheduler.rules
+ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="bfq"
+
+Строка ядра:
+root=UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 rootfstype=btrfs rootflags=defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root rw resume=/swap/swapfile init=/lib/systemd/systemd scsi_mod.use_blk_mq=1 console=ttyS0,tty1,tty2,tty3,tty4,tty5,tty6,tty7 lsm=selinux
+
+Ядро при сборке ругается: Please enable CONFIG_MTRR and CONFIG_X86_PAT for better performance
+
+
+СПРАВКА
+Посмотреть подробно командную строку процесса: ps -q 1338144 -F | cat
+Изменить приоритет процесса (-20 максимальный, а 19 минимальный): sudo renice -10 -p 15483
+
+Нужно установить: net-wireless/rtl8812au net-print/panasonic-mccgdi-bin media-gfx/panamfs-scan-bin
+net-misc/dhcpcd net-wireless/wpa_supplicant sys-boot/efibootmgr sys-fs/btrfs-progs sys-fs/e2fsprogs sys-kernel/linux-firmware sys-firmware/bluez-firmware app-eselect/eselect-repository dev-lang/rust x11-base/xorg-server gnome-base/gnome dev-util/gnome-builder gnome-extra/gnome-firmware app-office/libreoffice dev-vcs/git app-admin/sudo virtual/wine dev-java/openjdk
+
+games-util/steam-meta net-misc/yandex-disk x11-terms/guake www-client/vivaldi app-editors/neovim
+
+
+Шрифты:
+media-fonts/hack media-fonts/Humor-Sans media-fonts/cantarell media-fonts/clearsans media-fonts/cm-unicode media-fonts/fantasque-sans-mono media-fonts/fonts-meta media-fonts/liberation-fonts
+
+
+emerge -uND @system @world net-wireless/rtl8812au net-print/panasonic-mccgdi-bin media-gfx/panamfs-scan-bin net-misc/dhcpcd net-wireless/wpa_supplicant sys-boot/efibootmgr sys-fs/btrfs-progs sys-fs/e2fsprogs sys-kernel/linux-firmware sys-firmware/bluez-firmware app-eselect/eselect-repository dev-lang/rust x11-base/xorg-server gnome-base/gnome dev-util/gnome-builder gnome-extra/gnome-firmware app-office/libreoffice dev-vcs/git app-admin/sudo virtual/wine net-misc/yandex-disk x11-terms/guake www-client/vivaldi media-fonts/hack media-fonts/Humor-Sans media-fonts/cantarell media-fonts/clearsans media-fonts/cm-unicode media-fonts/fantasque-sans-mono media-fonts/fonts-meta media-fonts/liberation-fonts app-editors/neovim app-editors/neovim-gtk app-arch/rar dev-java/openjdk
+#dev-java/oracle-jdk-bin
+#dev-java/openjdk
+
+Настройка системы:
+hostnamectl hostname BigBrother
+passwd
+systemd-firstboot --prompt --setup-machine-id
+systemctl preset-all --preset-mode=enable-only
+systemctl enable getty@tty1.service
+systemctl enable systemd-timesyncd.service
+systemctl enable dhcpcd
+systemctl enable wpa_supplicant@wlan0
+systemctl enable gdm.service
+efibootmgr --create --disk /dev/sdb --part 1 --label "Gentoo 6.1.0-pf2 hardened systemd" --loader "\efi\Gentoo\bzImage-6.1.0-pf2.efi" --timeout 3
+useradd -m -G users,wheel,audio,video,tty,lp,news,console,cdrom,cdrw,usb,portage,man,lpadmin,scanner,plugdev -s /bin/bash kazak
+passwd kazak
+
+Так не грузился Linux, пробую подругому прописать загрузчик
+efibootmgr --create --disk /dev/sdc --part 1 --label "Gentoo 6.1.0-pf2 hardened systemd" --loader '\efi\Gentoo\bzImage-6.1.0-pf2.efi' --unicode 'root=UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 rootfstype=btrfs rootflags=defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root rw resume=/swap/swapfile init=/lib/systemd/systemd scsi_mod.use_blk_mq=1 console=ttyS0,tty1,tty2,tty3,tty4,tty5,tty6,tty7 lsm=selinux' --timeout 3
+
+[altlinux@localhost ~]$ sudo efibootmgr
+BootCurrent: 0006
+Timeout: 3 seconds
+BootOrder: 0000,0004,0005,0006,0007
+Boot0000* Gentoo 6.1.0-pf2 hardened systemd
+Boot0004* Hard Drive
+Boot0005* CD/DVD Drive
+Boot0006* UEFI: SanDisk Cruzer Fit 1.27, Partition 2
+Boot0007* USB
+
+
+root=UUID=ba03c801-a8ea-4cc8-bd4d-a29449d371c0 rootfstype=btrfs rootflags=defaults,dev,diratime,exec,iversion,mand,relatime,lazytime,suid,rw,acl,barrier,compress=lzo,datacow,datasum,discard=async,fatal_errors=bug,ssd_spread,treelog,space_cache,subvol=/root rw resume=/swap/swapfile init=/lib/systemd/systemd scsi_mod.use_blk_mq=1 console=ttyS0,tty1,tty2,tty3,tty4,tty5,tty6,tty7 lsm=selinux udev fbcon=font:VGA8x16 splash vga=0x31B
+
+
+PARTUUID=03b648b7-8fcd-624e-91ce-28c2611ffd8c ro rootflags=subvol=root
+
+
+btrfs subvolume list -p /
+ID 256 gen 8643 parent 5 top level 5 path tmp
+ID 257 gen 8643 parent 5 top level 5 path var
+ID 258 gen 8525 parent 5 top level 5 path swap
+ID 278 gen 8645 parent 5 top level 5 path root
+ID 322 gen 8524 parent 278 top level 278 path srv
+ID 323 gen 8524 parent 257 top level 257 path var/lib/portables
+ID 324 gen 8524 parent 257 top level 257 path var/lib/machines
+
+
+
+
+
+Серверы DNS-over-TLS
+Позволяют настроить отправку DNS-запросов c использованием протокола TLS для предотвращения перехвата и манипулирования данными DNS.
+
+Адрес сервера DNS	Доменное имя TLS	Сигнатура SPKI	Подключение
+94.140.15.15
+dns.adguard-dns.com
+94.140.14.14
+dns.adguard-dns.com
+185.228.168.9
+security-filter-dns.cleanbrowsing.org
+8.8.8.8
+dns.google
+8.8.4.4
+dns.google
+1.1.1.2
+security.cloudflare-dns.com
+1.0.0.2
+security.cloudflare-dns.com
+149.112.112.112
+dns.quad9.net
+9.9.9.9
+dns.quad9.net
+116.202.176.26
+dot.libredns.gr
+Серверы DNS-over-HTTPS
+Позволяют настроить отправку DNS-запросов по протоколу HTTPS для предотвращения перехвата и манипулирования данными DNS.
+
+Имя сервера DNS	Формат	Сигнатура SPKI	Подключение
+https://dns.adguard-dns.com/dns-query
+https://doh.cleanbrowsing.org/doh/security-filter/
+https://doh.opendns.com/dns-query
+https://dns.google/dns-query
+https://security.cloudflare-dns.com/dns-query
+https://dns.quad9.net/dns-query
+https://doh.libredns.gr/ads
+
+
+
+
+sed -e 's:-[0-9].* \[:-:g' -e 's:\].*: ~amd64:g' -e 's:.*USE\=.*::g' -e 's:\[.*::g' -e ':^\n.*:d' accept_keywords_install >> accept_keywords_sed
+
+Убрать все переводы строк и привести в правильный вид список установленных пакетов
+sed -e 's|.*) ||g' -e 's|-[0-9]*\..*||g' -e 's|-[0-9]*::.*||g' -e 's|-[0-9]*-.*||g' rw.txt | sort | uniq | sed ':a; /$/N; s/\n/ /; ta' >> ./rw.sh
+
+Список запускаемых при загрузке служб: systemctl list-unit-files --type=service
+
+Чтобы заработал звук на PipeWire:
+https://wiki.gentoo.org/wiki/PipeWire
+
+cp /usr/share/pipewire/pipewire.conf /etc/pipewire/pipewire.conf
+
+От пользователя:
+systemctl --user disable --now pulseaudio.socket pulseaudio.service
+systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service
+systemctl --user enable --now pipewire.service
+
+После очистки через emerge --depclean пришлось установить sys-process/numactl, т.к. не работ top
+
+
+Посмотреть список журналов загрузки
+journalctl --list-boots
+
+Посмотреть журнал загрузки №1
+journalctl -b -1
+
+Посмотреть журнал юнита:
+journalctl -u gdm.service
+
+https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs-ru
+
+
+Для выяснения причин проблемы с gdm.service в /etc/gdm/custom.conf раскомментировал строку про отладку
+
+Показать установленные в системе шрифты
+fc-list :lang=ru |grep -i nerd
+
+
+* pipewire-media-session.service is no longer installed. You must switch
+* to wireplumber.service user unit before your next logout/reboot:
+* systemctl --user disable pipewire-media-session.service
+* systemctl --user --force enable wireplumber.service
+
+
+Похоже был нужен dev-util/gi-docgen для пакетов с introspection некоторых, таких как gdk-pixbuf, pango?
+Хотя нет, не помогло :-(
+
+
+
+* If this version of SpamAssassin causes permissions issues
+* with your user configurations or bayes databases, then you
+* may need to set SPAMD_RUN_AS_ROOT=true in your OpenRC service
+* configuration file, or remove the --username and --groupname
+* flags from the SPAMD_OPTS variable in your systemd service
+* configuration file.
+
+Изменить интенсивность использования подкачки
+sudo sysctl vm.swappiness=100
+
+15/02/2023
+
+Пересобрать sys-devel/binutils и переключмить eselect на новый binutils
+Затем пересобрать: sys-devel/binutils-config sys-devel/gcc-config sys-libs/glibc dev-libs/glib dev-libs/isl
+Установить ядро
+Затем пересобрать с обновлением @world за сиключением gcc и пересобранных ранее пакетов
+Вклчючить использование пакетов при обновлении в make.conf
+
+sys-kernel/gentoo-sources
+
+sys-kernel/linux-firmware sys-firmware/bluez-firmware
+gnome-extra/gnome-firmware app-admin/metalog app-eselect/eselect-python sys-process/cronie net-misc/chrony net-misc/dhcpcd sys-boot/grub
+
+emerge -uND @system @world net-wireless/rtl8812au net-print/panasonic-mccgdi-bin media-gfx/panamfs-scan-bin net-misc/dhcpcd net-wireless/wpa_supplicant sys-boot/efibootmgr sys-fs/btrfs-progs sys-fs/e2fsprogs sys-kernel/linux-firmware sys-firmware/bluez-firmware app-eselect/eselect-repository dev-lang/rust x11-base/xorg-server gnome-base/gnome dev-util/gnome-builder gnome-extra/gnome-firmware app-office/libreoffice dev-vcs/git app-admin/sudo net-misc/yandex-disk x11-terms/guake www-client/vivaldi media-fonts/hack media-fonts/Humor-Sans media-fonts/clearsans media-fonts/cm-unicode media-fonts/fantasque-sans-mono media-fonts/fonts-meta media-fonts/liberation-fonts app-editors/neovim app-editors/neovim-gtk app-arch/rar dev-java/openjdk dev-util/tree-sitter-cli nodejs nerd-fonts dev-python/isort dev-python/pynvim app-eselect/eselect-python app-admin/metalog sys-process/cronie net-misc/chrony net-misc/dhcpcd sys-boot/grub dev-python/python-lsp-server app-admin/conky
+
+rc-update add avahi-daemon default
+useradd -m -G users,wheel,audio,video,tty,lp,news,console,cdrom,cdrw,usb,portage,man,lpadmin,scanner,plugdev -s /bin/bash kazak
+
+
+virtual/wine games-util/steam-meta
+
+hardened profile [4]:
+BOOTSTRAP_USE="unicode internal-glib pkg-config split-usr xml python_targets_python3_10 multilib hardened pic xtpax -jit -orc curl_ssl_openssl jpeg ssl unconfined"
+USE="X acl amd64 apng appindicator aptx archive audit bash-completion blake2 boost bzip2 caps cet cli clippy crypt cups custom-cflags dbus dhcpcd djvu dri dv elfutils elogind fatfbcon ffmpeg flickr fontconfig fortran fuse gdbm glade googledrive gphoto2 gpm gsettings gtk-doc gtk3 hardened hash-sysv-compat heif highlight ibus iconv icu idn iptables ipv6 jbig jemalloc jpeg2k kbd lame libass libglvnd libsamplerate libtirpc libvisual lm-sensors lto lua52compat lzma lzo mtp multilib ncurses nls nptl oauth ogg openmp pam pcre pdfimport peer_perms pgo pie pipewire pipewire-alsa playlist profile proton ptpax raw readline rust-analyzer rustfmt samba savedconfig scanner screencast seccomp selinux sound-server split-usr ssl ssp suid taglib terminal test-rust theora threads tls-compression trayicon ubac uefi unconfined unicode unknown-license v4l vcd vim-syntax vnc vpx vulkan wavpack webp wmf x265 xattr xpm xtpax zlib zram zstd"
+
+
+gnome profile [6]:
+BOOTSTRAP_USE="unicode internal-glib pkg-config split-usr xml python_targets_python3_10 multilib"
+USE="X a52 aac acl acpi alsa amd64 apng appindicator aptx archive bash-completion blake2 bluetooth boost branding bzip2 cairo cdda cdr cli clippy colord crypt cups custom-cflags dbus dhcpcd djvu dri dts dv dvd dvdr eds elfutils elogind encode evo exif fat fbcon ffmpeg flac flickr fontconfig fortran fuse gdbm gif glade gnome gnome-keyring gnome-online-accounts googledrive gphoto2 gpm gsettings gstreamer gtk gtk-doc gtk3 gui hash-sysv-compat heif highlight ibus iconv icu idn introspection iptables ipv6 jbig jemalloc jpeg jpeg2k kbd lame lcms libass libglvnd libnotify libsamplerate libsecret libtirpc libvisual lm-sensors lto lua52compat lzma lzo mad mng mp3 mp4 mpeg mtp multilib nautilus ncurses networkmanager nls nptl oauth ogg opengl openmp pam pango pcre pdf pdfimport peer_perms pgo pipewire pipewire-alsa playlist png policykit ppds profile proton ptpax pulseaudio raw readline rust-analyzer rustfmt samba savedconfig scanner screencast sdl seccomp sound sound-server spell split-usr ssl startup-notification suid svg sysprof taglib terminal test-rust theora threads tiff tls-compression tracker trayicon truetype ubac udev udisks uefi unconfined unicode unknown-license upower usb v4l vcd vim-syntax vnc vorbis vpx vulkan wavpack webp wmf wxwidgets x264 x265 xattr xcb xft xml xpm xv xvid zlib zram zstd"
+
+Про решение проблем, в том числе с perl
+http://www.gentoo.ru/node/29283
+
+perl-cleaner --all
+
+
+
+Удалить dev-cpp/gtest
+
+
+grep -H -e abi_x86_32  -f package.use/*
+
+Очистка скачанных пакетов
+eclean-dist
+Очистка установленных пакетов
+eclean-pkg
+
+Создал package.use/no-librsvg где отключил svg флаг в некоторых пакетах, чтобы избежать сборки librsvg
+
+sys-libs/compiler-rt предостерегает об отсутствии флага clang, но я его зачем-то выключил
+
+Установка российских сертификатов
+https://www.comss.ru/page.php?id=10973
+https://wiki.gentoo.org/wiki/Local_certificates
+
+
+Сравнение безопасности бинарников
+https://www.opennet.ru/opennews/art.shtml?num=27938
+
+Настройки для безопасности от ФСТЭК
+https://habr.com/ru/news/t/712476/
+
+Посмотреть архитектуру автоматически выбираемую компилятором
+gcc -march=native -Q --help=target
+Посмотреть флаги по умолчанию, включая кэши
+gcc -march=native -E -v - </dev/null 2>&1 | grep cc1
+
